@@ -1052,7 +1052,7 @@
     <nav class="tabs">
       <button class="tab-btn" data-theme="blue" data-color="#38bdf8" data-label="SYS // MÓDULO: EQUIPO TITULAR Y PC" onclick="openTab('equipo', this)">⚡ Equipo Actual</button>
       <button class="tab-btn" data-theme="yellow" data-color="#facc15" data-label="LOG // ARCHIVO: CRÓNICA DE CAPÍTULOS" onclick="openTab('bitacora', this)">📖 Bitácora</button>
-      <button class="tab-btn active" data-theme="red" data-color="#ef4444" data-label="MEM // REGISTRO: CAÍDOS EN COMBATE" onclick="openTab('cementerio', this)">🕊️ Cementerio</button>
+      <button class="tab-btn" data-theme="red" data-color="#ef4444" data-label="MEM // REGISTRO: CAÍDOS EN COMBATE" onclick="openTab('cementerio', this)">🕊️ Cementerio</button>
       <button class="tab-btn" data-theme="green" data-color="#22c55e" data-label="CFG // SISTEMA: REGLAMENTO OFICIAL" onclick="openTab('reglas', this)">📜 Reglas</button>
       <button class="tab-btn" data-theme="purple" data-color="#c084fc" data-label="NET // RED: BUZÓN DE MOTES" onclick="openTab('motes', this)">🏷️ Buzón de Motes</button>
     </nav>
@@ -1061,7 +1061,7 @@
       <div class="scan-beam scanning" id="scanBeam" style="background: rgb(239, 68, 68); box-shadow: rgb(239, 68, 68) 0px 0px 15px 4px;"></div>
 
       <!-- SECCIÓN 1: EQUIPO ACTUAL -->
-      <section id="equipo" class="section">
+      <section id="equipo" class="section active">
         <h2 class="section-title">Equipo Titular (Máx. 6)</h2>
         <div class="team-grid" id="teamGrid">
 
@@ -1213,7 +1213,7 @@
       </section>
 
       <!-- SECCIÓN 3: CEMENTERIO -->
-      <section id="cementerio" class="section active">
+      <section id="cementerio" class="section">
         <h2 class="section-title">Caídos en Combate 🕊️</h2>
         <div class="team-grid" id="graveGrid">
 
@@ -2169,6 +2169,9 @@
       clone.querySelector('#adminDrawer').classList.remove('open');
       clone.querySelector('#adminFab').style.display = 'none';
       clone.querySelector('#pokedexIntro').classList.remove('opened');
+      // Forzar que la web pública siempre arranque en la primera pestaña (Equipo)
+      clone.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+      clone.querySelectorAll('.section').forEach((s, i) => s.classList.toggle('active', i === 0));
       clone.querySelectorAll('.dex-ac-menu').forEach(m => { m.innerHTML = ''; m.classList.remove('open'); });
       if (clone.querySelector('#manageListContainer')) clone.querySelector('#manageListContainer').innerHTML = '';
       if (clone.querySelector('#adminMsg')) clone.querySelector('#adminMsg').innerText = '';
