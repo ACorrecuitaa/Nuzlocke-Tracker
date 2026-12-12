@@ -1722,6 +1722,112 @@
         msg.innerText = '❌ Error al conectar con GitHub. Revisa tu Token y nombre de repo.';
       }
     }
+    /* =======================================================
+       GESTIÓN: ELIMINAR Y MOVER POKÉMON EXISTENTES
+       ======================================================= */
+    function renderManageList() {
+      const container = document.getElementById('manageListContainer');
+      if (!container) return;
+
+      const sections = [
+        { id: 'teamGrid', title: '⚡ Equipo Titular' },
+        { id: 'pcGrid', title: '💻 Caja del PC' },
+        { id: 'graveGrid', title: '🕊️ Cementerio' }
+      ];
+
+      let html = '';
+      sections.forEach(sec => {
+        const grid = document.getElementById(sec.id);
+        if (!grid) return;
+        const cards = Array.from(grid.children);
+        html += `<div style="font-size:0.78rem; font-weight:800; color:#facc15; margin-top:6px;">${sec.title} (${cards.length})</div>`;
+
+        cards.forEach((card, idx) => {
+          const img = card.querySelector('img')?.src || '';
+          const nick = card.querySelector('h3')?.innerText || 'Sin mote';
+          const species = card.querySelector('.poke-species')?.innerText || '';
+
+          html += `
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px 10px;">
+              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                <img src="${img}" style="width:38px; height:38px; image-rendering:pixelated;">
+                <div style="overflow:hidden;">
+                  <div style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${nick}</div>
+                  <div style="font-size:0.72rem; color:#94a3b8;">${species}</div>
+                </div>
+              </div>
+              <div style="display:flex; gap:4px; flex-shrink:0;">
+                ${sec.id !== 'teamGrid' ? `<button title="Mover al Equipo" onclick="movePokemonCard('${sec.id}', ${idx}, 'teamGrid')" style="background:#38bdf8; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">⚡</button>` : ''}
+                ${sec.id !== 'pcGrid' ? `<button title="Mover al PC" onclick="movePokemonCard('${sec.id}', ${idx}, 'pcGrid')" style="background:#facc15; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">💻</button>` : ''}
+                ${sec.id !== 'graveGrid' ? `<button title="Mandar al Cementerio" onclick="movePokemonCard('${sec.id}', ${idx}, 'graveGrid')" style="background:#64748b; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">🕊️</button>` : ''}
+                <button title="Eliminar definitivamente" onclick="deletePokemonCard('${sec.id}', ${idx})" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
+              </div>
+            </div>
+          `;
+        });
+      });
+
+      container.innerHTML = html;
+    }
+
+    function deletePokemonCard(gridId, index) {
+      const grid = document.getElementById(gridId);
+      const card = grid?.children[index];
+      if (!card) return;
+      const nick = card.querySelector('h3')?.innerText || 'este Pokémon';
+      if (!confirm(`¿Seguro que quieres eliminar a ${nick}?`)) return;
+      card.remove();
+      renderManageList();
+      const m = document.getElementById('manageMsg');
+      if (m) m.innerText = `🗑️ ${nick} eliminado. Pulsa "Guardar cambios en GitHub".`;
+    }
+
+    function movePokemonCard(fromGridId, index, toGridId) {
+      const fromGrid = document.getElementById(fromGridId);
+      const toGrid = document.getElementById(toGridId);
+      const card = fromGrid?.children[index];
+      if (!card || !toGrid) return;
+
+      const isShiny = card.classList.contains('shiny');
+      const spriteUrl = card.querySelector('img')?.src || '';
+      const nick = card.querySelector('h3')?.innerText || '';
+      const species = card.querySelector('.poke-species')?.innerText || '';
+      const meta = card.querySelector('.poke-meta')?.innerText || '';
+      const nature = card.dataset.nature || 'Desconocida';
+      const ability = card.dataset.ability || 'Desconocida';
+      const moves = card.dataset.moves || 'Placaje, Gruñido, -, -';
+      const story = card.dataset.story || '';
+
+      const newCard = document.createElement('div');
+      newCard.dataset.nature = nature;
+      newCard.dataset.ability = ability;
+      newCard.dataset.moves = moves;
+      newCard.dataset.story = story;
+
+      if (toGridId === 'teamGrid') {
+        newCard.className = 'poke-card' + (isShiny ? ' shiny' : '');
+        newCard.innerHTML = `
+          <div class="sprite-box"><img src="${spriteUrl}" alt="${species}"></div>
+          <div class="poke-info">
+            <h3>${nick}</h3>
+            <div class="poke-species">${species}</div>
+            <div class="poke-meta">${meta}</div>
+          </div>`;
+      } else {
+        newCard.className = (toGridId === 'pcGrid' ? 'pc-card' : 'grave-card') + (isShiny ? ' shiny' : '');
+        newCard.innerHTML = `
+          <img src="${spriteUrl}" alt="${species}">
+          <h3>${nick}</h3>
+          <div class="poke-species">${species}</div>
+          <div class="poke-meta">${meta}</div>`;
+      }
+
+      toGrid.appendChild(newCard);
+      card.remove();
+      renderManageList();
+      const m = document.getElementById('manageMsg');
+      if (m) m.innerText = `✅ ${nick} movido. Pulsa "Guardar cambios en GitHub".`;
+    }
   </script>
 
 
