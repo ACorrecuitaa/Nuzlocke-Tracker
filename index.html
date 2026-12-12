@@ -1891,7 +1891,10 @@
       const shinyClass = shiny ? ' shiny' : '';
       const displayNick = shiny ? `${nick} ✨` : nick;
       const displaySpecies = level ? `${species} • Nv. ${level}` : species;
-      const storyText = customStory || `Capturado en ${route}.${user ? ' Mote propuesto por ' + user + '.' : ''}`;
+      const defaultStory = dest === 'graveGrid'
+        ? `Caído en combate (${route}).${user ? ' Mote propuesto por ' + user + '.' : ''}`
+        : `Capturado en ${route}.${user ? ' Mote propuesto por ' + user + '.' : ''}`;
+      const storyText = customStory || defaultStory;
 
       if (dest === 'teamGrid') {
         const metaText = user ? `${route} • Por ${user}` : route;
