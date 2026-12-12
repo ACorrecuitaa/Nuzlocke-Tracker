@@ -905,6 +905,30 @@
     .stat-up   { color: #4ade80; font-weight: 700; font-size: 0.72rem; }
     .stat-down { color: #f87171; font-weight: 700; font-size: 0.72rem; }
     .stat-neu  { color: #94a3b8; font-size: 0.72rem; }
+   
+    /* MEJORAS VISUALES DE LA FICHA POKÉMON (MODAL) */
+    .move-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 0.5rem 0.55rem;
+    }
+
+    .move-pill-top {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .move-pill-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.68rem;
+      color: #94a3b8;
+    }
   </style>
 <style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style></head>
 <body>
@@ -1483,14 +1507,26 @@
       }
     }
 
-    document.addEventListener('click', function(e) {
-      // Cerrar menús de autocompletado si se hace clic fuera
+   // Cargar diccionario en segundo plano también para visitantes normales
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof initSpanishPokedexData === 'function') {
+        initSpanishPokedexData();
+      }
+    });
+
+    // Abrir ficha enriquecida al pulsar cualquier Pokémon
+    document.addEventListener('click', async function(e) {
       if (!e.target.closest('.dex-ac-wrap')) {
         document.querySelectorAll('.dex-ac-menu').forEach(m => m.classList.remove('open'));
       }
 
       const card = e.target.closest('.poke-card:not(.empty), .grave-card, .pc-card');
       if (!card) return;
+
+      // Asegurar que la base de datos de tipos y naturalezas esté lista
+      if (typeof initSpanishPokedexData === 'function' && !dexCatalogLoaded) {
+        await initSpanishPokedexData();
+      }
 
       const img = card.querySelector('img')?.src || '';
       const name = card.querySelector('h3')?.innerText || '';
@@ -1502,7 +1538,21 @@
       document.getElementById('m-name').innerText = name;
       document.getElementById('m-species').innerText = species;
       document.getElementById('m-meta').innerText = meta;
-      document.getElementById('m-nature').innerText = card.dataset.nature || 'Desconocida';
+
+      // Naturaleza con +Stat / -Stat
+      const rawNature = (card.dataset.nature || 'Desconocida').trim();
+      const natObj = (typeof ROTOM_NATURES !== 'undefined')
+        ? ROTOM_NATURES.find(n => normText(n.name) === normText(rawNature))
+        : null;
+
+      if (natObj) {
+        document.getElementById('m-nature').innerHTML = natObj.up
+          ? `${natObj.name} <div style="font-size:0.72rem; margin-top:2px;"><span class="stat-up">${natObj.up}</span> / <span class="stat-down">${natObj.down}</span></div>`
+          : `${natObj.name} <div class="stat-neu" style="margin-top:2px;">Neutra</div>`;
+      } else {
+        document.getElementById('m-nature').innerText = rawNature;
+      }
+
       document.getElementById('m-ability').innerText = card.dataset.ability || 'Desconocida';
       document.getElementById('m-story').innerText = card.dataset.story || 'Un compañero fiel en esta aventura.';
 
@@ -1510,10 +1560,35 @@
       modalBox.style.borderColor = card.classList.contains('shiny') ? '#facc15' : 'var(--poke-blue)';
       modalBox.style.boxShadow = card.classList.contains('shiny') ? '0 0 28px rgba(250, 204, 21, 0.45)' : '0 10px 30px rgba(0, 0, 0, 0.6)';
 
+      // Renderizar cada movimiento con su Tipo, Categoría y Potencia
       const moves = (card.dataset.moves || 'Placaje, Gruñido, -, -').split(',');
-      document.getElementById('m-moves').innerHTML = moves
-        .map(m => `<div class="move-pill">${m.trim()}</div>`)
-        .join('');
+      document.getElementById('m-moves').innerHTML = moves.map(rawMove => {
+        const mName = rawMove.trim();
+        if (!mName || mName === '-') {
+          return `<div class="move-pill"><span class="move-pill-top" style="color:#64748b;">—</span></div>`;
+        }
+
+        const cleanSearch = normText(mName.replace(/\.$/, ''));
+        const moveInfo = (typeof dexMoves !== 'undefined')
+          ? dexMoves.find(dm => normText(dm.n) === cleanSearch || normText(dm.n).startsWith(cleanSearch))
+          : null;
+
+        if (moveInfo && typeof TYPE_META !== 'undefined') {
+          const tp = TYPE_META[moveInfo.t] || TYPE_META['1'];
+          const dmg = (typeof DMG_CLASS !== 'undefined' && DMG_CLASS[moveInfo.d]) ? DMG_CLASS[moveInfo.d] : '';
+          const pow = moveInfo.p ? ` • ${moveInfo.p}` : '';
+          return `
+            <div class="move-pill" style="border-color: ${tp.bg}66;">
+              <div class="move-pill-top">${mName}</div>
+              <div class="move-pill-meta">
+                <span class="dex-tag" style="background:${tp.bg}; color:${tp.fg};">${tp.name}</span>
+                <span>${dmg}${pow}</span>
+              </div>
+            </div>`;
+        }
+
+        return `<div class="move-pill"><div class="move-pill-top">${mName}</div></div>`;
+      }).join('');
 
       document.getElementById('pokeModal').classList.add('open');
     });
