@@ -1,0 +1,78 @@
+=================================================================
+1. PLANTILLA PARA UN POKÉMON NUEVO EN EL EQUIPO (O EVOLUCIÓN)
+(Sustituye un bloque <div class="poke-card..."> entero en index.html)
+=================================================================
+
+<div class="poke-card">
+  <div class="sprite-box">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/NUMERO_POKEDEX.png" alt="Especie">
+  </div>
+  <div class="poke-info">
+    <h3>MOTE_AQUI</h3>
+    <div class="poke-species">ESPECIE • Nv. NIVEL</div>
+    <div class="poke-meta">Capturado en RUTA • Por @USUARIO</div>
+  </div>
+</div>
+
+
+=================================================================
+2. PLANTILLA PARA DEJAR UN HUECO LIBRE (SI MUERE O VA AL PC)
+(Sustituye la tarjeta del Pokémon que sale del equipo en index.html)
+=================================================================
+
+<div class="poke-card empty">
+  <div class="sprite-box">
+    <span style="font-size: 1.5rem;">🔴</span>
+  </div>
+  <div class="poke-info">
+    <h3>Hueco Libre</h3>
+    <div class="poke-species">Disponible</div>
+    <div class="poke-meta">Esperando sustituto</div>
+  </div>
+</div>
+
+
+=================================================================
+3. PLANTILLA PARA UN NUEVO CAPÍTULO EN LA BITÁCORA
+(Pégalo justo debajo de <h2 class="section-title">Crónica de la Aventura</h2>)
+=================================================================
+
+<div class="log-card">
+  <div class="log-header">
+    <span class="log-title">Capítulo X: TÍTULO DEL CAPÍTULO</span>
+    <span class="log-date">FECHA</span>
+  </div>
+
+  <div class="log-badges">
+    <span class="badge catch">+1 Captura</span>
+    <span class="badge safe">0 Bajas</span>
+  </div>
+
+  <p>Escribe aquí en 3 o 4 líneas lo que pasó en la partida de hoy.</p>
+
+  <div class="log-events">
+    <div class="event-row">
+      <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/NUMERO_POKEDEX.png" alt="Captura">
+      <span><strong>Captura RUTA:</strong> ESPECIE (Mote: <em>MOTE</em>, propuesto por @USUARIO)</span>
+    </div>
+  </div>
+
+  <a href="ENLACE_AL_TUIT_EN_X" target="_blank" class="vote-cta">Ir al hilo en X para votar el siguiente paso →</a>
+</div>
+
+
+=================================================================
+4. PLANTILLA PARA UNA BAJA EN EL CEMENTERIO
+(Pégalo dentro de <div class="team-grid"> en la sección cementerio)
+=================================================================
+
+<div class="grave-card">
+  <div class="sprite-box">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/NUMERO_POKEDEX.png" alt="Caído">
+  </div>
+  <div class="poke-info">
+    <h3>D.E.P. MOTE_AQUI</h3>
+    <div class="poke-species" style="color: #94a3b8;">ESPECIE • Nv. NIVEL</div>
+    <div class="poke-meta">Cayó en LUGAR contra RIVAL</div>
+  </div>
+</div>
