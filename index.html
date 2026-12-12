@@ -2074,17 +2074,44 @@ if (document.getElementById('manageMsg')) document.getElementById('manageMsg').i
       const spriteUrl = card.querySelector('img')?.src || '';
       const nick = card.querySelector('h3')?.innerText || '';
       const species = card.querySelector('.poke-species')?.innerText || '';
-      const meta = card.querySelector('.poke-meta')?.innerText || '';
+      let meta = card.querySelector('.poke-meta')?.innerText || '';
       const nature = card.dataset.nature || 'Desconocida';
       const ability = card.dataset.ability || 'Desconocida';
       const moves = card.dataset.moves || 'Placaje, Gruñido, -, -';
-      const story = card.dataset.story || '';
+      let story = card.dataset.story || '';
+
+      // Extraer el @usuario si existe en la historia o en los metadatos
+      const userMatch = (story + ' ' + meta).match(/@[a-zA-Z0-9_]+/);
+      const userTag = userMatch ? userMatch[0] : '';
+
+      // Guardar la ruta original la primera vez que se mueve desde Equipo/PC
+      if (fromGridId !== 'graveGrid' && !card.dataset.origRoute) {
+        card.dataset.origRoute = meta.split('•')[0].trim();
+      }
+      const origRoute = card.dataset.origRoute || 'Ruta desconocida';
+
+      if (toGridId === 'graveGrid') {
+        // Pasa al Cementerio: preguntar causa de muerte
+        const cause = prompt(`¿Cómo cayó ${nick}? (Ej: Fennekin de Xana, Líder Camelia...)`, 'En combate');
+        if (cause === null) return; // Si pulsas Cancelar, no se mueve
+        const cleanCause = cause.trim() || 'En combate';
+        meta = cleanCause;
+        story = `Caído en combate (${cleanCause}).${userTag ? ' Mote propuesto por ' + userTag + '.' : ''}`;
+      } else if (fromGridId === 'graveGrid') {
+        // Sale del Cementerio hacia Equipo o PC: restaurar ruta original
+        meta = (toGridId === 'teamGrid' && userTag) ? `${origRoute} • Por ${userTag}` : origRoute;
+        story = `Capturado en ${origRoute}.${userTag ? ' Mote propuesto por ' + userTag + '.' : ''}`;
+      } else {
+        // Movimiento entre Equipo y PC
+        meta = (toGridId === 'teamGrid' && userTag) ? `${origRoute} • Por ${userTag}` : origRoute;
+      }
 
       const newCard = document.createElement('div');
       newCard.dataset.nature = nature;
       newCard.dataset.ability = ability;
       newCard.dataset.moves = moves;
       newCard.dataset.story = story;
+      newCard.dataset.origRoute = origRoute;
 
       if (toGridId === 'teamGrid') {
         newCard.className = 'poke-card' + (isShiny ? ' shiny' : '');
@@ -2108,7 +2135,7 @@ if (document.getElementById('manageMsg')) document.getElementById('manageMsg').i
       card.remove();
       renderManageList();
       const m = document.getElementById('manageMsg');
-      if (m) m.innerText = `✅ ${nick} movido. Pulsa "Guardar cambios en GitHub".`;
+      if (m) m.innerText = `✅ ${nick} movido y actualizado. Pulsa "Guardar cambios en GitHub".`;
     }
   </script>
 
