@@ -835,6 +835,76 @@
 
     .admin-btn.gold { background: #facc15; }
     .admin-btn.green { background: #22c55e; }
+    /* =======================================================
+       BUSCADOR INTERACTIVO ESTILO ROTOMDEX (AUTOCOMPLETADO)
+       ======================================================= */
+    .dex-ac-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .dex-ac-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: #090d16;
+      border: 1.5px solid var(--poke-blue);
+      border-radius: 10px;
+      max-height: 210px;
+      overflow-y: auto;
+      z-index: 5000;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85), 0 0 12px rgba(56, 189, 248, 0.25);
+    }
+
+    .dex-ac-menu.open {
+      display: block;
+      animation: dexDropIn 0.14s ease-out;
+    }
+
+    @keyframes dexDropIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .dex-ac-item {
+      padding: 0.48rem 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+      font-size: 0.82rem;
+      color: #f8fafc;
+      transition: background 0.12s;
+    }
+
+    .dex-ac-item:last-child { border-bottom: none; }
+
+    .dex-ac-item:hover, .dex-ac-item.active {
+      background: rgba(56, 189, 248, 0.18);
+    }
+
+    .dex-ac-item.featured {
+      background: rgba(250, 204, 21, 0.08);
+      border-left: 3px solid #facc15;
+    }
+
+    .dex-tag {
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 0.12rem 0.42rem;
+      border-radius: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .stat-up   { color: #4ade80; font-weight: 700; font-size: 0.72rem; }
+    .stat-down { color: #f87171; font-weight: 700; font-size: 0.72rem; }
+    .stat-neu  { color: #94a3b8; font-size: 0.72rem; }
   </style>
 <style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style></head>
 <body>
@@ -1185,7 +1255,7 @@
        ======================================================= -->
   <button id="adminFab" onclick="toggleAdminDrawer(true)" style="display: none;">🛠️ Panel Pokédex</button>
 
- <div id="adminDrawer" onclick="if(event.target.id==='adminDrawer') toggleAdminDrawer(false)">
+<div id="adminDrawer" onclick="if(event.target.id==='adminDrawer') toggleAdminDrawer(false)">
     <div class="admin-panel">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <h3 style="color:#facc15;">🛠️ Gestor Privado @Ruta01_</h3>
@@ -1199,7 +1269,7 @@
         <button class="admin-tab" onclick="switchAdminTab('tabGithub', this)">⚙️ Auto-GitHub</button>
       </div>
 
-      <!-- PESTAÑA 1: AÑADIR POKÉMON CON BUSCADOR -->
+      <!-- PESTAÑA 1: AÑADIR POKÉMON CON BUSCADOR ROTOMDEX -->
       <div id="tabAddPoke" class="admin-tab-content">
         <div class="admin-field full">
           <label>🔍 Buscar Pokémon en PokeAPI (ej: charizard, zoroark-hisui, sandslash-alola, toxtricity-low-key)</label>
@@ -1213,17 +1283,12 @@
           <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Preview">
           <div style="flex:1; font-size:0.82rem;">
             <div id="previewStatus" style="font-weight:700; color:#38bdf8;">ID: 25 (Pikachu)</div>
-            <div id="dexCatalogStatus" style="font-size:0.72rem; color:#94a3b8; margin-top:2px;">⏳ Cargando diccionario español...</div>
+            <div id="dexCatalogStatus" style="font-size:0.72rem; color:#94a3b8; margin-top:2px;">⏳ Cargando base de datos RotomDex...</div>
             <label style="display:inline-flex; align-items:center; gap:6px; margin-top:4px; cursor:pointer; color:#facc15; font-weight:700;">
               <input type="checkbox" id="isShinyCheck" onchange="updatePreviewSprite()"> ✨ Versión Shiny
             </label>
           </div>
         </div>
-
-        <!-- Listas invisibles de autocompletado -->
-        <datalist id="naturesList"></datalist>
-        <datalist id="abilitiesList"></datalist>
-        <datalist id="movesList"></datalist>
 
         <div class="admin-grid">
           <div class="admin-field">
@@ -1254,22 +1319,42 @@
             <label>Usuario de X (sin o con @)</label>
             <input type="text" id="pokeUser" placeholder="@usuario">
           </div>
+
           <div class="admin-field">
-            <label>Naturaleza (autocompletado)</label>
-            <input type="text" id="pokeNature" list="naturesList" placeholder="Escribe para buscar...">
+            <label>🧬 Naturaleza (con +Stat / -Stat)</label>
+            <div class="dex-ac-wrap">
+              <input type="text" id="pokeNature" autocomplete="off" placeholder="Pulsa o escribe...">
+              <div class="dex-ac-menu" id="menuNature"></div>
+            </div>
           </div>
+
           <div class="admin-field">
-            <label>Habilidad (del Pokémon o buscador)</label>
-            <input type="text" id="pokeAbility" list="abilitiesList" placeholder="Escribe o elige...">
+            <label>✨ Habilidad (del Pokémon o catálogo)</label>
+            <div class="dex-ac-wrap">
+              <input type="text" id="pokeAbility" autocomplete="off" placeholder="Pulsa o escribe...">
+              <div class="dex-ac-menu" id="menuAbility"></div>
+            </div>
           </div>
 
           <div class="admin-field full">
-            <label>⚔️ 4 Movimientos (escribe en español para autocompletar)</label>
+            <label>⚔️ 4 Movimientos (Tipo, Categoría y Potencia en vivo)</label>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
-              <input type="text" id="pokeMove1" list="movesList" placeholder="Movimiento 1">
-              <input type="text" id="pokeMove2" list="movesList" placeholder="Movimiento 2">
-              <input type="text" id="pokeMove3" list="movesList" placeholder="Movimiento 3">
-              <input type="text" id="pokeMove4" list="movesList" placeholder="Movimiento 4">
+              <div class="dex-ac-wrap">
+                <input type="text" id="pokeMove1" autocomplete="off" placeholder="Movimiento 1">
+                <div class="dex-ac-menu" id="menuMove1"></div>
+              </div>
+              <div class="dex-ac-wrap">
+                <input type="text" id="pokeMove2" autocomplete="off" placeholder="Movimiento 2">
+                <div class="dex-ac-menu" id="menuMove2"></div>
+              </div>
+              <div class="dex-ac-wrap">
+                <input type="text" id="pokeMove3" autocomplete="off" placeholder="Movimiento 3">
+                <div class="dex-ac-menu" id="menuMove3"></div>
+              </div>
+              <div class="dex-ac-wrap">
+                <input type="text" id="pokeMove4" autocomplete="off" placeholder="Movimiento 4">
+                <div class="dex-ac-menu" id="menuMove4"></div>
+              </div>
             </div>
           </div>
 
@@ -1345,21 +1430,19 @@
   </div>
 
   <script>
-    // Abrir compuertas de Pokédex al cargar la web
     window.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => {
         const intro = document.getElementById('pokedexIntro');
         if (intro) intro.classList.add('opened');
       }, 450);
 
-      // Activar botón secreto solo si la URL lleva ?admin=true
       if (new URLSearchParams(window.location.search).get('admin') === 'true') {
         document.getElementById('adminFab').style.display = 'block';
       }
       loadGhConfig();
+      setupRotomAutocomplete();
     });
 
-    // Atajo secreto de teclado: Ctrl + Shift + E
     document.addEventListener('keydown', (e) => {
       if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'e') {
         document.getElementById('adminFab').style.display = 'block';
@@ -1400,8 +1483,12 @@
       }
     }
 
-    // Abrir ficha al pulsar cualquier Pokémon
     document.addEventListener('click', function(e) {
+      // Cerrar menús de autocompletado si se hace clic fuera
+      if (!e.target.closest('.dex-ac-wrap')) {
+        document.querySelectorAll('.dex-ac-menu').forEach(m => m.classList.remove('open'));
+      }
+
       const card = e.target.closest('.poke-card:not(.empty), .grave-card, .pc-card');
       if (!card) return;
 
@@ -1438,68 +1525,257 @@
     }
 
     /* =======================================================
-       LÓGICA DEL PANEL DE ADMINISTRACIÓN SECRETO
+       ROTOMDEX ENGINE: NATURALEZAS, HABILIDADES Y MOVIMIENTOS
        ======================================================= */
     let currentSpriteId = 25;
-    let allSpanishAbilities = [];
+    let dexMoves = [];
+    let dexAbilities = [];
+    let featuredAbilities = [];
+    let dexCatalogLoaded = false;
 
-    const SPANISH_NATURES = [
-      'Activa', 'Afable', 'Agitada', 'Alegre', 'Alocada',
-      'Amable', 'Audaz', 'Cauta', 'Dócil', 'Firme',
-      'Floja', 'Fuerte', 'Grosera', 'Huraña', 'Ingenua',
-      'Mansa', 'Miedosa', 'Modesta', 'Osada', 'Pícara',
-      'Plácida', 'Rara', 'Serena', 'Seria', 'Tímida'
+    const ROTOM_NATURES = [
+      { name: 'Activa',   up: '+Vel',    down: '-Def' },
+      { name: 'Afable',   up: '+At.Esp', down: '-Def' },
+      { name: 'Agitada',  up: '+Def',    down: '-At.Esp' },
+      { name: 'Alegre',   up: '+Vel',    down: '-At.Esp' },
+      { name: 'Alocada',  up: '+At.Esp', down: '-Def.Esp' },
+      { name: 'Amable',   up: '+Def.Esp',down: '-Def' },
+      { name: 'Audaz',    up: '+Atq',    down: '-Vel' },
+      { name: 'Cauta',    up: '+Def.Esp',down: '-At.Esp' },
+      { name: 'Dócil',    up: '',        down: '' },
+      { name: 'Firme',    up: '+Atq',    down: '-At.Esp' },
+      { name: 'Floja',    up: '+Def',    down: '-Def.Esp' },
+      { name: 'Fuerte',   up: '',        down: '' },
+      { name: 'Grosera',  up: '+Def.Esp',down: '-Vel' },
+      { name: 'Huraña',   up: '+Atq',    down: '-Def' },
+      { name: 'Ingenua',  up: '+Vel',    down: '-Def.Esp' },
+      { name: 'Mansa',    up: '+At.Esp', down: '-Vel' },
+      { name: 'Miedosa',  up: '+Vel',    down: '-Atq' },
+      { name: 'Modesta',  up: '+At.Esp', down: '-Atq' },
+      { name: 'Osada',    up: '+Def',    down: '-Atq' },
+      { name: 'Pícara',   up: '+Atq',    down: '-Def.Esp' },
+      { name: 'Plácida',  up: '+Def',    down: '-Vel' },
+      { name: 'Rara',     up: '',        down: '' },
+      { name: 'Serena',   up: '+Def.Esp',down: '-Atq' },
+      { name: 'Seria',    up: '',        down: '' },
+      { name: 'Tímida',   up: '',        down: '' }
     ];
 
-    async function initSpanishPokedexData() {
-      const natList = document.getElementById('naturesList');
-      if (natList) {
-        natList.innerHTML = SPANISH_NATURES.map(n => `<option value="${n}">`).join('');
-      }
+    const TYPE_META = {
+      '1':  { name: 'Normal',    bg: '#94a3b8', fg: '#090d16' },
+      '2':  { name: 'Lucha',     bg: '#dc2626', fg: '#fff' },
+      '3':  { name: 'Volador',   bg: '#7dd3fc', fg: '#090d16' },
+      '4':  { name: 'Veneno',    bg: '#a855f7', fg: '#fff' },
+      '5':  { name: 'Tierra',    bg: '#d97706', fg: '#fff' },
+      '6':  { name: 'Roca',      bg: '#a16207', fg: '#fff' },
+      '7':  { name: 'Bicho',     bg: '#84cc16', fg: '#090d16' },
+      '8':  { name: 'Fantasma',  bg: '#6366f1', fg: '#fff' },
+      '9':  { name: 'Acero',     bg: '#64748b', fg: '#fff' },
+      '10': { name: 'Fuego',     bg: '#f97316', fg: '#fff' },
+      '11': { name: 'Agua',      bg: '#0284c7', fg: '#fff' },
+      '12': { name: 'Planta',    bg: '#22c55e', fg: '#090d16' },
+      '13': { name: 'Eléctrico', bg: '#facc15', fg: '#090d16' },
+      '14': { name: 'Psíquico',  bg: '#ec4899', fg: '#fff' },
+      '15': { name: 'Hielo',     bg: '#22d3ee', fg: '#090d16' },
+      '16': { name: 'Dragón',    bg: '#4f46e5', fg: '#fff' },
+      '17': { name: 'Siniestro', bg: '#334155', fg: '#f8fafc' },
+      '18': { name: 'Hada',      bg: '#f472b6', fg: '#090d16' }
+    };
 
+    const DMG_CLASS = {
+      '1': '✨ Estado',
+      '2': '💥 Físico',
+      '3': '🌀 Especial'
+    };
+
+    const normText = (str) => str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+    async function initSpanishPokedexData() {
+      if (dexCatalogLoaded) return;
       const statusEl = document.getElementById('dexCatalogStatus');
       try {
-        let cachedMoves = JSON.parse(localStorage.getItem('r01_es_moves') || 'null');
-        let cachedAbilities = JSON.parse(localStorage.getItem('r01_es_abilities') || 'null');
+        let cachedMoves = JSON.parse(localStorage.getItem('r01_rotom_moves_v2') || 'null');
+        let cachedAbilities = JSON.parse(localStorage.getItem('r01_rotom_abil_v2') || 'null');
 
         if (!cachedMoves || !cachedAbilities) {
-          if (statusEl) statusEl.innerText = '⏳ Descargando diccionario español de ataques y habilidades...';
-          const [movesCsv, abilCsv] = await Promise.all([
+          if (statusEl) statusEl.innerText = '⏳ Descargando ataques con tipos, potencias y habilidades...';
+          const [moveNamesCsv, movesDataCsv, abilNamesCsv] = await Promise.all([
             fetch('https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/move_names.csv').then(r => r.text()),
+            fetch('https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/moves.csv').then(r => r.text()),
             fetch('https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/ability_names.csv').then(r => r.text())
           ]);
 
-          const parseEsCsv = (csv) => {
-            const set = new Set();
-            csv.split('\n').forEach(line => {
-              const cols = line.split(',');
-              if (cols[1] === '7' && cols[2]) set.add(cols[2].trim());
-            });
-            return Array.from(set).sort((a, b) => a.localeCompare(b, 'es'));
-          };
+          // Mapear stats de movimientos (id -> {type, power, dmg})
+          const moveStatsMap = {};
+          movesDataCsv.split('\n').slice(1).forEach(line => {
+            const c = line.split(',');
+            if (c[0]) {
+              moveStatsMap[c[0]] = {
+                t: c[3] || '1',
+                p: c[4] || '',
+                d: c[9] || '1'
+              };
+            }
+          });
 
-          cachedMoves = parseEsCsv(movesCsv);
-          cachedAbilities = parseEsCsv(abilCsv);
-          localStorage.setItem('r01_es_moves', JSON.stringify(cachedMoves));
-          localStorage.setItem('r01_es_abilities', JSON.stringify(cachedAbilities));
+          const movesMap = new Map();
+          moveNamesCsv.split('\n').forEach(line => {
+            const c = line.split(',');
+            if (c[1] === '7' && c[2]) {
+              const name = c[2].trim();
+              const st = moveStatsMap[c[0]] || { t: '1', p: '', d: '1' };
+              movesMap.set(name, { n: name, t: st.t, p: st.p, d: st.d });
+            }
+          });
+
+          const abilSet = new Set();
+          abilNamesCsv.split('\n').forEach(line => {
+            const c = line.split(',');
+            if (c[1] === '7' && c[2]) abilSet.add(c[2].trim());
+          });
+
+          cachedMoves = Array.from(movesMap.values()).sort((a, b) => a.n.localeCompare(b.n, 'es'));
+          cachedAbilities = Array.from(abilSet).sort((a, b) => a.localeCompare(b, 'es'));
+
+          localStorage.setItem('r01_rotom_moves_v2', JSON.stringify(cachedMoves));
+          localStorage.setItem('r01_rotom_abil_v2', JSON.stringify(cachedAbilities));
         }
 
-        allSpanishAbilities = cachedAbilities;
-        const movesList = document.getElementById('movesList');
-        const abilList = document.getElementById('abilitiesList');
-        if (movesList) movesList.innerHTML = cachedMoves.map(m => `<option value="${m}">`).join('');
-        if (abilList) abilList.innerHTML = cachedAbilities.map(a => `<option value="${a}">`).join('');
-        if (statusEl) statusEl.innerText = `✅ Diccionario ES listo (${cachedMoves.length} ataques, ${cachedAbilities.length} habilidades)`;
+        dexMoves = cachedMoves;
+        dexAbilities = cachedAbilities;
+        dexCatalogLoaded = true;
+        if (statusEl) statusEl.innerText = `⚡ RotomDex lista (${dexMoves.length} ataques y ${dexAbilities.length} habilidades)`;
       } catch (e) {
-        if (statusEl) statusEl.innerText = '⚠️ Sin conexión al diccionario (puedes escribir manual)';
+        if (statusEl) statusEl.innerText = '⚠️ Modo sin conexión (puedes escribir manual)';
       }
+    }
+
+    function attachRotomDropdown(inputId, menuId, getItemsFn) {
+      const input = document.getElementById(inputId);
+      const menu = document.getElementById(menuId);
+      if (!input || !menu) return;
+      let activeIdx = -1;
+
+      const render = () => {
+        const items = getItemsFn(input.value.trim());
+        activeIdx = -1;
+        if (!items.length) {
+          menu.classList.remove('open');
+          return;
+        }
+        menu.innerHTML = items.slice(0, 35).map((item, i) => `
+          <div class="dex-ac-item ${item.featured ? 'featured' : ''}" data-val="${item.value}" data-idx="${i}">
+            ${item.html}
+          </div>
+        `).join('');
+        menu.classList.add('open');
+
+        menu.querySelectorAll('.dex-ac-item').forEach(el => {
+          el.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            input.value = el.dataset.val;
+            menu.classList.remove('open');
+          });
+        });
+      };
+
+      input.addEventListener('focus', () => {
+        document.querySelectorAll('.dex-ac-menu').forEach(m => { if (m !== menu) m.classList.remove('open'); });
+        render();
+      });
+      input.addEventListener('input', render);
+
+      input.addEventListener('keydown', (e) => {
+        const rows = menu.querySelectorAll('.dex-ac-item');
+        if (!menu.classList.contains('open') || !rows.length) return;
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          activeIdx = (activeIdx + 1) % rows.length;
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          activeIdx = (activeIdx - 1 + rows.length) % rows.length;
+        } else if (e.key === 'Enter' && activeIdx >= 0) {
+          e.preventDefault();
+          input.value = rows[activeIdx].dataset.val;
+          menu.classList.remove('open');
+          return;
+        } else if (e.key === 'Escape') {
+          menu.classList.remove('open');
+          return;
+        } else {
+          return;
+        }
+        rows.forEach((r, idx) => r.classList.toggle('active', idx === activeIdx));
+        rows[activeIdx].scrollIntoView({ block: 'nearest' });
+      });
+    }
+
+    function setupRotomAutocomplete() {
+      // 1. Naturalezas con +Stat / -Stat
+      attachRotomDropdown('pokeNature', 'menuNature', (q) => {
+        const nq = normText(q);
+        return ROTOM_NATURES
+          .filter(n => !nq || normText(n.name).includes(nq) || normText(n.up).includes(nq))
+          .map(n => ({
+            value: n.name,
+            html: `<strong>${n.name}</strong>` + (n.up
+              ? `<span><span class="stat-up">${n.up}</span> / <span class="stat-down">${n.down}</span></span>`
+              : `<span class="stat-neu">Neutra</span>`)
+          }));
+      });
+
+      // 2. Habilidades (destacando las propias del Pokémon buscado)
+      attachRotomDropdown('pokeAbility', 'menuAbility', (q) => {
+        const nq = normText(q);
+        const feat = featuredAbilities
+          .filter(a => !nq || normText(a).includes(nq))
+          .map(a => ({
+            value: a,
+            featured: true,
+            html: `<strong>⭐ ${a}</strong><span class="dex-tag" style="background:#facc15; color:#090d16;">Propia</span>`
+          }));
+        const rest = dexAbilities
+          .filter(a => !featuredAbilities.includes(a) && (!nq || normText(a).includes(nq)))
+          .map(a => ({
+            value: a,
+            html: `<span>${a}</span>`
+          }));
+        return [...feat, ...rest];
+      });
+
+      // 3. Movimientos (con Tipo, Categoría y Potencia)
+      ['1', '2', '3', '4'].forEach(num => {
+        attachRotomDropdown(`pokeMove${num}`, `menuMove${num}`, (q) => {
+          const nq = normText(q);
+          if (!nq) return [];
+          const starts = [];
+          const contains = [];
+          for (const m of dexMoves) {
+            const nm = normText(m.n);
+            if (nm.startsWith(nq)) starts.push(m);
+            else if (nm.includes(nq)) contains.push(m);
+          }
+          return [...starts, ...contains].slice(0, 30).map(m => {
+            const tp = TYPE_META[m.t] || TYPE_META['1'];
+            const dmg = DMG_CLASS[m.d] || '';
+            const pow = m.p ? ` • ${m.p}` : '';
+            return {
+              value: m.n,
+              html: `
+                <strong style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${m.n}</strong>
+                <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+                  <span style="font-size:0.7rem; color:#94a3b8;">${dmg}${pow}</span>
+                  <span class="dex-tag" style="background:${tp.bg}; color:${tp.fg};">${tp.name}</span>
+                </div>`
+            };
+          });
+        });
+      });
     }
 
     function toggleAdminDrawer(show) {
       document.getElementById('adminDrawer').classList.toggle('open', show);
-      if (show && !document.getElementById('movesList').children.length) {
-        initSpanishPokedexData();
-      }
+      if (show) initSpanishPokedexData();
     }
 
     function switchAdminTab(tabId, btn) {
@@ -1536,21 +1812,12 @@
           })
         );
 
-        const uniquePokeAb = [...new Set(pokeAbilitiesEs)];
-        if (uniquePokeAb.length === 1) {
-          document.getElementById('pokeAbility').value = uniquePokeAb[0];
+        featuredAbilities = [...new Set(pokeAbilitiesEs)];
+        if (featuredAbilities.length === 1) {
+          document.getElementById('pokeAbility').value = featuredAbilities[0];
         } else {
           document.getElementById('pokeAbility').value = '';
-          document.getElementById('pokeAbility').placeholder = `Propias: ${uniquePokeAb.join(' / ')}`;
-        }
-
-        const abilList = document.getElementById('abilitiesList');
-        if (abilList) {
-          const rest = allSpanishAbilities.filter(a => !uniquePokeAb.includes(a));
-          abilList.innerHTML = [
-            ...uniquePokeAb.map(a => `<option value="${a}" label="⭐ Habilidad de ${cleanName}">`),
-            ...rest.map(a => `<option value="${a}">`)
-          ].join('');
+          document.getElementById('pokeAbility').placeholder = `⭐ ${featuredAbilities.join(' / ')}`;
         }
       } catch (err) {
         status.innerText = '❌ No encontrado. Prueba en inglés (ej: zoroark-hisui, sandslash-alola)';
@@ -1647,15 +1914,12 @@
       }
       applyStatsLive();
 
-      // Clonar documento limpio sin el panel abierto ni listas temporales
       const clone = document.documentElement.cloneNode(true);
       clone.querySelector('#adminDrawer').classList.remove('open');
       clone.querySelector('#adminFab').style.display = 'none';
       clone.querySelector('#pokedexIntro').classList.remove('opened');
+      clone.querySelectorAll('.dex-ac-menu').forEach(m => { m.innerHTML = ''; m.classList.remove('open'); });
       if (clone.querySelector('#manageListContainer')) clone.querySelector('#manageListContainer').innerHTML = '';
-      if (clone.querySelector('#naturesList')) clone.querySelector('#naturesList').innerHTML = '';
-      if (clone.querySelector('#abilitiesList')) clone.querySelector('#abilitiesList').innerHTML = '';
-      if (clone.querySelector('#movesList')) clone.querySelector('#movesList').innerHTML = '';
       if (clone.querySelector('#adminMsg')) clone.querySelector('#adminMsg').innerText = '';
       if (clone.querySelector('#manageMsg')) clone.querySelector('#manageMsg').innerText = '';
 
