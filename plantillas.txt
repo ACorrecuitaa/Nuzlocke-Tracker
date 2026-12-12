@@ -76,3 +76,18 @@
     <div class="poke-meta">Cayó en LUGAR contra RIVAL</div>
   </div>
 </div>
+=================================================================
+5. PLANTILLA PARA UN POKÉMON EN LA CAJA DEL PC (RESERVAS)
+(Pégalo dentro de <div class="pc-grid"> en index.html)
+=================================================================
+
+<div class="pc-card"
+     data-nature="NATURALEZA"
+     data-ability="HABILIDAD"
+     data-moves="ATAQUE 1, ATAQUE 2, ATAQUE 3, ATAQUE 4"
+     data-story="Capturado en RUTA. Propuesto por @USUARIO.">
+  <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/NUMERO_POKEDEX.png" alt="ESPECIE">
+  <h3>MOTE_AQUI</h3>
+  <div class="poke-species">ESPECIE • Nv. NIVEL</div>
+  <div class="poke-meta">RUTA</div>
+</div>
