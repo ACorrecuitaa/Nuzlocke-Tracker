@@ -485,6 +485,63 @@
       border-radius: 8px;
       border-left: 3px solid var(--poke-yellow);
     }
+    /* CAJA DEL PC (RESERVAS) */
+    .pc-header {
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px dashed var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .pc-card {
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.85rem 0.6rem;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .pc-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--poke-yellow);
+      background: var(--bg-card);
+    }
+
+    .pc-card img {
+      width: 56px;
+      height: 56px;
+      image-rendering: pixelated;
+    }
+
+    .pc-card h3 {
+      font-size: 0.95rem;
+      margin-top: 0.3rem;
+      color: var(--text-main);
+    }
+
+    .pc-card .poke-species {
+      font-size: 0.78rem;
+      color: var(--poke-blue);
+    }
+
+    .pc-card .poke-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
     /* REGLAS */
     .rules-list {
       background: var(--bg-card);
@@ -627,6 +684,25 @@
         </div>
 
       </div>
+      <!-- CAJA DEL PC (RESERVAS) -->
+      <div class="pc-header">
+        <h2 class="section-title" style="margin-bottom: 0;">💻 Caja del PC (Reservas)</h2>
+        <span style="font-size: 0.82rem; color: var(--text-muted);">Pulsa en cualquiera para ver su ficha</span>
+      </div>
+
+      <div class="pc-grid">
+        <!-- Ejemplo de reserva (Cambia o borra este bloque cuando tengas tus propias capturas) -->
+        <div class="pc-card"
+             data-nature="Serena"
+             data-ability="Ojo Compuesto"
+             data-moves="Placaje, Disparo Demora, Fortaleza, -"
+             data-story="Capturado en el Bosque Verde. Esperando su oportunidad en el banquillo.">
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10.png" alt="Caterpie">
+          <h3>Oruga</h3>
+          <div class="poke-species">Caterpie • Nv. 6</div>
+          <div class="poke-meta">Bosque Verde</div>
+        </div>
+      </div>
     </section>
         <!-- SECCIÓN 2: BITÁCORA DE CAPÍTULOS --> 
     <h2 class="section-title">Crónica de la Aventura</h2>
@@ -699,7 +775,8 @@
         <li><strong>5. Control de la comunidad:</strong> La elección del inicial, los cambios del equipo titular antes de los gimnasios y las decisiones arriesgadas se votan por encuesta en <a href="https://x.com/Ruta01_" target="_blank" style="color: var(--poke-blue);">@Ruta01_</a>.</li>
       </ul>
     </section>
- <!-- SECCIÓN 5: BUZÓN DE MOTES Y CONDICIONES -->
+
+    <!-- SECCIÓN 5: BUZÓN DE MOTES Y CONDICIONES -->
     <section id="motes" class="section">
       <h2 class="section-title">🏷️ Buzón de Motes de la Comunidad</h2>
 
@@ -758,7 +835,7 @@
 
     // Abrir ficha al pulsar cualquier Pokémon (en Equipo o Cementerio)
     document.addEventListener('click', function(e) {
-      const card = e.target.closest('.poke-card:not(.empty), .grave-card');
+      const card = e.target.closest('.poke-card:not(.empty), .grave-card, .pc-card');
       if (!card) return;
 
       const img = card.querySelector('img')?.src || '';
