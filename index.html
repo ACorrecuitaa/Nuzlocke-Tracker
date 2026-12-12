@@ -1185,7 +1185,7 @@
        ======================================================= -->
   <button id="adminFab" onclick="toggleAdminDrawer(true)" style="display: none;">🛠️ Panel Pokédex</button>
 
-  <div id="adminDrawer" onclick="if(event.target.id==='adminDrawer') toggleAdminDrawer(false)" class="">
+ <div id="adminDrawer" onclick="if(event.target.id==='adminDrawer') toggleAdminDrawer(false)">
     <div class="admin-panel">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <h3 style="color:#facc15;">🛠️ Gestor Privado @Ruta01_</h3>
@@ -1200,465 +1200,6 @@
       </div>
 
       <!-- PESTAÑA 1: AÑADIR POKÉMON CON BUSCADOR -->
-      <div id="tabAddPoke" class="admin-tab-content" style="display: block;">
-        <div class="admin-field full">
-          <label>🔍 Buscar Pokémon en PokeAPI (ej: charizard, zoroark-hisui, sandslash-alola, toxtricity-low-key)</label>
-          <div style="display:flex; gap:6px;">
-            <input type="text" id="pokeSearchInput" placeholder="Escribe nombre en inglés o nº Pokédex..." style="flex:1;" onkeydown="if(event.key==='Enter') searchPokeApi()">
-            <button class="admin-btn" onclick="searchPokeApi()">Buscar</button>
-          </div>
-        </div>
-
-        <div class="sprite-preview-bar">
-          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/503.png" alt="Preview">
-          <div style="flex:1; font-size:0.82rem;">
-            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">✅ Encontrado: Samurott (ID: 503)</div>
-            <label style="display:inline-flex; align-items:center; gap:6px; margin-top:4px; cursor:pointer; color:#facc15; font-weight:700;">
-              <input type="checkbox" id="isShinyCheck" onchange="updatePreviewSprite()"> ✨ Versión Shiny
-            </label>
-          </div>
-        </div>
-
-        <div class="admin-grid">
-          <div class="admin-field">
-            <label>Destino</label>
-            <select id="pokeDest">
-              <option value="pcGrid">💻 Caja del PC (Reservas)</option>
-              <option value="teamGrid">⚡ Equipo Titular</option>
-              <option value="graveGrid">🕊️ Cementerio (Caído)</option>
-            </select>
-          </div>
-          <div class="admin-field">
-            <label>Nombre visible de la especie</label>
-            <input type="text" id="pokeSpeciesLabel" placeholder="Ej: Zoroark (Hisui)">
-          </div>
-          <div class="admin-field">
-            <label>Mote</label>
-            <input type="text" id="pokeNick" placeholder="Ej: Hanabi">
-          </div>
-          <div class="admin-field">
-            <label>Nivel</label>
-            <input type="number" id="pokeLevel" placeholder="35">
-          </div>
-          <div class="admin-field">
-            <label>Ruta o causa de muerte (Cementerio)</label>
-            <input type="text" id="pokeRoute" placeholder="Ej: Ruta 6">
-          </div>
-          <div class="admin-field">
-            <label>Usuario de X (sin o con @)</label>
-            <input type="text" id="pokeUser" placeholder="@usuario">
-          </div>
-          <div class="admin-field">
-            <label>Naturaleza</label>
-            <input type="text" id="pokeNature" placeholder="Ej: Alegre">
-          </div>
-          <div class="admin-field">
-            <label>Habilidad</label>
-            <input type="text" id="pokeAbility" placeholder="Ej: Intimidación">
-          </div>
-          <div class="admin-field full">
-            <label>4 Movimientos (separados por comas)</label>
-            <input type="text" id="pokeMoves" placeholder="Ataque 1, Ataque 2, Ataque 3, Ataque 4">
-          </div>
-          <div class="admin-field full">
-            <label>Historia / Nota extra (opcional)</label>
-            <input type="text" id="pokeStory" placeholder="Si lo dejas vacío se rellena solo con la ruta y el @">
-          </div>
-        </div>
-
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:1rem;">
-          <button class="admin-btn gold" onclick="addPokemonLive(true)">📋 Añadir y Copiar HTML</button>
-          <button class="admin-btn green" onclick="publishToGithub()">🚀 Publicar directo en GitHub</button>
-        </div>
-        <div id="adminMsg" style="margin-top:0.6rem; font-size:0.8rem; color:#4ade80;">🚀 ¡Publicado en GitHub! Tardará ~30 segundos en verse en vivo.</div>
-      </div>
-
-      <!-- PESTAÑA 2: GESTIONAR / ELIMINAR / MOVER POKÉMON -->
-      <div id="tabManage" class="admin-tab-content" style="display: none;">
-        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.8rem;">
-          Elimina Pokémon o muévelos entre Equipo, PC y Cementerio. Al terminar, pulsa <strong>Guardar cambios en GitHub</strong>.
-        </p>
-        <div id="manageListContainer" style="display:flex; flex-direction:column; gap:8px; max-height:46vh; overflow-y:auto; padding-right:4px;"><div style="font-size:0.78rem; font-weight:800; color:#facc15; margin-top:6px;">⚡ Equipo Titular (6)</div>
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px 10px;">
-              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10239.png" style="width:38px; height:38px; image-rendering:pixelated;">
-                <div style="overflow:hidden;">
-                  <div style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Turles ✨</div>
-                  <div style="font-size:0.72rem; color:#94a3b8;">Zoroark (Hisui) • Nv. 40</div>
-                </div>
-              </div>
-              <div style="display:flex; gap:4px; flex-shrink:0;">
-                
-                <button title="Mover al PC" onclick="movePokemonCard('teamGrid', 0, 'pcGrid')" style="background:#facc15; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">💻</button>
-                <button title="Mandar al Cementerio" onclick="movePokemonCard('teamGrid', 0, 'graveGrid')" style="background:#64748b; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">🕊️</button>
-                <button title="Eliminar definitivamente" onclick="deletePokemonCard('teamGrid', 0)" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
-              </div>
-            </div>
-          
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px 10px;">
-              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10184.png" style="width:38px; height:38px; image-rendering:pixelated;">
-                <div style="overflow:hidden;">
-                  <div style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Deltta</div>
-                  <div style="font-size:0.72rem; color:#94a3b8;">Toxtricity (Grave) • Nv. 39</div>
-                </div>
-              </div>
-              <div style="display:flex; gap:4px; flex-shrink:0;">
-                
-                <button title="Mover al PC" onclick="movePokemonCard('teamGrid', 1, 'pcGrid')" style="background:#facc15; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">💻</button>
-                <button title="Mandar al Cementerio" onclick="movePokemonCard('teamGrid', 1, 'graveGrid')" style="background:#64748b; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">🕊️</button>
-                <button title="Eliminar definitivamente" onclick="deletePokemonCard('teamGrid', 1)" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
-              </div>
-            </div>
-          
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px 10px;">
-              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/55.png" style="width:38px; height:38px; image-rendering:pixelated;">
-                <div style="overflow:hidden;">
-                  <div style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Jonas</div>
-                  <div style="font-size:0.72rem; color:#94a3b8;">Golduck • Nv. 39</div>
-                </div>
-              </div>
-              <div style="display:flex; gap:4px; flex-shrink:0;">
-                
-                <button title="Mover al PC" onclick="movePokemonCard('teamGrid', 2, 'pcGrid')" style="background:#facc15; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">💻</button>
-                <button title="Mandar al Cementerio" onclick="movePokemonCard('teamGrid', 2, 'graveGrid')" style="background:#64748b; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">🕊️</button>
-                <button title="Eliminar definitivamente" onclick="deletePokemonCard('teamGrid', 2)" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
-              </div>
-            </div>
-          
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px 10px;">
-              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10102.png" style="width:38px; height:38px; image-rendering:pixelated;">
-                <div style="overflow:hidden;">
-                  <div style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Hanabi</div>
-                  <div style="font-size:0.72rem; color:#94a3b8;">Sandslash (Alola) • Nv. 39</div>
-                </div>
-              </div>
-              <div style="display:flex; gap:4px; flex-shrink:0;">
-                
-                <button title="Mover al PC" onclick="movePokemonCard('teamGrid', 3, 'pcGrid')" style="background:#facc15; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">💻</button>
-                <button title="Mandar al Cementerio" onclick="movePokemonCard('teamGrid', 3, 'graveGrid')" style="background:#64748b; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">🕊️</button>
-                <button title="Eliminar definitivamente" onclick="deletePokemonCard('teamGrid', 3)" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
-              </div>
-            </div>
-          
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px 10px;">
-              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/558.png" style="width:38px; height:38px; image-rendering:pixelated;">
-                <div style="overflow:hidden;">
-                  <div style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Japs</div>
-                  <div style="font-size:0.72rem; color:#94a3b8;">Crustle • Nv. 39</div>
-                </div>
-              </div>
-              <div style="display:flex; gap:4px; flex-shrink:0;">
-                
-                <button title="Mover al PC" onclick="movePokemonCard('teamGrid', 4, 'pcGrid')" style="background:#facc15; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">💻</button>
-                <button title="Mandar al Cementerio" onclick="movePokemonCard('teamGrid', 4, 'graveGrid')" style="background:#64748b; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">🕊️</button>
-                <button title="Eliminar definitivamente" onclick="deletePokemonCard('teamGrid', 4)" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
-              </div>
-            </div>
-          
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px 10px;">
-              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/169.png" style="width:38px; height:38px; image-rendering:pixelated;">
-                <div style="overflow:hidden;">
-                  <div style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Kanito</div>
-                  <div style="font-size:0.72rem; color:#94a3b8;">Crobat • Nv. 39</div>
-                </div>
-              </div>
-              <div style="display:flex; gap:4px; flex-shrink:0;">
-                
-                <button title="Mover al PC" onclick="movePokemonCard('teamGrid', 5, 'pcGrid')" style="background:#facc15; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">💻</button>
-                <button title="Mandar al Cementerio" onclick="movePokemonCard('teamGrid', 5, 'graveGrid')" style="background:#64748b; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">🕊️</button>
-                <button title="Eliminar definitivamente" onclick="deletePokemonCard('teamGrid', 5)" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
-              </div>
-            </div>
-          <div style="font-size:0.78rem; font-weight:800; color:#facc15; margin-top:6px;">💻 Caja del PC (8)</div>
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px 10px;">
-              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/527.png" style="width:38px; height:38px; image-rendering:pixelated;">
-                <div style="overflow:hidden;">
-                  <div style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Cayden</div>
-                  <div style="font-size:0.72rem; color:#94a3b8;">Woobat • Nv. 34</div>
-                </div>
-              </div>
-              <div style="display:flex; gap:4px; flex-shrink:0;">
-                <button title="Mover al Equipo" onclick="movePokemonCard('pcGrid', 0, 'teamGrid')" style="background:#38bdf8; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">⚡</button>
-                
-                <button title="Mandar al Cementerio" onclick="movePokemonCard('pcGrid', 0, 'graveGrid')" style="background:#64748b; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">🕊️</button>
-                <button title="Eliminar definitivamente" onclick="deletePokemonCard('pcGrid', 0)" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
-              </div>
-            </div>
-          
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px 10px;">
-              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/845.png" style="width:38px; height:38px; image-rendering:pixelated;">
-                <div style="overflow:hidden;">
-                  <div style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Miau</div>
-                  <div style="font-size:0.72rem; color:#94a3b8;">Cramorant • Nv. 32</div>
-                </div>
-              </div>
-              <div style="display:flex; gap:4px; flex-shrink:0;">
-                <button title="Mover al Equipo" onclick="movePokemonCard('pcGrid', 1, 'teamGrid')" style="background:#38bdf8; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">⚡</button>
-                
-                <button title="Mandar al Cementerio" onclick="movePokemonCard('pcGrid', 1, 'graveGrid')" style="background:#64748b; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">🕊️</button>
-                <button title="Eliminar definitivamente" onclick="deletePokemonCard('pcGrid', 1)" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
-              </div>
-            </div>
-          
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px 10px;">
-              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10081.png" style="width:38px; height:38px; image-rendering:pixelated;">
-                <div style="overflow:hidden;">
-                  <div style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Declan</div>
-                  <div style="font-size:0.72rem; color:#94a3b8;">Pikachu Coqueta • Nv. 36</div>
-                </div>
-              </div>
-              <div style="display:flex; gap:4px; flex-shrink:0;">
-                <button title="Mover al Equipo" onclick="movePokemonCard('pcGrid', 2, 'teamGrid')" style="background:#38bdf8; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">⚡</button>
-                
-                <button title="Mandar al Cementerio" onclick="movePokemonCard('pcGrid', 2, 'graveGrid')" style="background:#64748b; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">🕊️</button>
-                <button title="Eliminar definitivamente" onclick="deletePokemonCard('pcGrid', 2)" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
-              </div>
-            </div>
-          
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px 10px;">
-              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/402.png" style="width:38px; height:38px; image-rendering:pixelated;">
-                <div style="overflow:hidden;">
-                  <div style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Cachorrão</div>
-                  <div style="font-size:0.72rem; color:#94a3b8;">Kricketune • Nv. 34</div>
-                </div>
-              </div>
-              <div style="display:flex; gap:4px; flex-shrink:0;">
-                <button title="Mover al Equipo" onclick="movePokemonCard('pcGrid', 3, 'teamGrid')" style="background:#38bdf8; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">⚡</button>
-                
-                <button title="Mandar al Cementerio" onclick="movePokemonCard('pcGrid', 3, 'graveGrid')" style="background:#64748b; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">🕊️</button>
-                <button title="Eliminar definitivamente" onclick="deletePokemonCard('pcGrid', 3)" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
-              </div>
-            </div>
-          
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px 10px;">
-              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/899.png" style="width:38px; height:38px; image-rendering:pixelated;">
-                <div style="overflow:hidden;">
-                  <div style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Etihad</div>
-                  <div style="font-size:0.72rem; color:#94a3b8;">Wyrdeer • Nv. 34</div>
-                </div>
-              </div>
-              <div style="display:flex; gap:4px; flex-shrink:0;">
-                <button title="Mover al Equipo" onclick="movePokemonCard('pcGrid', 4, 'teamGrid')" style="background:#38bdf8; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">⚡</button>
-                
-                <button title="Mandar al Cementerio" onclick="movePokemonCard('pcGrid', 4, 'graveGrid')" style="background:#64748b; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">🕊️</button>
-                <button title="Eliminar definitivamente" onclick="deletePokemonCard('pcGrid', 4)" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
-              </div>
-            </div>
-          
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px 10px;">
-              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/589.png" style="width:38px; height:38px; image-rendering:pixelated;">
-                <div style="overflow:hidden;">
-                  <div style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Lexbel</div>
-                  <div style="font-size:0.72rem; color:#94a3b8;">Escavalier • Nv. 37</div>
-                </div>
-              </div>
-              <div style="display:flex; gap:4px; flex-shrink:0;">
-                <button title="Mover al Equipo" onclick="movePokemonCard('pcGrid', 5, 'teamGrid')" style="background:#38bdf8; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">⚡</button>
-                
-                <button title="Mandar al Cementerio" onclick="movePokemonCard('pcGrid', 5, 'graveGrid')" style="background:#64748b; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">🕊️</button>
-                <button title="Eliminar definitivamente" onclick="deletePokemonCard('pcGrid', 5)" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
-              </div>
-            </div>
-          
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px 10px;">
-              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/571.png" style="width:38px; height:38px; image-rendering:pixelated;">
-                <div style="overflow:hidden;">
-                  <div style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">JD</div>
-                  <div style="font-size:0.72rem; color:#94a3b8;">Zoroark • Nv. 38</div>
-                </div>
-              </div>
-              <div style="display:flex; gap:4px; flex-shrink:0;">
-                <button title="Mover al Equipo" onclick="movePokemonCard('pcGrid', 6, 'teamGrid')" style="background:#38bdf8; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">⚡</button>
-                
-                <button title="Mandar al Cementerio" onclick="movePokemonCard('pcGrid', 6, 'graveGrid')" style="background:#64748b; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">🕊️</button>
-                <button title="Eliminar definitivamente" onclick="deletePokemonCard('pcGrid', 6)" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
-              </div>
-            </div>
-          
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px 10px;">
-              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/969.png" style="width:38px; height:38px; image-rendering:pixelated;">
-                <div style="overflow:hidden;">
-                  <div style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Grazilisa</div>
-                  <div style="font-size:0.72rem; color:#94a3b8;">Glimmet • Nv. 33</div>
-                </div>
-              </div>
-              <div style="display:flex; gap:4px; flex-shrink:0;">
-                <button title="Mover al Equipo" onclick="movePokemonCard('pcGrid', 7, 'teamGrid')" style="background:#38bdf8; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">⚡</button>
-                
-                <button title="Mandar al Cementerio" onclick="movePokemonCard('pcGrid', 7, 'graveGrid')" style="background:#64748b; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">🕊️</button>
-                <button title="Eliminar definitivamente" onclick="deletePokemonCard('pcGrid', 7)" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
-              </div>
-            </div>
-          <div style="font-size:0.78rem; font-weight:800; color:#facc15; margin-top:6px;">🕊️ Cementerio (6)</div>
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px 10px;">
-              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/509.png" style="width:38px; height:38px; image-rendering:pixelated;">
-                <div style="overflow:hidden;">
-                  <div style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">LA Gatita</div>
-                  <div style="font-size:0.72rem; color:#94a3b8;">Purrloin • Nv. 12</div>
-                </div>
-              </div>
-              <div style="display:flex; gap:4px; flex-shrink:0;">
-                <button title="Mover al Equipo" onclick="movePokemonCard('graveGrid', 0, 'teamGrid')" style="background:#38bdf8; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">⚡</button>
-                <button title="Mover al PC" onclick="movePokemonCard('graveGrid', 0, 'pcGrid')" style="background:#facc15; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">💻</button>
-                
-                <button title="Eliminar definitivamente" onclick="deletePokemonCard('graveGrid', 0)" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
-              </div>
-            </div>
-          
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px 10px;">
-              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/3.png" style="width:38px; height:38px; image-rendering:pixelated;">
-                <div style="overflow:hidden;">
-                  <div style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Teddy</div>
-                  <div style="font-size:0.72rem; color:#94a3b8;">Venusaur • Nv. 38</div>
-                </div>
-              </div>
-              <div style="display:flex; gap:4px; flex-shrink:0;">
-                <button title="Mover al Equipo" onclick="movePokemonCard('graveGrid', 1, 'teamGrid')" style="background:#38bdf8; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">⚡</button>
-                <button title="Mover al PC" onclick="movePokemonCard('graveGrid', 1, 'pcGrid')" style="background:#facc15; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">💻</button>
-                
-                <button title="Eliminar definitivamente" onclick="deletePokemonCard('graveGrid', 1)" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
-              </div>
-            </div>
-          
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px 10px;">
-              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/206.png" style="width:38px; height:38px; image-rendering:pixelated;">
-                <div style="overflow:hidden;">
-                  <div style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Tøkøsky</div>
-                  <div style="font-size:0.72rem; color:#94a3b8;">Dunsparce • Nv. 28</div>
-                </div>
-              </div>
-              <div style="display:flex; gap:4px; flex-shrink:0;">
-                <button title="Mover al Equipo" onclick="movePokemonCard('graveGrid', 2, 'teamGrid')" style="background:#38bdf8; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">⚡</button>
-                <button title="Mover al PC" onclick="movePokemonCard('graveGrid', 2, 'pcGrid')" style="background:#facc15; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">💻</button>
-                
-                <button title="Eliminar definitivamente" onclick="deletePokemonCard('graveGrid', 2)" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
-              </div>
-            </div>
-          
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px 10px;">
-              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/552.png" style="width:38px; height:38px; image-rendering:pixelated;">
-                <div style="overflow:hidden;">
-                  <div style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Shalv</div>
-                  <div style="font-size:0.72rem; color:#94a3b8;">Krokorok • Nv. 31</div>
-                </div>
-              </div>
-              <div style="display:flex; gap:4px; flex-shrink:0;">
-                <button title="Mover al Equipo" onclick="movePokemonCard('graveGrid', 3, 'teamGrid')" style="background:#38bdf8; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">⚡</button>
-                <button title="Mover al PC" onclick="movePokemonCard('graveGrid', 3, 'pcGrid')" style="background:#facc15; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">💻</button>
-                
-                <button title="Eliminar definitivamente" onclick="deletePokemonCard('graveGrid', 3)" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
-              </div>
-            </div>
-          
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px 10px;">
-              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/823.png" style="width:38px; height:38px; image-rendering:pixelated;">
-                <div style="overflow:hidden;">
-                  <div style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Dani</div>
-                  <div style="font-size:0.72rem; color:#94a3b8;">Corviknight • Nv. 38</div>
-                </div>
-              </div>
-              <div style="display:flex; gap:4px; flex-shrink:0;">
-                <button title="Mover al Equipo" onclick="movePokemonCard('graveGrid', 4, 'teamGrid')" style="background:#38bdf8; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">⚡</button>
-                <button title="Mover al PC" onclick="movePokemonCard('graveGrid', 4, 'pcGrid')" style="background:#facc15; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">💻</button>
-                
-                <button title="Eliminar definitivamente" onclick="deletePokemonCard('graveGrid', 4)" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
-              </div>
-            </div>
-          
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px 10px;">
-              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/554.png" style="width:38px; height:38px; image-rendering:pixelated;">
-                <div style="overflow:hidden;">
-                  <div style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Victor</div>
-                  <div style="font-size:0.72rem; color:#94a3b8;">Darumaka • Nv. 34</div>
-                </div>
-              </div>
-              <div style="display:flex; gap:4px; flex-shrink:0;">
-                <button title="Mover al Equipo" onclick="movePokemonCard('graveGrid', 5, 'teamGrid')" style="background:#38bdf8; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">⚡</button>
-                <button title="Mover al PC" onclick="movePokemonCard('graveGrid', 5, 'pcGrid')" style="background:#facc15; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">💻</button>
-                
-                <button title="Eliminar definitivamente" onclick="deletePokemonCard('graveGrid', 5)" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
-              </div>
-            </div>
-          </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:1rem;">
-          <button class="admin-btn green" onclick="publishToGithub()">🚀 Guardar cambios en GitHub</button>
-        </div>
-        <div id="manageMsg" style="margin-top:0.6rem; font-size:0.8rem; color:#4ade80;">✅ Victor movido y actualizado. Pulsa "Guardar cambios en GitHub".</div>
-      </div>
-
-      <!-- PESTAÑA 3: MARCADOR -->
-      <div id="tabStats" class="admin-tab-content" style="display: none;">
-        <div class="admin-grid">
-          <div class="admin-field full">
-            <label>Partida Activa</label>
-            <input type="text" id="editGame" value="Pokémon Boundless Black 2">
-          </div>
-          <div class="admin-field">
-            <label>Medallas</label>
-            <input type="text" id="editBadges" value="5 / 8">
-          </div>
-          <div class="admin-field">
-            <label>Bajas en Combate</label>
-            <input type="text" id="editDeaths" value="7 🕊️">
-          </div>
-        </div>
-        <div style="display:flex; gap:8px; margin-top:1rem;">
-          <button class="admin-btn gold" onclick="applyStatsLive()">Aplicar en vista</button>
-          <button class="admin-btn green" onclick="publishToGithub()">🚀 Guardar en GitHub</button>
-        </div>
-      </div>
-
-      <!-- PESTAÑA 4: CONFIGURACIÓN GITHUB -->
-      <div id="tabGithub" class="admin-tab-content" style="display: none;">
-        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.7rem;">
-          Si configuras tu Token de GitHub (solo se guarda en este navegador), podrás guardar cambios con 1 clic sin abrir GitHub.
-        </p>
-        <div class="admin-grid">
-          <div class="admin-field">
-            <label>Tu usuario de GitHub</label>
-            <input type="text" id="ghOwner" placeholder="tu-usuario">
-          </div>
-          <div class="admin-field">
-            <label>Nombre del repositorio</label>
-            <input type="text" id="ghRepo" placeholder="tu-usuario.github.io">
-          </div>
-          <div class="admin-field full">
-            <label>Personal Access Token (con permiso repo)</label>
-            <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx">
-          </div>
-        </div>
-        <button class="admin-btn gold" style="margin-top:0.8rem;" onclick="saveGhConfig()">💾 Guardar configuración local</button>
-      </div>
-    </div>
-  </div>
-
-      <div class="admin-tabs">
-        <button class="admin-tab" onclick="switchAdminTab('tabAddPoke', this)">➕ Añadir Pokémon</button>
-        <button class="admin-tab" onclick="switchAdminTab('tabStats', this)">📊 Marcador</button>
-        <button class="admin-tab" onclick="switchAdminTab('tabGithub', this)">⚙️ Auto-GitHub</button>
-      </div>
-
-      <!-- PESTAÑA 1: AÑADIR POKÉMON CON BUSCADOR -->
-     <!-- PESTAÑA 1: AÑADIR POKÉMON CON BUSCADOR -->
       <div id="tabAddPoke" class="admin-tab-content">
         <div class="admin-field full">
           <label>🔍 Buscar Pokémon en PokeAPI (ej: charizard, zoroark-hisui, sandslash-alola, toxtricity-low-key)</label>
@@ -1745,8 +1286,20 @@
         <div id="adminMsg" style="margin-top:0.6rem; font-size:0.8rem; color:#4ade80;"></div>
       </div>
 
-      <!-- PESTAÑA 2: MARCADOR -->
-      <div id="tabStats" class="admin-tab-content" style="display:none;">
+      <!-- PESTAÑA 2: GESTIONAR / ELIMINAR / MOVER POKÉMON -->
+      <div id="tabManage" class="admin-tab-content" style="display: none;">
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.8rem;">
+          Elimina Pokémon o muévelos entre Equipo, PC y Cementerio. Al terminar, pulsa <strong>Guardar cambios en GitHub</strong>.
+        </p>
+        <div id="manageListContainer" style="display:flex; flex-direction:column; gap:8px; max-height:46vh; overflow-y:auto; padding-right:4px;"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:1rem;">
+          <button class="admin-btn green" onclick="publishToGithub()">🚀 Guardar cambios en GitHub</button>
+        </div>
+        <div id="manageMsg" style="margin-top:0.6rem; font-size:0.8rem; color:#4ade80;"></div>
+      </div>
+
+      <!-- PESTAÑA 3: MARCADOR -->
+      <div id="tabStats" class="admin-tab-content" style="display: none;">
         <div class="admin-grid">
           <div class="admin-field full">
             <label>Partida Activa</label>
@@ -1767,7 +1320,7 @@
         </div>
       </div>
 
-      <!-- PESTAÑA 3: CONFIGURACIÓN GITHUB -->
+      <!-- PESTAÑA 4: CONFIGURACIÓN GITHUB -->
       <div id="tabGithub" class="admin-tab-content" style="display: none;">
         <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.7rem;">
           Si configuras tu Token de GitHub (solo se guarda en este navegador), podrás guardar cambios con 1 clic sin abrir GitHub.
@@ -1788,8 +1341,8 @@
         </div>
         <button class="admin-btn gold" style="margin-top:0.8rem;" onclick="saveGhConfig()">💾 Guardar configuración local</button>
       </div>
-    
-  
+    </div>
+  </div>
 
   <script>
     // Abrir compuertas de Pokédex al cargar la web
@@ -2094,15 +1647,23 @@
       }
       applyStatsLive();
 
-      // Clonar documento limpio sin el panel abierto
+      // Clonar documento limpio sin el panel abierto ni listas temporales
       const clone = document.documentElement.cloneNode(true);
       clone.querySelector('#adminDrawer').classList.remove('open');
       clone.querySelector('#adminFab').style.display = 'none';
       clone.querySelector('#pokedexIntro').classList.remove('opened');
+      if (clone.querySelector('#manageListContainer')) clone.querySelector('#manageListContainer').innerHTML = '';
+      if (clone.querySelector('#naturesList')) clone.querySelector('#naturesList').innerHTML = '';
+      if (clone.querySelector('#abilitiesList')) clone.querySelector('#abilitiesList').innerHTML = '';
+      if (clone.querySelector('#movesList')) clone.querySelector('#movesList').innerHTML = '';
+      if (clone.querySelector('#adminMsg')) clone.querySelector('#adminMsg').innerText = '';
+      if (clone.querySelector('#manageMsg')) clone.querySelector('#manageMsg').innerText = '';
+
       const fullHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
 
       msg.innerText = '⏳ Subiendo cambios a GitHub...';
-if (document.getElementById('manageMsg')) document.getElementById('manageMsg').innerText = msg.innerText;
+      if (document.getElementById('manageMsg')) document.getElementById('manageMsg').innerText = msg.innerText;
+
       try {
         const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/index.html`;
         const getRes = await fetch(apiUrl, { headers: { Authorization: `token ${token}` } });
@@ -2124,11 +1685,12 @@ if (document.getElementById('manageMsg')) document.getElementById('manageMsg').i
 
         if (!putRes.ok) throw new Error('Error al guardar en GitHub');
         msg.innerText = '🚀 ¡Publicado en GitHub! Tardará ~30 segundos en verse en vivo.';
-if (document.getElementById('manageMsg')) document.getElementById('manageMsg').innerText = msg.innerText;
+        if (document.getElementById('manageMsg')) document.getElementById('manageMsg').innerText = msg.innerText;
       } catch (e) {
         msg.innerText = '❌ Error al conectar con GitHub. Revisa tu Token y nombre de repo.';
       }
     }
+
     /* =======================================================
        GESTIÓN: ELIMINAR Y MOVER POKÉMON EXISTENTES
        ======================================================= */
@@ -2205,29 +1767,24 @@ if (document.getElementById('manageMsg')) document.getElementById('manageMsg').i
       const moves = card.dataset.moves || 'Placaje, Gruñido, -, -';
       let story = card.dataset.story || '';
 
-      // Extraer el @usuario si existe en la historia o en los metadatos
       const userMatch = (story + ' ' + meta).match(/@[a-zA-Z0-9_]+/);
       const userTag = userMatch ? userMatch[0] : '';
 
-      // Guardar la ruta original la primera vez que se mueve desde Equipo/PC
       if (fromGridId !== 'graveGrid' && !card.dataset.origRoute) {
         card.dataset.origRoute = meta.split('•')[0].trim();
       }
       const origRoute = card.dataset.origRoute || 'Ruta desconocida';
 
       if (toGridId === 'graveGrid') {
-        // Pasa al Cementerio: preguntar causa de muerte
         const cause = prompt(`¿Cómo cayó ${nick}? (Ej: Fennekin de Xana, Líder Camelia...)`, 'En combate');
-        if (cause === null) return; // Si pulsas Cancelar, no se mueve
+        if (cause === null) return;
         const cleanCause = cause.trim() || 'En combate';
         meta = cleanCause;
         story = `Caído en combate (${cleanCause}).${userTag ? ' Mote propuesto por ' + userTag + '.' : ''}`;
       } else if (fromGridId === 'graveGrid') {
-        // Sale del Cementerio hacia Equipo o PC: restaurar ruta original
         meta = (toGridId === 'teamGrid' && userTag) ? `${origRoute} • Por ${userTag}` : origRoute;
         story = `Capturado en ${origRoute}.${userTag ? ' Mote propuesto por ' + userTag + '.' : ''}`;
       } else {
-        // Movimiento entre Equipo y PC
         meta = (toGridId === 'teamGrid' && userTag) ? `${origRoute} • Por ${userTag}` : origRoute;
       }
 
@@ -2263,12 +1820,5 @@ if (document.getElementById('manageMsg')) document.getElementById('manageMsg').i
       if (m) m.innerText = `✅ ${nick} movido y actualizado. Pulsa "Guardar cambios en GitHub".`;
     }
   </script>
-
-
-
-
-
-
-
-
-</body></html>
+</body>
+</html>
