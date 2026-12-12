@@ -836,7 +836,7 @@
     .admin-btn.gold { background: #facc15; }
     .admin-btn.green { background: #22c55e; }
   </style>
-<style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style></head>
+<style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style></head>
 <body>
 
   <!-- INTRO POKÉDEX -->
@@ -1097,11 +1097,7 @@
           </div>
 
           
-<div data-nature="Rara" data-ability="Entusiasmo" data-moves="Puño Fuego, Tambor, Avivar, Imagen" data-story="Capturado en Mega Mawile de Valeria. Mote propuesto por @VictorSNN." class="grave-card">
-          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/554.png" alt="Darumaka • Nv. 34">
-          <h3>Victor</h3>
-          <div class="poke-species">Darumaka • Nv. 34</div>
-          <div class="poke-meta">Mega Mawile de Valeria</div></div><div data-nature="Plácida" data-ability="Presión" data-moves="Ala de Acero, Pico Taladro, Ladrón, Pájaro Osado" data-story="Capturado en Mega Excadrill de Yakon. Mote propuesto por @Danilure_." class="grave-card">
+<div data-nature="Plácida" data-ability="Presión" data-moves="Ala de Acero, Pico Taladro, Ladrón, Pájaro Osado" data-story="Capturado en Mega Excadrill de Yakon. Mote propuesto por @Danilure_." class="grave-card">
           <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/823.png" alt="Corviknight • Nv. 38">
           <h3>Dani</h3>
           <div class="poke-species">Corviknight • Nv. 38</div>
@@ -1112,7 +1108,11 @@
             <div class="poke-species">Venusaur • Nv. 38</div>
             <div class="poke-meta">Mega Excadrill de Yakon</div>
           </div>
-</div>
+<div data-nature="Rara" data-ability="Entusiasmo" data-moves="Puño Fuego, Tambor, Avivar, Imagen" data-story="Caído en combate (En combate contra el Mega Mawile de Valeria). Mote propuesto por @VictorSNN." data-orig-route="Ruta desconocida" class="grave-card">
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/554.png" alt="Darumaka • Nv. 34">
+          <h3>Victor</h3>
+          <div class="poke-species">Darumaka • Nv. 34</div>
+          <div class="poke-meta">En combate contra el Mega Mawile de Valeria</div></div></div>
       </section>
 
       <!-- SECCIÓN 4: REGLAS -->
@@ -1188,14 +1188,14 @@
       </div>
 
       <div class="admin-tabs">
-        <button class="admin-tab active" onclick="switchAdminTab('tabAddPoke', this)">➕ Añadir</button>
-        <button class="admin-tab" onclick="switchAdminTab('tabManage', this); renderManageList()">🗑️ Gestionar</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabAddPoke', this)">➕ Añadir</button>
+        <button class="admin-tab active" onclick="switchAdminTab('tabManage', this); renderManageList()">🗑️ Gestionar</button>
         <button class="admin-tab" onclick="switchAdminTab('tabStats', this)">📊 Marcador</button>
         <button class="admin-tab" onclick="switchAdminTab('tabGithub', this)">⚙️ Auto-GitHub</button>
       </div>
 
       <!-- PESTAÑA 1: AÑADIR POKÉMON CON BUSCADOR -->
-      <div id="tabAddPoke" class="admin-tab-content" style="display: block;">
+      <div id="tabAddPoke" class="admin-tab-content" style="display: none;">
         <div class="admin-field full">
           <label>🔍 Buscar Pokémon en PokeAPI (ej: charizard, zoroark-hisui, sandslash-alola, toxtricity-low-key)</label>
           <div style="display:flex; gap:6px;">
@@ -1269,7 +1269,7 @@
       </div>
 
       <!-- PESTAÑA 2: GESTIONAR / ELIMINAR / MOVER POKÉMON -->
-      <div id="tabManage" class="admin-tab-content" style="display: none;">
+      <div id="tabManage" class="admin-tab-content" style="display: block;">
         <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.8rem;">
           Elimina Pokémon o muévelos entre Equipo, PC y Cementerio. Al terminar, pulsa <strong>Guardar cambios en GitHub</strong>.
         </p>
@@ -1497,7 +1497,7 @@
                 <button title="Eliminar definitivamente" onclick="deletePokemonCard('pcGrid', 7)" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
               </div>
             </div>
-          <div style="font-size:0.78rem; font-weight:800; color:#facc15; margin-top:6px;">🕊️ Cementerio (5)</div>
+          <div style="font-size:0.78rem; font-weight:800; color:#facc15; margin-top:6px;">🕊️ Cementerio (6)</div>
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px 10px;">
               <div style="display:flex; align-items:center; gap:8px; min-width:0;">
                 <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/509.png" style="width:38px; height:38px; image-rendering:pixelated;">
@@ -1548,10 +1548,10 @@
           
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px 10px;">
               <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/554.png" style="width:38px; height:38px; image-rendering:pixelated;">
+                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/823.png" style="width:38px; height:38px; image-rendering:pixelated;">
                 <div style="overflow:hidden;">
-                  <div style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Victor</div>
-                  <div style="font-size:0.72rem; color:#94a3b8;">Darumaka • Nv. 34</div>
+                  <div style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Dani</div>
+                  <div style="font-size:0.72rem; color:#94a3b8;">Corviknight • Nv. 38</div>
                 </div>
               </div>
               <div style="display:flex; gap:4px; flex-shrink:0;">
@@ -1564,10 +1564,10 @@
           
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px 10px;">
               <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/823.png" style="width:38px; height:38px; image-rendering:pixelated;">
+                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/3.png" style="width:38px; height:38px; image-rendering:pixelated;">
                 <div style="overflow:hidden;">
-                  <div style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Dani</div>
-                  <div style="font-size:0.72rem; color:#94a3b8;">Corviknight • Nv. 38</div>
+                  <div style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Teddy</div>
+                  <div style="font-size:0.72rem; color:#94a3b8;">Venusaur • Nv. 38</div>
                 </div>
               </div>
               <div style="display:flex; gap:4px; flex-shrink:0;">
@@ -1577,11 +1577,27 @@
                 <button title="Eliminar definitivamente" onclick="deletePokemonCard('graveGrid', 4)" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
               </div>
             </div>
+          
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:6px 10px;">
+              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/554.png" style="width:38px; height:38px; image-rendering:pixelated;">
+                <div style="overflow:hidden;">
+                  <div style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Victor</div>
+                  <div style="font-size:0.72rem; color:#94a3b8;">Darumaka • Nv. 34</div>
+                </div>
+              </div>
+              <div style="display:flex; gap:4px; flex-shrink:0;">
+                <button title="Mover al Equipo" onclick="movePokemonCard('graveGrid', 5, 'teamGrid')" style="background:#38bdf8; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">⚡</button>
+                <button title="Mover al PC" onclick="movePokemonCard('graveGrid', 5, 'pcGrid')" style="background:#facc15; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">💻</button>
+                
+                <button title="Eliminar definitivamente" onclick="deletePokemonCard('graveGrid', 5)" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
+              </div>
+            </div>
           </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:1rem;">
           <button class="admin-btn green" onclick="publishToGithub()">🚀 Guardar cambios en GitHub</button>
         </div>
-        <div id="manageMsg" style="margin-top:0.6rem; font-size:0.8rem; color:#4ade80;">✅ Dani movido. Pulsa "Guardar cambios en GitHub".</div>
+        <div id="manageMsg" style="margin-top:0.6rem; font-size:0.8rem; color:#4ade80;">✅ Victor movido y actualizado. Pulsa "Guardar cambios en GitHub".</div>
       </div>
 
       <!-- PESTAÑA 3: MARCADOR -->
@@ -2138,6 +2154,7 @@ if (document.getElementById('manageMsg')) document.getElementById('manageMsg').i
       if (m) m.innerText = `✅ ${nick} movido y actualizado. Pulsa "Guardar cambios en GitHub".`;
     }
   </script>
+
 
 
 
