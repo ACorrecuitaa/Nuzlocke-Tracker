@@ -929,6 +929,75 @@
       font-size: 0.68rem;
       color: #94a3b8;
     }
+    /* VISOR DETALLADO DE MOVIMIENTO AL PASAR EL RATÓN O PULSAR */
+    .move-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 0.5rem 0.55rem;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    }
+
+    .move-pill:hover, .move-pill.selected {
+      transform: translateY(-2px);
+      background: #1e293b;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25);
+    }
+
+    .move-pill-top {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .move-pill-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.68rem;
+      color: #94a3b8;
+    }
+
+    .move-inspector {
+      display: none;
+      margin-top: 0.65rem;
+      background: #090d16;
+      border: 1.5px solid var(--poke-blue);
+      border-radius: 10px;
+      padding: 0.75rem 0.85rem;
+      font-size: 0.8rem;
+      animation: dexDropIn 0.15s ease-out;
+    }
+
+    .move-inspector.open {
+      display: block;
+    }
+
+    .move-inspector-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0.45rem 0;
+    }
+
+    .move-stat-chip {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .move-inspector-desc {
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
   </style>
 <style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style></head>
 <body>
@@ -1515,6 +1584,94 @@
     });
 
     // Abrir ficha enriquecida al pulsar cualquier Pokémon
+    // Crear la ventana emergente de ficha Pokémon automáticamente si no existe en el HTML
+    function ensurePokeModalExists() {
+      if (document.getElementById('pokeModal')) return;
+      const modalHtml = `
+        <div id="pokeModal" class="modal-overlay" onclick="closeModal(event)">
+          <div class="modal-box">
+            <button class="modal-close" onclick="closeModal(event, true)">✕</button>
+            <div class="modal-header">
+              <img id="m-img" src="" alt="Sprite">
+              <div>
+                <h3 id="m-name" style="font-size: 1.3rem;">Mote</h3>
+                <div id="m-species" style="color: var(--poke-blue); font-weight: 700; font-size: 0.9rem;">Especie</div>
+                <div id="m-meta" style="color: var(--text-muted); font-size: 0.8rem; margin-top: 2px;">Origen</div>
+              </div>
+            </div>
+            <div class="modal-grid">
+              <div class="modal-stat"><span>Naturaleza</span><strong id="m-nature">-</strong></div>
+              <div class="modal-stat"><span>Habilidad</span><strong id="m-ability">-</strong></div>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Movimientos (pasa el ratón o pulsa)</div>
+            <div class="moves-grid" id="m-moves"></div>
+            <div class="move-inspector" id="m-move-detail"></div>
+            <div class="modal-story" id="m-story">Sin notas adicionales.</div>
+          </div>
+        </div>
+      `;
+      document.body.insertAdjacentHTML('beforeend', modalHtml);
+    }
+
+    const moveDescCache = JSON.parse(localStorage.getItem('r01_move_desc_es') || '{}');
+
+    async function fetchMoveDescriptionEs(moveId) {
+      if (!moveId) return 'Sin descripción disponible.';
+      if (moveDescCache[moveId]) return moveDescCache[moveId];
+      try {
+        const res = await fetch(`https://pokeapi.co/api/v2/move/${moveId}/`);
+        const data = await res.json();
+        const esFlavors = data.flavor_text_entries.filter(f => f.language.name === 'es');
+        const text = esFlavors.length
+          ? esFlavors[esFlavors.length - 1].flavor_text.replace(/\s+/g, ' ').trim()
+          : 'Sin descripción en español disponible.';
+        moveDescCache[moveId] = text;
+        localStorage.setItem('r01_move_desc_es', JSON.stringify(moveDescCache));
+        return text;
+      } catch {
+        return 'No se pudo cargar la descripción.';
+      }
+    }
+
+    async function inspectModalMove(pillEl) {
+      document.querySelectorAll('.move-pill').forEach(p => p.classList.remove('selected'));
+      pillEl.classList.add('selected');
+
+      const box = document.getElementById('m-move-detail');
+      if (!box) return;
+
+      const name = pillEl.dataset.mname || '';
+      const id = pillEl.dataset.mid || '';
+      const typeName = pillEl.dataset.mtype || 'Normal';
+      const typeBg = pillEl.dataset.mbg || '#94a3b8';
+      const typeFg = pillEl.dataset.mfg || '#090d16';
+      const dmg = pillEl.dataset.mdmg || '';
+      const pow = pillEl.dataset.mpow || '—';
+      const acc = pillEl.dataset.macc ? `${pillEl.dataset.macc}%` : '—';
+      const pp = pillEl.dataset.mpp || '—';
+
+      box.style.borderColor = typeBg;
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong style="font-size:0.92rem; color:#fff;">${name}</strong>
+          <span class="dex-tag" style="background:${typeBg}; color:${typeFg};">${typeName}</span>
+        </div>
+        <div class="move-inspector-stats">
+          ${dmg ? `<span class="move-stat-chip">${dmg}</span>` : ''}
+          <span class="move-stat-chip">⚔️ Potencia: ${pow}</span>
+          <span class="move-stat-chip">🎯 Precisión: ${acc}</span>
+          <span class="move-stat-chip">🔋 PP: ${pp}</span>
+        </div>
+        <div class="move-inspector-desc" id="m-move-desc-text">⏳ Cargando descripción oficial...</div>
+      `;
+      box.classList.add('open');
+
+      const desc = await fetchMoveDescriptionEs(id);
+      const descEl = document.getElementById('m-move-desc-text');
+      if (descEl) descEl.innerText = desc;
+    }
+
+    // Abrir ficha enriquecida al pulsar cualquier Pokémon
     document.addEventListener('click', async function(e) {
       if (!e.target.closest('.dex-ac-wrap')) {
         document.querySelectorAll('.dex-ac-menu').forEach(m => m.classList.remove('open'));
@@ -1523,7 +1680,8 @@
       const card = e.target.closest('.poke-card:not(.empty), .grave-card, .pc-card');
       if (!card) return;
 
-      // Asegurar que la base de datos de tipos y naturalezas esté lista
+      ensurePokeModalExists();
+
       if (typeof initSpanishPokedexData === 'function' && !dexCatalogLoaded) {
         await initSpanishPokedexData();
       }
@@ -1539,7 +1697,6 @@
       document.getElementById('m-species').innerText = species;
       document.getElementById('m-meta').innerText = meta;
 
-      // Naturaleza con +Stat / -Stat
       const rawNature = (card.dataset.nature || 'Desconocida').trim();
       const natObj = (typeof ROTOM_NATURES !== 'undefined')
         ? ROTOM_NATURES.find(n => normText(n.name) === normText(rawNature))
@@ -1560,7 +1717,12 @@
       modalBox.style.borderColor = card.classList.contains('shiny') ? '#facc15' : 'var(--poke-blue)';
       modalBox.style.boxShadow = card.classList.contains('shiny') ? '0 0 28px rgba(250, 204, 21, 0.45)' : '0 10px 30px rgba(0, 0, 0, 0.6)';
 
-      // Renderizar cada movimiento con su Tipo, Categoría y Potencia
+      const detailBox = document.getElementById('m-move-detail');
+      if (detailBox) {
+        detailBox.classList.remove('open');
+        detailBox.innerHTML = '';
+      }
+
       const moves = (card.dataset.moves || 'Placaje, Gruñido, -, -').split(',');
       document.getElementById('m-moves').innerHTML = moves.map(rawMove => {
         const mName = rawMove.trim();
@@ -1578,7 +1740,19 @@
           const dmg = (typeof DMG_CLASS !== 'undefined' && DMG_CLASS[moveInfo.d]) ? DMG_CLASS[moveInfo.d] : '';
           const pow = moveInfo.p ? ` • ${moveInfo.p}` : '';
           return `
-            <div class="move-pill" style="border-color: ${tp.bg}66;">
+            <div class="move-pill"
+                 style="border-color: ${tp.bg}66;"
+                 data-mid="${moveInfo.id || ''}"
+                 data-mname="${mName}"
+                 data-mtype="${tp.name}"
+                 data-mbg="${tp.bg}"
+                 data-mfg="${tp.fg}"
+                 data-mdmg="${dmg}"
+                 data-mpow="${moveInfo.p || '—'}"
+                 data-macc="${moveInfo.a || ''}"
+                 data-mpp="${moveInfo.pp || '—'}"
+                 onmouseenter="inspectModalMove(this)"
+                 onclick="inspectModalMove(this)">
               <div class="move-pill-top">${mName}</div>
               <div class="move-pill-meta">
                 <span class="dex-tag" style="background:${tp.bg}; color:${tp.fg};">${tp.name}</span>
@@ -1669,25 +1843,27 @@
       if (dexCatalogLoaded) return;
       const statusEl = document.getElementById('dexCatalogStatus');
       try {
-        let cachedMoves = JSON.parse(localStorage.getItem('r01_rotom_moves_v2') || 'null');
+        let cachedMoves = JSON.parse(localStorage.getItem('r01_rotom_moves_v3') || 'null');
         let cachedAbilities = JSON.parse(localStorage.getItem('r01_rotom_abil_v2') || 'null');
 
         if (!cachedMoves || !cachedAbilities) {
-          if (statusEl) statusEl.innerText = '⏳ Descargando ataques con tipos, potencias y habilidades...';
+          if (statusEl) statusEl.innerText = '⏳ Descargando ataques con tipos, potencias, precisión y PP...';
           const [moveNamesCsv, movesDataCsv, abilNamesCsv] = await Promise.all([
             fetch('https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/move_names.csv').then(r => r.text()),
             fetch('https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/moves.csv').then(r => r.text()),
             fetch('https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/ability_names.csv').then(r => r.text())
           ]);
 
-          // Mapear stats de movimientos (id -> {type, power, dmg})
           const moveStatsMap = {};
           movesDataCsv.split('\n').slice(1).forEach(line => {
             const c = line.split(',');
             if (c[0]) {
               moveStatsMap[c[0]] = {
+                id: c[0],
                 t: c[3] || '1',
                 p: c[4] || '',
+                pp: c[5] || '',
+                a: c[6] || '',
                 d: c[9] || '1'
               };
             }
@@ -1698,8 +1874,8 @@
             const c = line.split(',');
             if (c[1] === '7' && c[2]) {
               const name = c[2].trim();
-              const st = moveStatsMap[c[0]] || { t: '1', p: '', d: '1' };
-              movesMap.set(name, { n: name, t: st.t, p: st.p, d: st.d });
+              const st = moveStatsMap[c[0]] || { id: c[0], t: '1', p: '', pp: '', a: '', d: '1' };
+              movesMap.set(name, { id: st.id, n: name, t: st.t, p: st.p, pp: st.pp, a: st.a, d: st.d });
             }
           });
 
@@ -1712,7 +1888,7 @@
           cachedMoves = Array.from(movesMap.values()).sort((a, b) => a.n.localeCompare(b.n, 'es'));
           cachedAbilities = Array.from(abilSet).sort((a, b) => a.localeCompare(b, 'es'));
 
-          localStorage.setItem('r01_rotom_moves_v2', JSON.stringify(cachedMoves));
+          localStorage.setItem('r01_rotom_moves_v3', JSON.stringify(cachedMoves));
           localStorage.setItem('r01_rotom_abil_v2', JSON.stringify(cachedAbilities));
         }
 
