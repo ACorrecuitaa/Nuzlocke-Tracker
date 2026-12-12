@@ -1041,6 +1041,13 @@
             <div class="poke-species">Pokémon</div>
             <div class="poke-meta">Ruta desconocida</div>
           </div>
+
+          <div class="pc-card" data-nature="Desconocida" data-ability="Desconocida" data-moves="Placaje, Gruñido, -, -" data-story="Capturado en Ruta desconocida.">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Pokémon">
+            <h3>Pokémon</h3>
+            <div class="poke-species">Pokémon</div>
+            <div class="poke-meta">Ruta desconocida</div>
+          </div>
 </div>
       </section>
 
@@ -1172,14 +1179,14 @@
       </div>
 
       <div class="admin-tabs">
-        <button class="admin-tab" onclick="switchAdminTab('tabAddPoke', this)">➕ Añadir</button>
-        <button class="admin-tab active" onclick="switchAdminTab('tabManage', this); renderManageList()">🗑️ Gestionar</button>
+        <button class="admin-tab active" onclick="switchAdminTab('tabAddPoke', this)">➕ Añadir</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabManage', this); renderManageList()">🗑️ Gestionar</button>
         <button class="admin-tab" onclick="switchAdminTab('tabStats', this)">📊 Marcador</button>
         <button class="admin-tab" onclick="switchAdminTab('tabGithub', this)">⚙️ Auto-GitHub</button>
       </div>
 
       <!-- PESTAÑA 1: AÑADIR POKÉMON CON BUSCADOR -->
-      <div id="tabAddPoke" class="admin-tab-content" style="display: none;">
+      <div id="tabAddPoke" class="admin-tab-content" style="display: block;">
         <div class="admin-field full">
           <label>🔍 Buscar Pokémon en PokeAPI (ej: charizard, zoroark-hisui, sandslash-alola, toxtricity-low-key)</label>
           <div style="display:flex; gap:6px;">
@@ -1249,11 +1256,11 @@
           <button class="admin-btn gold" onclick="addPokemonLive(true)">📋 Añadir y Copiar HTML</button>
           <button class="admin-btn green" onclick="publishToGithub()">🚀 Publicar directo en GitHub</button>
         </div>
-        <div id="adminMsg" style="margin-top:0.6rem; font-size:0.8rem; color:#4ade80;">🚀 ¡Publicado en GitHub! Tardará ~30 segundos en verse en vivo.</div>
+        <div id="adminMsg" style="margin-top:0.6rem; font-size:0.8rem; color:#4ade80;">✅ ¡Añadido a la pantalla y código HTML copiado al portapapeles!</div>
       </div>
 
       <!-- PESTAÑA 2: GESTIONAR / ELIMINAR / MOVER POKÉMON -->
-      <div id="tabManage" class="admin-tab-content" style="display: block;">
+      <div id="tabManage" class="admin-tab-content" style="display: none;">
         <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.8rem;">
           Elimina Pokémon o muévelos entre Equipo, PC y Cementerio. Al terminar, pulsa <strong>Guardar cambios en GitHub</strong>.
         </p>
@@ -1559,7 +1566,7 @@
       </div>
 
       <!-- PESTAÑA 4: CONFIGURACIÓN GITHUB -->
-      <div id="tabGithub" class="admin-tab-content" style="display:none;">
+      <div id="tabGithub" class="admin-tab-content" style="display: none;">
         <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.7rem;">
           Si configuras tu Token de GitHub (solo se guarda en este navegador), podrás guardar cambios con 1 clic sin abrir GitHub.
         </p>
