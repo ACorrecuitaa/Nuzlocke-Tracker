@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>@Ruta01_ | Archivo Oficial de Nuzlockes</title>
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #263349;
+      --poke-red: #ef4444;
+      --poke-red-dark: #b91c1c;
+      --poke-yellow: #facc15;
+      --poke-blue: #38bdf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --alive-green: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 4rem;
+    }
+
+    /* CABECERA ESTILO POKÉDEX */
+    header {
+      background: linear-gradient(135deg, var(--poke-red) 0%, var(--poke-red-dark) 100%);
+      border-bottom: 5px solid #090d16;
+      padding: 1.5rem 1rem 2rem;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .pokedex-lights {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .lens-big {
+      width: 36px;
+      height: 36px;
+      background: radial-gradient(circle at 30% 30%, #7dd3fc, #0284c7);
+      border: 3px solid #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1.5px solid #090d16;
+    }
+    .dot.red { background: #fca5a5; }
+    .dot.yellow { background: #fef08a; }
+    .dot.green { background: #86efac; }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      text-shadow: 2px 2px 0px rgba(0,0,0,0.3);
+    }
+
+    header p {
+      max-width: 600px;
+      margin: 0.5rem auto 1.2rem;
+      font-size: 0.95rem;
+      color: #fee2e2;
+    }
+
+    .x-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #090d16;
+      color: #fff;
+      text-decoration: none;
+      padding: 0.6rem 1.3rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .x-btn:hover {
+      transform: translateY(-2px);
+      background-color: #1e293b;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* MARCADOR EN VIVO */
+    .status-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: -1.2rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-top: 0.25rem;
+      color: var(--poke-yellow);
+    }
+
+    /* PESTAÑAS DE NAVEGACIÓN */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin: 2rem 0 1.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.4rem;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      padding: 0.7rem 1.2rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background: var(--bg-card-hover);
+    }
+
+    .tab-btn.active {
+      background: var(--poke-blue);
+      color: #090d16;
+      border-color: var(--poke-blue);
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2.section-title {
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* TARJETAS DEL EQUIPO */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .poke-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: transform 0.2s;
+    }
+
+    .poke-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--poke-blue);
+    }
+
+    .poke-card.empty {
+      opacity: 0.55;
+      border-style: dashed;
+    }
+
+    .sprite-box {
+      width: 72px;
+      height: 72px;
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sprite-box img {
+      width: 68px;
+      height: 68px;
+      image-rendering: pixelated;
+    }
+
+    .poke-info h3 {
+      font-size: 1.1rem;
+      color: var(--text-main);
+    }
+
+    .poke-species {
+      font-size: 0.85rem;
+      color: var(--poke-blue);
+      font-weight: 600;
+    }
+
+    .poke-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    /* BITÁCORA / CAPÍTULOS */
+    .log-card {
+      background: var(--bg-card);
+      border-left: 4px solid var(--poke-yellow);
+      border-radius: 10px;
+      padding: 1.3rem;
+      margin-bottom: 1rem;
+    }
+
+    .log-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .log-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--poke-yellow);
+    }
+
+    .log-date {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .log-link {
+      display: inline-block;
+      margin-top: 0.7rem;
+      color: var(--poke-blue);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .log-link:hover {
+      text-decoration: underline;
+    }
+
+    /* CEMENTERIO */
+    .grave-card {
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid #475569;
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .grave-card img {
+      filter: grayscale(100%) opacity(0.75);
+    }
+
+    /* REGLAS */
+    .rules-list {
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid var(--border-color);
+    }
+
+    .rules-list li {
+      margin-left: 1.2rem;
+      margin-bottom: 0.8rem;
+      color: var(--text-main);
+    }
+
+    .rules-list strong {
+      color: var(--poke-yellow);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABECERA -->
+  <header>
+    <div class="pokedex-lights">
+      <div class="lens-big"></div>
+      <div class="dot red"></div>
+      <div class="dot yellow"></div>
+      <div class="dot green"></div>
+    </div>
+    <h1>@Ruta01_ • Nuzlocke Hub</h1>
+    <p>Archivo oficial de nuestras aventuras interactivas en Pokémon. Vosotros elegís el equipo, los motes y el destino de cada partida.</p>
+    <a href="https://x.com/Ruta01_" target="_blank" class="x-btn">Seguir y votar en X (@Ruta01_) ↗</a>
+  </header>
+
+  <div class="container">
+    <!-- MARCADOR DE ESTADO ACTUAL -->
+    <div class="status-bar">
+      <div class="stat-box">
+        <div class="stat-label">Partida Activa</div>
+        <div class="stat-value">Próximamente (Meta: 100 seg.)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Medallas</div>
+        <div class="stat-value">0 / 8</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Bajas en Combate</div>
+        <div class="stat-value">0 🕊️</div>
+      </div>
+    </div>
+
+    <!-- PESTAÑAS -->
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="openTab('equipo', this)">⚡ Equipo Actual</button>
+      <button class="tab-btn" onclick="openTab('bitacora', this)">📖 Bitácora</button>
+      <button class="tab-btn" onclick="openTab('cementerio', this)">🕊️ Cementerio</button>
+      <button class="tab-btn" onclick="openTab('reglas', this)">📜 Reglas</button>
+    </nav>
+
+    <!-- SECCIÓN 1: EQUIPO ACTUAL -->
+    <section id="equipo" class="section active">
+      <h2 class="section-title">Equipo Titular (Máx. 6)</h2>
+      <div class="team-grid">
+        
+        <!-- EJEMPLO DE HUECO 1 (Cambia el número 25 por el número de Pokédex del que elijáis) -->
+        <div class="poke-card empty">
+          <div class="sprite-box">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Inicial">
+          </div>
+          <div class="poke-info">
+            <h3>Hueco #1 (Inicial)</h3>
+            <div class="poke-species">Por elegir en X • Nv. 5</div>
+            <div class="poke-meta">Mote: Pendiente de votación</div>
+          </div>
+        </div>
+
+        <!-- HUECO 2 -->
+        <div class="poke-card empty">
+          <div class="sprite-box">
+            <span style="font-size: 1.5rem;">🔴</span>
+          </div>
+          <div class="poke-info">
+            <h3>Hueco #2</h3>
+            <div class="poke-species">Ruta 1 • Disponible</div>
+            <div class="poke-meta">Esperando primera captura</div>
+          </div>
+        </div>
+
+        <!-- HUECO 3 -->
+        <div class="poke-card empty">
+          <div class="sprite-box">
+            <span style="font-size: 1.5rem;">🔴</span>
+          </div>
+          <div class="poke-info">
+            <h3>Hueco #3</h3>
+            <div class="poke-species">Ruta 2 • Disponible</div>
+            <div class="poke-meta">Esperando captura</div>
+          </div>
+        </div>
+
+        <!-- HUECO 4 -->
+        <div class="poke-card empty">
+          <div class="sprite-box">
+            <span style="font-size: 1.5rem;">🔴</span>
+          </div>
+          <div class="poke-info">
+            <h3>Hueco #4</h3>
+            <div class="poke-species">Libre</div>
+            <div class="poke-meta">Esperando captura</div>
+          </div>
+        </div>
+
+        <!-- HUECO 5 -->
+        <div class="poke-card empty">
+          <div class="sprite-box">
+            <span style="font-size: 1.5rem;">🔴</span>
+          </div>
+          <div class="poke-info">
+            <h3>Hueco #5</h3>
+            <div class="poke-species">Libre</div>
+            <div class="poke-meta">Esperando captura</div>
+          </div>
+        </div>
+
+        <!-- HUECO 6 -->
+        <div class="poke-card empty">
+          <div class="sprite-box">
+            <span style="font-size: 1.5rem;">🔴</span>
+          </div>
+          <div class="poke-info">
+            <h3>Hueco #6</h3>
+            <div class="poke-species">Libre</div>
+            <div class="poke-meta">Esperando captura</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: BITÁCORA DE CAPÍTULOS -->
+    <section id="bitacora" class="section">
+      <h2 class="section-title">Crónica de la Aventura</h2>
+
+      <div class="log-card">
+        <div class="log-header">
+          <span class="log-title">Capítulo 0: Preparando la mochila</span>
+          <span class="log-date">Próximamente</span>
+        </div>
+        <p>¡La cuenta @Ruta01_ ya está en marcha! En cuanto alcancemos los primeros 100 seguidores en X lanzaremos la encuesta oficial para elegir el juego y nuestro Pokémon inicial.</p>
+        <a href="https://x.com/Ruta01_" target="_blank" class="log-link">Participar en el tuit fijado en X →</a>
+      </div>
+
+      <!-- PARA AÑADIR UN NUEVO CAPÍTULO, COPIA Y PEGA EL BLOQUE .log-card DE ARRIBA -->
+
+    </section>
+
+    <!-- SECCIÓN 3: CEMENTERIO -->
+    <section id="cementerio" class="section">
+      <h2 class="section-title">Caídos en Combate 🕊️</h2>
+      <p style="color: var(--text-muted); margin-bottom: 1rem;">De momento todos nuestros compañeros siguen sanos y salvos. Aquí recordaremos a quienes den su vida por el equipo.</p>
+      
+      <div class="team-grid">
+        <!-- EJEMPLO OCULTO DE CÓMO SE VERÁ UNA BAJA (Quita style="display:none;" cuando quieras usarlo) -->
+        <div class="grave-card" style="display: none;">
+          <div class="sprite-box">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/19.png" alt="Caído">
+          </div>
+          <div class="poke-info">
+            <h3>D.E.P. [Mote]</h3>
+            <div class="poke-species" style="color: #94a3b8;">[Especie] • Nv. [X]</div>
+            <div class="poke-meta">Cayó en [Ruta/Gimnasio] contra [Rival]</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: REGLAS -->
+    <section id="reglas" class="section">
+      <h2 class="section-title">Reglas Oficiales del Nuzlocke</h2>
+      <ul class="rules-list">
+        <li><strong>1. Primera captura por ruta:</strong> Solo se puede atrapar al primer Pokémon salvaje que aparezca en cada nueva zona. Si se debilita o huye, se pierde la captura de esa ruta.</li>
+        <li><strong>2. Mote comunitario obligatorio:</strong> Todos los Pokémon capturados llevarán el nombre elegido por los seguidores en los comentarios de X.</li>
+        <li><strong>3. Muerte permanente (Permadeath):</strong> Si un Pokémon cae debilitado en combate, se considera muerto, pasa a la caja del Cementerio y no puede volver a usarse jamás.</li>
+        <li><strong>4. Nivel máximo (Level Cap):</strong> Está prohibido subir a ningún Pokémon por encima del nivel del Pokémon más fuerte del siguiente Líder de Gimnasio.</li>
+        <li><strong>5. Control de la comunidad:</strong> La elección del inicial, los cambios del equipo titular antes de los gimnasios y las decisiones arriesgadas se votan por encuesta en <a href="https://x.com/Ruta01_" target="_blank" style="color: var(--poke-blue);">@Ruta01_</a>.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    function openTab(tabId, btn) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
