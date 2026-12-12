@@ -852,7 +852,7 @@
   <!-- CABECERA -->
   <header>
     <div class="pokedex-lights">
-      <div class="lens-big"></div>
+      <div class="lens-big" style="box-shadow: rgb(239, 68, 68) 0px 0px 18px;"></div>
       <div class="dot red"></div>
       <div class="dot yellow"></div>
       <div class="dot green"></div>
@@ -880,25 +880,25 @@
     </div>
 
     <!-- CONSOLA DE ESTADO DEL MÓDULO POKÉDEX -->
-    <div class="pokedex-status-bar" id="pokedexConsole">
-      <div><span class="status-pulse" id="consoleLed"></span><span id="consoleText">SYS // MÓDULO: EQUIPO TITULAR Y PC</span></div>
+    <div class="pokedex-status-bar" id="pokedexConsole" style="color: rgb(239, 68, 68); border-color: rgb(239, 68, 68);">
+      <div><span class="status-pulse" id="consoleLed" style="background: rgb(239, 68, 68); box-shadow: rgb(239, 68, 68) 0px 0px 8px;"></span><span id="consoleText">MEM // REGISTRO: CAÍDOS EN COMBATE</span></div>
       <div style="opacity: 0.6;">DEX-OS v2.6</div>
     </div>
 
     <!-- PESTAÑAS TEMÁTICAS -->
     <nav class="tabs">
-      <button class="tab-btn active" data-theme="blue" data-color="#38bdf8" data-label="SYS // MÓDULO: EQUIPO TITULAR Y PC" onclick="openTab('equipo', this)">⚡ Equipo Actual</button>
+      <button class="tab-btn" data-theme="blue" data-color="#38bdf8" data-label="SYS // MÓDULO: EQUIPO TITULAR Y PC" onclick="openTab('equipo', this)">⚡ Equipo Actual</button>
       <button class="tab-btn" data-theme="yellow" data-color="#facc15" data-label="LOG // ARCHIVO: CRÓNICA DE CAPÍTULOS" onclick="openTab('bitacora', this)">📖 Bitácora</button>
-      <button class="tab-btn" data-theme="red" data-color="#ef4444" data-label="MEM // REGISTRO: CAÍDOS EN COMBATE" onclick="openTab('cementerio', this)">🕊️ Cementerio</button>
+      <button class="tab-btn active" data-theme="red" data-color="#ef4444" data-label="MEM // REGISTRO: CAÍDOS EN COMBATE" onclick="openTab('cementerio', this)">🕊️ Cementerio</button>
       <button class="tab-btn" data-theme="green" data-color="#22c55e" data-label="CFG // SISTEMA: REGLAMENTO OFICIAL" onclick="openTab('reglas', this)">📜 Reglas</button>
       <button class="tab-btn" data-theme="purple" data-color="#c084fc" data-label="NET // RED: BUZÓN DE MOTES" onclick="openTab('motes', this)">🏷️ Buzón de Motes</button>
     </nav>
 
     <div class="screen-viewport">
-      <div class="scan-beam" id="scanBeam"></div>
+      <div class="scan-beam scanning" id="scanBeam" style="background: rgb(239, 68, 68); box-shadow: rgb(239, 68, 68) 0px 0px 15px 4px;"></div>
 
       <!-- SECCIÓN 1: EQUIPO ACTUAL -->
-      <section id="equipo" class="section active">
+      <section id="equipo" class="section">
         <h2 class="section-title">Equipo Titular (Máx. 6)</h2>
         <div class="team-grid" id="teamGrid">
 
@@ -1051,7 +1051,7 @@
       </section>
 
       <!-- SECCIÓN 3: CEMENTERIO -->
-      <section id="cementerio" class="section">
+      <section id="cementerio" class="section active">
         <h2 class="section-title">Caídos en Combate 🕊️</h2>
         <div class="team-grid" id="graveGrid">
 
@@ -1242,7 +1242,7 @@
           <button class="admin-btn gold" onclick="addPokemonLive(true)">📋 Añadir y Copiar HTML</button>
           <button class="admin-btn green" onclick="publishToGithub()">🚀 Publicar directo en GitHub</button>
         </div>
-        <div id="adminMsg" style="margin-top:0.6rem; font-size:0.8rem; color:#4ade80;">🚀 ¡Publicado en GitHub! Tardará ~30 segundos en verse en vivo.</div>
+        <div id="adminMsg" style="margin-top:0.6rem; font-size:0.8rem; color:#4ade80;">❌ Error al conectar con GitHub. Revisa tu Token y nombre de repo.</div>
       </div>
 
       <!-- PESTAÑA 2: GESTIONAR / ELIMINAR / MOVER POKÉMON -->
