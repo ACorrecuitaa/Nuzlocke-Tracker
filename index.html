@@ -836,7 +836,7 @@
     .admin-btn.gold { background: #facc15; }
     .admin-btn.green { background: #22c55e; }
   </style>
-<style></style><style></style><style></style></head>
+<style></style><style></style><style></style><style></style></head>
 <body>
 
   <!-- INTRO POKÉDEX -->
@@ -1093,6 +1093,20 @@
           
 
           
+
+          <div class="grave-card" data-nature="Modesta" data-ability="Intimidación" data-moves="Buena Baza, Excavar, Triturar, Contoneo" data-story="Capturado en Mega Excavalier de Ferro. Mote propuesto por @ShalvDraws_.">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/552.png" alt="Krokorok">
+            <h3>Shalv</h3>
+            <div class="poke-species">Krokorok • Nv. 31</div>
+            <div class="poke-meta">Mega Excavalier de Ferro</div>
+          </div>
+
+          <div class="grave-card" data-nature="Modesta" data-ability="Intimidación" data-moves="Buena Baza, Excavar, Triturar, Contoneo" data-story="Capturado en Mega Excavalier de Ferro. Mote propuesto por @ShalvDraws_.">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/552.png" alt="Krokorok">
+            <h3>Shalv</h3>
+            <div class="poke-species">Krokorok • Nv. 31</div>
+            <div class="poke-meta">Mega Excavalier de Ferro</div>
+          </div>
 </div>
       </section>
 
@@ -1186,9 +1200,9 @@
         </div>
 
         <div class="sprite-preview-bar">
-          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Preview">
+          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/552.png" alt="Preview">
           <div style="flex:1; font-size:0.82rem;">
-            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">ID: 25 (Pikachu)</div>
+            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">✅ Encontrado: Krokorok (ID: 552)</div>
             <label style="display:inline-flex; align-items:center; gap:6px; margin-top:4px; cursor:pointer; color:#facc15; font-weight:700;">
               <input type="checkbox" id="isShinyCheck" onchange="updatePreviewSprite()"> ✨ Versión Shiny
             </label>
@@ -1246,7 +1260,7 @@
           <button class="admin-btn gold" onclick="addPokemonLive(true)">📋 Añadir y Copiar HTML</button>
           <button class="admin-btn green" onclick="publishToGithub()">🚀 Publicar directo en GitHub</button>
         </div>
-        <div id="adminMsg" style="margin-top:0.6rem; font-size:0.8rem; color:#4ade80;">🚀 ¡Publicado en GitHub! Tardará ~30 segundos en verse en vivo.</div>
+        <div id="adminMsg" style="margin-top:0.6rem; font-size:0.8rem; color:#4ade80;">✅ ¡Añadido a la pantalla y código HTML copiado al portapapeles!</div>
       </div>
 
       <!-- PESTAÑA 2: GESTIONAR / ELIMINAR / MOVER POKÉMON -->
@@ -2041,6 +2055,7 @@ if (document.getElementById('manageMsg')) document.getElementById('manageMsg').i
       if (m) m.innerText = `✅ ${nick} movido. Pulsa "Guardar cambios en GitHub".`;
     }
   </script>
+
 
 
 
