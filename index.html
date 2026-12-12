@@ -1207,12 +1207,151 @@
        ======================================================= -->
   <button id="adminFab" onclick="toggleAdminDrawer(true)" style="display: none;">🛠️ Panel Pokédex</button>
 
-  <div id="adminDrawer" onclick="if(event.target.id==='adminDrawer') toggleAdminDrawer(false)" class="">
+  <div id="adminDrawer" onclick="if(event.target.id==='adminDrawer') toggleAdminDrawer(false)">
     <div class="admin-panel">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <h3 style="color:#facc15;">🛠️ Gestor Privado @Ruta01_</h3>
         <button onclick="toggleAdminDrawer(false)" style="background:none; border:none; color:#94a3b8; font-size:1.3rem; cursor:pointer;">✕</button>
       </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchAdminTab('tabAddPoke', this)">➕ Añadir</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabManage', this); renderManageList()">🗑️ Gestionar</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabStats', this)">📊 Marcador</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabGithub', this)">⚙️ Auto-GitHub</button>
+      </div>
+
+      <!-- PESTAÑA 1: AÑADIR POKÉMON CON BUSCADOR -->
+      <div id="tabAddPoke" class="admin-tab-content">
+        <div class="admin-field full">
+          <label>🔍 Buscar Pokémon en PokeAPI (ej: charizard, zoroark-hisui, sandslash-alola, toxtricity-low-key)</label>
+          <div style="display:flex; gap:6px;">
+            <input type="text" id="pokeSearchInput" placeholder="Escribe nombre en inglés o nº Pokédex..." style="flex:1;" onkeydown="if(event.key==='Enter') searchPokeApi()">
+            <button class="admin-btn" onclick="searchPokeApi()">Buscar</button>
+          </div>
+        </div>
+
+        <div class="sprite-preview-bar">
+          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Preview">
+          <div style="flex:1; font-size:0.82rem;">
+            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">ID: 25 (Pikachu)</div>
+            <label style="display:inline-flex; align-items:center; gap:6px; margin-top:4px; cursor:pointer; color:#facc15; font-weight:700;">
+              <input type="checkbox" id="isShinyCheck" onchange="updatePreviewSprite()"> ✨ Versión Shiny
+            </label>
+          </div>
+        </div>
+
+        <div class="admin-grid">
+          <div class="admin-field">
+            <label>Destino</label>
+            <select id="pokeDest">
+              <option value="pcGrid">💻 Caja del PC (Reservas)</option>
+              <option value="teamGrid">⚡ Equipo Titular</option>
+              <option value="graveGrid">🕊️ Cementerio (Caído)</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label>Nombre visible de la especie</label>
+            <input type="text" id="pokeSpeciesLabel" placeholder="Ej: Zoroark (Hisui)">
+          </div>
+          <div class="admin-field">
+            <label>Mote</label>
+            <input type="text" id="pokeNick" placeholder="Ej: Hanabi">
+          </div>
+          <div class="admin-field">
+            <label>Nivel</label>
+            <input type="number" id="pokeLevel" placeholder="35">
+          </div>
+          <div class="admin-field">
+            <label>Ruta o causa de muerte (Cementerio)</label>
+            <input type="text" id="pokeRoute" placeholder="Ej: Ruta 6">
+          </div>
+          <div class="admin-field">
+            <label>Usuario de X (sin o con @)</label>
+            <input type="text" id="pokeUser" placeholder="@usuario">
+          </div>
+          <div class="admin-field">
+            <label>Naturaleza</label>
+            <input type="text" id="pokeNature" placeholder="Ej: Alegre">
+          </div>
+          <div class="admin-field">
+            <label>Habilidad</label>
+            <input type="text" id="pokeAbility" placeholder="Ej: Intimidación">
+          </div>
+          <div class="admin-field full">
+            <label>4 Movimientos (separados por comas)</label>
+            <input type="text" id="pokeMoves" placeholder="Ataque 1, Ataque 2, Ataque 3, Ataque 4">
+          </div>
+          <div class="admin-field full">
+            <label>Historia / Nota extra (opcional)</label>
+            <input type="text" id="pokeStory" placeholder="Si lo dejas vacío se rellena solo con la ruta y el @">
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:1rem;">
+          <button class="admin-btn gold" onclick="addPokemonLive(true)">📋 Añadir y Copiar HTML</button>
+          <button class="admin-btn green" onclick="publishToGithub()">🚀 Publicar directo en GitHub</button>
+        </div>
+        <div id="adminMsg" style="margin-top:0.6rem; font-size:0.8rem; color:#4ade80;"></div>
+      </div>
+
+      <!-- PESTAÑA 2: GESTIONAR / ELIMINAR / MOVER POKÉMON -->
+      <div id="tabManage" class="admin-tab-content" style="display:none;">
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.8rem;">
+          Elimina Pokémon o muévelos entre Equipo, PC y Cementerio. Al terminar, pulsa <strong>Guardar cambios en GitHub</strong>.
+        </p>
+        <div id="manageListContainer" style="display:flex; flex-direction:column; gap:8px; max-height:46vh; overflow-y:auto; padding-right:4px;"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:1rem;">
+          <button class="admin-btn green" onclick="publishToGithub()">🚀 Guardar cambios en GitHub</button>
+        </div>
+        <div id="manageMsg" style="margin-top:0.6rem; font-size:0.8rem; color:#4ade80;"></div>
+      </div>
+
+      <!-- PESTAÑA 3: MARCADOR -->
+      <div id="tabStats" class="admin-tab-content" style="display:none;">
+        <div class="admin-grid">
+          <div class="admin-field full">
+            <label>Partida Activa</label>
+            <input type="text" id="editGame" value="Pokémon Boundless Black 2">
+          </div>
+          <div class="admin-field">
+            <label>Medallas</label>
+            <input type="text" id="editBadges" value="5 / 8">
+          </div>
+          <div class="admin-field">
+            <label>Bajas en Combate</label>
+            <input type="text" id="editDeaths" value="7 🕊️">
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:1rem;">
+          <button class="admin-btn gold" onclick="applyStatsLive()">Aplicar en vista</button>
+          <button class="admin-btn green" onclick="publishToGithub()">🚀 Guardar en GitHub</button>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 4: CONFIGURACIÓN GITHUB -->
+      <div id="tabGithub" class="admin-tab-content" style="display:none;">
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.7rem;">
+          Si configuras tu Token de GitHub (solo se guarda en este navegador), podrás guardar cambios con 1 clic sin abrir GitHub.
+        </p>
+        <div class="admin-grid">
+          <div class="admin-field">
+            <label>Tu usuario de GitHub</label>
+            <input type="text" id="ghOwner" placeholder="tu-usuario">
+          </div>
+          <div class="admin-field">
+            <label>Nombre del repositorio</label>
+            <input type="text" id="ghRepo" placeholder="tu-usuario.github.io">
+          </div>
+          <div class="admin-field full">
+            <label>Personal Access Token (con permiso repo)</label>
+            <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx">
+          </div>
+        </div>
+        <button class="admin-btn gold" style="margin-top:0.8rem;" onclick="saveGhConfig()">💾 Guardar configuración local</button>
+      </div>
+    </div>
+  </div>
 
       <div class="admin-tabs">
         <button class="admin-tab active" onclick="switchAdminTab('tabAddPoke', this)">➕ Añadir Pokémon</button>
