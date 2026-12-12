@@ -836,7 +836,7 @@
     .admin-btn.gold { background: #facc15; }
     .admin-btn.green { background: #22c55e; }
   </style>
-<style></style><style></style><style></style><style></style><style></style><style></style><style></style></head>
+<style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style></head>
 <body>
 
   <!-- INTRO POKÉDEX -->
@@ -852,7 +852,7 @@
   <!-- CABECERA -->
   <header>
     <div class="pokedex-lights">
-      <div class="lens-big" style="box-shadow: rgb(56, 189, 248) 0px 0px 18px;"></div>
+      <div class="lens-big" style="box-shadow: rgb(239, 68, 68) 0px 0px 18px;"></div>
       <div class="dot red"></div>
       <div class="dot yellow"></div>
       <div class="dot green"></div>
@@ -880,25 +880,25 @@
     </div>
 
     <!-- CONSOLA DE ESTADO DEL MÓDULO POKÉDEX -->
-    <div class="pokedex-status-bar" id="pokedexConsole" style="color: rgb(56, 189, 248); border-color: rgb(56, 189, 248);">
-      <div><span class="status-pulse" id="consoleLed" style="background: rgb(56, 189, 248); box-shadow: rgb(56, 189, 248) 0px 0px 8px;"></span><span id="consoleText">SYS // MÓDULO: EQUIPO TITULAR Y PC</span></div>
+    <div class="pokedex-status-bar" id="pokedexConsole" style="color: rgb(239, 68, 68); border-color: rgb(239, 68, 68);">
+      <div><span class="status-pulse" id="consoleLed" style="background: rgb(239, 68, 68); box-shadow: rgb(239, 68, 68) 0px 0px 8px;"></span><span id="consoleText">MEM // REGISTRO: CAÍDOS EN COMBATE</span></div>
       <div style="opacity: 0.6;">DEX-OS v2.6</div>
     </div>
 
     <!-- PESTAÑAS TEMÁTICAS -->
     <nav class="tabs">
-      <button class="tab-btn active" data-theme="blue" data-color="#38bdf8" data-label="SYS // MÓDULO: EQUIPO TITULAR Y PC" onclick="openTab('equipo', this)">⚡ Equipo Actual</button>
+      <button class="tab-btn" data-theme="blue" data-color="#38bdf8" data-label="SYS // MÓDULO: EQUIPO TITULAR Y PC" onclick="openTab('equipo', this)">⚡ Equipo Actual</button>
       <button class="tab-btn" data-theme="yellow" data-color="#facc15" data-label="LOG // ARCHIVO: CRÓNICA DE CAPÍTULOS" onclick="openTab('bitacora', this)">📖 Bitácora</button>
-      <button class="tab-btn" data-theme="red" data-color="#ef4444" data-label="MEM // REGISTRO: CAÍDOS EN COMBATE" onclick="openTab('cementerio', this)">🕊️ Cementerio</button>
+      <button class="tab-btn active" data-theme="red" data-color="#ef4444" data-label="MEM // REGISTRO: CAÍDOS EN COMBATE" onclick="openTab('cementerio', this)">🕊️ Cementerio</button>
       <button class="tab-btn" data-theme="green" data-color="#22c55e" data-label="CFG // SISTEMA: REGLAMENTO OFICIAL" onclick="openTab('reglas', this)">📜 Reglas</button>
       <button class="tab-btn" data-theme="purple" data-color="#c084fc" data-label="NET // RED: BUZÓN DE MOTES" onclick="openTab('motes', this)">🏷️ Buzón de Motes</button>
     </nav>
 
     <div class="screen-viewport">
-      <div class="scan-beam scanning" id="scanBeam" style="background: rgb(56, 189, 248); box-shadow: rgb(56, 189, 248) 0px 0px 15px 4px;"></div>
+      <div class="scan-beam scanning" id="scanBeam" style="background: rgb(239, 68, 68); box-shadow: rgb(239, 68, 68) 0px 0px 15px 4px;"></div>
 
       <!-- SECCIÓN 1: EQUIPO ACTUAL -->
-      <section id="equipo" class="section active">
+      <section id="equipo" class="section">
         <h2 class="section-title">Equipo Titular (Máx. 6)</h2>
         <div class="team-grid" id="teamGrid">
 
@@ -1040,6 +1040,13 @@
           
 
           
+
+          <div class="pc-card" data-nature="Plácida" data-ability="Presión" data-moves="Ala de Acero, Pico Taladro, Ladrón, Pájaro Osado" data-story="Capturado en Mega Excadrill de Yakon. Mote propuesto por @Danilure_.">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/823.png" alt="Corviknight">
+            <h3>Dani</h3>
+            <div class="poke-species">Corviknight • Nv. 38</div>
+            <div class="poke-meta">Mega Excadrill de Yakon</div>
+          </div>
 </div>
       </section>
 
@@ -1057,7 +1064,7 @@
       </section>
 
       <!-- SECCIÓN 3: CEMENTERIO -->
-      <section id="cementerio" class="section">
+      <section id="cementerio" class="section active">
         <h2 class="section-title">Caídos en Combate 🕊️</h2>
         <div class="team-grid" id="graveGrid">
 
@@ -1151,23 +1158,23 @@
     <div class="modal-box" style="border-color: var(--poke-blue); box-shadow: rgba(0, 0, 0, 0.6) 0px 10px 30px;">
       <button class="modal-close" onclick="closeModal(event, true)">✕</button>
       <div class="modal-header">
-        <img id="m-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Sprite" style="filter: none;">
+        <img id="m-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/552.png" alt="Sprite" style="filter: grayscale(100%);">
         <div>
-          <h3 id="m-name" style="font-size: 1.3rem;">Pokémon</h3>
-          <div id="m-species" style="color: var(--poke-blue); font-weight: 700; font-size: 0.9rem;">Pokémon</div>
-          <div id="m-meta" style="color: var(--text-muted); font-size: 0.8rem; margin-top: 2px;">Ruta desconocida</div>
+          <h3 id="m-name" style="font-size: 1.3rem;">Shalv</h3>
+          <div id="m-species" style="color: var(--poke-blue); font-weight: 700; font-size: 0.9rem;">Krokorok • Nv. 31</div>
+          <div id="m-meta" style="color: var(--text-muted); font-size: 0.8rem; margin-top: 2px;">Mega Excavalier de Ferro</div>
         </div>
       </div>
 
       <div class="modal-grid">
-        <div class="modal-stat"><span>Naturaleza</span><strong id="m-nature">Desconocida</strong></div>
-        <div class="modal-stat"><span>Habilidad</span><strong id="m-ability">Desconocida</strong></div>
+        <div class="modal-stat"><span>Naturaleza</span><strong id="m-nature">Modesta</strong></div>
+        <div class="modal-stat"><span>Habilidad</span><strong id="m-ability">Intimidación</strong></div>
       </div>
 
       <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Movimientos</div>
-      <div class="moves-grid" id="m-moves"><div class="move-pill">Placaje</div><div class="move-pill">Gruñido</div><div class="move-pill">-</div><div class="move-pill">-</div></div>
+      <div class="moves-grid" id="m-moves"><div class="move-pill">Buena Baza</div><div class="move-pill">Excavar</div><div class="move-pill">Triturar</div><div class="move-pill">Contoneo</div></div>
 
-      <div class="modal-story" id="m-story">Capturado en Ruta desconocida.</div>
+      <div class="modal-story" id="m-story">Capturado en Mega Excavalier de Ferro. Mote propuesto por @ShalvDraws_.</div>
     </div>
   </div>
 
@@ -1184,14 +1191,14 @@
       </div>
 
       <div class="admin-tabs">
-        <button class="admin-tab" onclick="switchAdminTab('tabAddPoke', this)">➕ Añadir</button>
-        <button class="admin-tab active" onclick="switchAdminTab('tabManage', this); renderManageList()">🗑️ Gestionar</button>
+        <button class="admin-tab active" onclick="switchAdminTab('tabAddPoke', this)">➕ Añadir</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabManage', this); renderManageList()">🗑️ Gestionar</button>
         <button class="admin-tab" onclick="switchAdminTab('tabStats', this)">📊 Marcador</button>
         <button class="admin-tab" onclick="switchAdminTab('tabGithub', this)">⚙️ Auto-GitHub</button>
       </div>
 
       <!-- PESTAÑA 1: AÑADIR POKÉMON CON BUSCADOR -->
-      <div id="tabAddPoke" class="admin-tab-content" style="display: none;">
+      <div id="tabAddPoke" class="admin-tab-content" style="display: block;">
         <div class="admin-field full">
           <label>🔍 Buscar Pokémon en PokeAPI (ej: charizard, zoroark-hisui, sandslash-alola, toxtricity-low-key)</label>
           <div style="display:flex; gap:6px;">
@@ -1201,9 +1208,9 @@
         </div>
 
         <div class="sprite-preview-bar">
-          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/554.png" alt="Preview">
+          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/823.png" alt="Preview">
           <div style="flex:1; font-size:0.82rem;">
-            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">✅ Encontrado: Darumaka (ID: 554)</div>
+            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">✅ Encontrado: Corviknight (ID: 823)</div>
             <label style="display:inline-flex; align-items:center; gap:6px; margin-top:4px; cursor:pointer; color:#facc15; font-weight:700;">
               <input type="checkbox" id="isShinyCheck" onchange="updatePreviewSprite()"> ✨ Versión Shiny
             </label>
@@ -1265,7 +1272,7 @@
       </div>
 
       <!-- PESTAÑA 2: GESTIONAR / ELIMINAR / MOVER POKÉMON -->
-      <div id="tabManage" class="admin-tab-content" style="display: block;">
+      <div id="tabManage" class="admin-tab-content" style="display: none;">
         <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.8rem;">
           Elimina Pokémon o muévelos entre Equipo, PC y Cementerio. Al terminar, pulsa <strong>Guardar cambios en GitHub</strong>.
         </p>
@@ -2091,6 +2098,7 @@ if (document.getElementById('manageMsg')) document.getElementById('manageMsg').i
       if (m) m.innerText = `✅ ${nick} movido. Pulsa "Guardar cambios en GitHub".`;
     }
   </script>
+
 
 
 
