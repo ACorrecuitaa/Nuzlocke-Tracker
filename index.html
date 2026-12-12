@@ -1907,6 +1907,7 @@
       const fullHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
 
       msg.innerText = '⏳ Subiendo cambios a GitHub...';
+if (document.getElementById('manageMsg')) document.getElementById('manageMsg').innerText = msg.innerText;
       try {
         const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/index.html`;
         const getRes = await fetch(apiUrl, { headers: { Authorization: `token ${token}` } });
@@ -1928,6 +1929,7 @@
 
         if (!putRes.ok) throw new Error('Error al guardar en GitHub');
         msg.innerText = '🚀 ¡Publicado en GitHub! Tardará ~30 segundos en verse en vivo.';
+if (document.getElementById('manageMsg')) document.getElementById('manageMsg').innerText = msg.innerText;
       } catch (e) {
         msg.innerText = '❌ Error al conectar con GitHub. Revisa tu Token y nombre de repo.';
       }
