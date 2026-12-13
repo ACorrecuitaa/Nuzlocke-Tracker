@@ -1490,7 +1490,7 @@
         <div id="manageMsg" style="margin-top:0.6rem; font-size:0.8rem; color:#4ade80;"></div>
       </div>
 <!-- PESTAÑA BITÁCORA -->
-      <div id="tabLog" class="admin-tab-content" style="display: block;">
+      <div id="tabLog" class="admin-tab-content" style="display: none;">
         <div class="admin-grid">
           <div class="admin-field full">
             <label>Título del Capítulo</label>
@@ -1522,13 +1522,16 @@
             <label>Enlace del botón (opcional)</label>
             <input type="text" id="logBtnUrlInput" placeholder="https://x.com/Ruta01_">
           </div>
-          <div class="admin-field">
-            <label>Sprite destacado (opcional, nombre en inglés o nº)</label>
-            <input type="text" id="logSpriteInput" placeholder="Ej: riolu, 447, zoroark-hisui">
+          <div class="admin-field full">
+            <label>🎭 Sprite destacado (escribe Pokémon o Entrenador en español, o pega URL)</label>
+            <div class="dex-ac-wrap">
+              <input type="text" id="logSpriteInput" autocomplete="off" placeholder="Ej: Riolu, Zoroark, Gerania, Lirio, Acromo, Cintia...">
+              <div class="dex-ac-menu" id="menuLogSprite"></div>
+            </div>
           </div>
-          <div class="admin-field" style="justify-content:center;">
-            <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; color:#facc15; font-weight:700; margin-top:14px;">
-              <input type="checkbox" id="logSpriteShiny"> ✨ Sprite Shiny
+          <div class="admin-field full">
+            <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; color:#facc15; font-weight:700;">
+              <input type="checkbox" id="logSpriteShiny"> ✨ Versión Shiny / Marco Dorado (Líder o Jefe)
             </label>
           </div>
         </div>
@@ -1945,6 +1948,58 @@
     let dexAbilities = [];
     let featuredAbilities = [];
     let dexCatalogLoaded = false;
+    let dexPokemon = [];
+ let dexTrainers = [];
+
+ const TRAINER_ES_DICT = {
+   'red': 'Rojo', 'blue': 'Azul', 'green': 'Verde', 'leaf': 'Hoja', 'oak': 'Prof. Oak',
+   'brock': 'Brock', 'misty': 'Misty', 'ltsurge': 'Lt. Surge', 'erika': 'Erika', 'koga': 'Koga',
+   'sabrina': 'Sabrina', 'blaine': 'Blaine', 'giovanni': 'Giovanni', 'lorelei': 'Lorelei',
+   'bruno': 'Bruno (Alto Mando)', 'agatha': 'Agatha', 'lance': 'Lance', 'ethan': 'Eco',
+   'lyra': 'Lira', 'kris': 'Cristal', 'silver': 'Plata', 'falkner': 'Pegaso', 'bugsy': 'Antón',
+   'whitney': 'Blanca', 'morty': 'Morti', 'chuck': 'Aníbal', 'jasmine': 'Yasmina',
+   'pryce': 'Fredo', 'clair': 'Débora', 'will': 'Mento', 'karen': 'Karen', 'eusine': 'Eusine',
+   'brendan': 'Bruno', 'may': 'Aura', 'wally': 'Blasco', 'roxanne': 'Petra', 'brawly': 'Marcial',
+   'wattson': 'Erico', 'flannery': 'Candela', 'norman': 'Norman', 'winona': 'Alana',
+   'tate': 'Vito', 'liza': 'Leti', 'wallace': 'Plubio', 'juan': 'Galano', 'sidney': 'Sixto',
+   'phoebe': 'Fátima', 'glacia': 'Nívea', 'drake': 'Dracón', 'steven': 'Máximo',
+   'archie': 'Aquiles', 'maxie': 'Magno', 'zinnia': 'Tristana',
+   'lucas': 'León', 'dawn': 'Maya', 'barry': 'Israel', 'roark': 'Roco', 'gardenia': 'Gardenia',
+   'maylene': 'Brega', 'crasherwake': 'Mananti', 'fantina': 'Fantina', 'byron': 'Acerón',
+   'candice': 'Inverna', 'volkner': 'Lectro', 'aaron': 'Alecrán', 'bertha': 'Gaia',
+   'flint': 'Fausto', 'lucian': 'Delos', 'cynthia': 'Cintia', 'cyrus': 'Helio', 'looker': 'Handsome',
+   'volo': 'Volus', 'akari': 'Akari', 'rei': 'Rei', 'irida': 'Nákara', 'adaman': 'Adamas',
+   'hilbert': 'Lucho', 'hilda': 'Liza', 'nate': 'Rizzo', 'rosa': 'Nanci', 'hugh': 'Matís',
+   'cheren': 'Cheren', 'bianca': 'Bel', 'cilan': 'Millo', 'chili': 'Zeo', 'cress': 'Maíz',
+   'lenora': 'Aloe', 'burgh': 'Camus', 'elesa': 'Camila', 'clay': 'Yakón', 'skyla': 'Gerania',
+   'brycen': 'Junco', 'drayden': 'Lirio', 'iris': 'Iris', 'roxie': 'Hiedra', 'marlon': 'Ciprián',
+   'shauntal': 'Anís', 'marshal': 'Lotto', 'grimsley': 'Aza', 'caitlin': 'Catleya',
+   'alder': 'Mirto', 'n': 'N', 'ghetsis': 'Ghechis', 'colress': 'Acromo', 'benga': 'Guayo',
+   'calem': 'Kalm', 'serena': 'Serena', 'shauna': 'Xana', 'tierno': 'Benigno', 'trevor': 'Trovato',
+   'viola': 'Violeta', 'grant': 'Lino', 'korrina': 'Corelia', 'ramos': 'Amaro', 'clemont': 'Lem',
+   'valerie': 'Valeria', 'olympia': 'Ástrid', 'wulfric': 'Édel', 'diantha': 'Dianta', 'lysandre': 'Lysson',
+   'guzma': 'Guzmán', 'lusamine': 'Samina', 'lillie': 'Lylia', 'gladion': 'Gladio', 'hau': 'Tilo',
+   'kukui': 'Prof. Kukui', 'leon': 'Lionel', 'marnie': 'Roxy', 'hop': 'Paul', 'bede': 'Berto',
+   'raihan': 'Roy', 'piers': 'Nerio', 'nessa': 'Cathy', 'bea': 'Judith', 'allister': 'Alistair',
+   'nemona': 'Mencia', 'arven': 'Damián', 'penny': 'Noa', 'iono': 'e-Nigma', 'larry': 'Laureano',
+   'grusha': 'Grusha', 'rika': 'Cayena', 'poppy': 'Pola', 'hassel': 'Hesperio', 'geeta': 'Ságita',
+   'youngster': 'Joven', 'lass': 'Chica', 'acetrainer': 'Entrenador Guay', 'nurse': 'Enfermera Joy',
+   'rocket': 'Recluta Rocket', 'plasma': 'Recluta Plasma', 'galactic': 'Recluta Galaxia',
+   'hiker': 'Montañero', 'swimmer': 'Nadador', 'psychic': 'Médium', 'scientist': 'Científico'
+ };
+
+ function formatTrainerLabel(filename) {
+   const slug = filename.replace(/\.png$/i, '');
+   const parts = slug.split('-');
+   const baseKey = parts[0].toLowerCase();
+   const esName = TRAINER_ES_DICT[baseKey] || (baseKey.charAt(0).toUpperCase() + baseKey.slice(1));
+   const variant = parts.slice(1).join(' ');
+   return {
+     n: variant ? `${esName} (${variant})` : esName,
+     raw: slug,
+     url: `https://play.pokemonshowdown.com/sprites/trainers/${filename}`
+   };
+ }
 
     const ROTOM_NATURES = [
       { name: 'Activa',   up: '+Vel',    down: '-Def' },
@@ -2061,6 +2116,30 @@
 
         dexMoves = cachedMoves;
         dexAbilities = cachedAbilities;
+        let cachedPoke = JSON.parse(localStorage.getItem('r01_rotom_poke_v1') || 'null');
+     if (!cachedPoke) {
+       const spCsv = await fetch('https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species_names.csv').then(r => r.text());
+       const spList = [];
+       spCsv.split('\n').forEach(line => {
+         const c = line.split(',');
+         if (c[1] === '7' && c[2]) {
+           spList.push({ id: c[0], n: c[2].trim() });
+         }
+       });
+       cachedPoke = spList;
+       localStorage.setItem('r01_rotom_poke_v1', JSON.stringify(cachedPoke));
+     }
+     dexPokemon = cachedPoke;
+
+     let cachedTrainers = JSON.parse(localStorage.getItem('r01_rotom_trainers_v1') || 'null');
+     if (!cachedTrainers) {
+       const dirHtml = await fetch('https://play.pokemonshowdown.com/sprites/trainers/').then(r => r.text());
+       const matches = [...dirHtml.matchAll(/href="([a-z0-9_-]+\.png)"/gi)];
+       const uniqueFiles = [...new Set(matches.map(m => m[1]))];
+       cachedTrainers = uniqueFiles.map(formatTrainerLabel);
+       localStorage.setItem('r01_rotom_trainers_v1', JSON.stringify(cachedTrainers));
+     }
+     dexTrainers = cachedTrainers;
         dexCatalogLoaded = true;
         if (statusEl) statusEl.innerText = `⚡ RotomDex lista (${dexMoves.length} ataques y ${dexAbilities.length} habilidades)`;
       } catch (e) {
@@ -2191,6 +2270,43 @@
         });
       });
     }
+    // 4. Sprite destacado en Bitácora (Todos los Entrenadores + Pokémon en español)
+      attachRotomDropdown('logSpriteInput', 'menuLogSprite', (q) => {
+        const nq = normText(q);
+        if (!nq) return [];
+
+        const trainers = dexTrainers
+          .filter(t => normText(t.n).includes(nq) || normText(t.raw).includes(nq))
+          .slice(0, 25)
+          .map(t => ({
+            value: t.url,
+            featured: true,
+            html: `
+              <div style="display:flex; align-items:center; gap:8px;">
+                <img src="${t.url}" style="width:32px; height:32px; image-rendering:pixelated;">
+                <strong>${t.n}</strong>
+              </div>
+              <span class="dex-tag" style="background:#facc15; color:#090d16;">Entrenador</span>`
+          }));
+
+        const pokes = dexPokemon
+          .filter(p => normText(p.n).includes(nq))
+          .slice(0, 20)
+          .map(p => {
+            const imgUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${p.id}.png`;
+            return {
+              value: p.id,
+              html: `
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <img src="${imgUrl}" style="width:34px; height:34px; image-rendering:pixelated;">
+                  <strong>${p.n}</strong>
+                </div>
+                <span class="dex-tag" style="background:#38bdf8; color:#090d16;">#${String(p.id).padStart(3, '0')}</span>`
+            };
+          });
+
+        return [...trainers, ...pokes];
+      });
 
     function toggleAdminDrawer(show) {
    document.getElementById('adminDrawer').classList.toggle('open', show);
