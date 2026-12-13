@@ -1465,8 +1465,9 @@
         </div>
 
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:1rem;">
-          <button class="admin-btn gold" onclick="addPokemonLive(true)">📋 Añadir y Copiar HTML</button>
+          <button class="admin-btn gold" id="btnSavePoke" onclick="addPokemonLive(true)">📋 Añadir y Copiar HTML</button>
           <button class="admin-btn green" onclick="publishToGithub()">🚀 Publicar directo en GitHub</button>
+          <button class="admin-btn" id="btnCancelEdit" style="display:none; background:#64748b; color:#fff;" onclick="cancelEditMode()">✖ Cancelar edición</button>
         </div>
         <div id="adminMsg" style="margin-top:0.6rem; font-size:0.8rem; color:#4ade80;"></div>
       </div>
@@ -2127,9 +2128,50 @@
       }
     }
 
+    let editingTarget = null; // Guarda { gridId, index } cuando estamos editando
+
+    function cancelEditMode() {
+      editingTarget = null;
+      document.getElementById('btnSavePoke').innerText = '📋 Añadir y Copiar HTML';
+      document.getElementById('btnCancelEdit').style.display = 'none';
+      document.getElementById('pokeNick').value = '';
+      document.getElementById('pokeSpeciesLabel').value = '';
+      document.getElementById('pokeLevel').value = '';
+      document.getElementById('pokeRoute').value = '';
+      document.getElementById('pokeUser').value = '';
+      document.getElementById('pokeNature').value = '';
+      document.getElementById('pokeAbility').value = '';
+      document.getElementById('pokeMove1').value = '';
+      document.getElementById('pokeMove2').value = '';
+      document.getElementById('pokeMove3').value = '';
+      document.getElementById('pokeMove4').value = '';
+      document.getElementById('pokeStory').value = '';
+      document.getElementById('isShinyCheck').checked = false;
+      document.getElementById('adminMsg').innerText = '';
+    }
+
     function addPokemonLive(copyToClipboard) {
       const dest = document.getElementById('pokeDest').value;
       const html = buildCardHtml();
+
+      if (editingTarget) {
+        const oldGrid = document.getElementById(editingTarget.gridId);
+        const oldCard = oldGrid?.children[editingTarget.index];
+        if (oldCard) {
+          if (editingTarget.gridId === dest) {
+            oldCard.outerHTML = html.trim();
+          } else {
+            oldCard.remove();
+            document.getElementById(dest).insertAdjacentHTML('beforeend', html);
+          }
+        }
+        const editedName = document.getElementById('pokeNick').value.trim() || 'Pokémon';
+        cancelEditMode();
+        renderManageList();
+        document.getElementById('adminMsg').innerText = `✏️ ¡${editedName} actualizado! Pulsa "Publicar directo en GitHub" para guardar en la web.`;
+        return;
+      }
+
       document.getElementById(dest).insertAdjacentHTML('beforeend', html);
       if (copyToClipboard) {
         navigator.clipboard.writeText(html.trim());
@@ -2169,6 +2211,7 @@
 
       if (document.getElementById('pokeNick').value.trim()) {
         addPokemonLive(false);
+        cancelEditMode();
       }
       applyStatsLive();
 
@@ -2217,8 +2260,58 @@
     }
 
     /* =======================================================
-       GESTIÓN: ELIMINAR Y MOVER POKÉMON EXISTENTES
+       GESTIÓN: EDITAR, ELIMINAR Y MOVER POKÉMON EXISTENTES
        ======================================================= */
+    function editPokemonCard(gridId, index) {
+      const grid = document.getElementById(gridId);
+      const card = grid?.children[index];
+      if (!card) return;
+
+      editingTarget = { gridId, index };
+
+      const imgSrc = card.querySelector('img')?.src || '';
+      const isShiny = card.classList.contains('shiny') || imgSrc.includes('/shiny/');
+      const idMatch = imgSrc.match(/\/(\d+)\.png/);
+      currentSpriteId = idMatch ? parseInt(idMatch[1], 10) : 25;
+
+      document.getElementById('isShinyCheck').checked = isShiny;
+      updatePreviewSprite();
+
+      const rawNick = (card.querySelector('h3')?.innerText || '').replace(/\s*✨\s*$/, '').trim();
+      const rawSpeciesFull = card.querySelector('.poke-species')?.innerText || '';
+      const spParts = rawSpeciesFull.split('•');
+      const speciesName = spParts[0]?.trim() || '';
+      const levelMatch = (spParts[1] || '').match(/(\d+)/);
+
+      document.getElementById('previewStatus').innerText = `✏️ Editando: ${rawNick} (ID: ${currentSpriteId})`;
+      document.getElementById('pokeDest').value = gridId;
+      document.getElementById('pokeNick').value = rawNick;
+      document.getElementById('pokeSpeciesLabel').value = speciesName;
+      document.getElementById('pokeLevel').value = levelMatch ? levelMatch[1] : '';
+
+      const metaText = card.querySelector('.poke-meta')?.innerText || '';
+      const storyText = card.dataset.story || '';
+      const userMatch = (storyText + ' ' + metaText).match(/@[a-zA-Z0-9_]+/);
+
+      document.getElementById('pokeRoute').value = metaText.split('•')[0].trim();
+      document.getElementById('pokeUser').value = userMatch ? userMatch[0] : '';
+      document.getElementById('pokeStory').value = storyText;
+
+      document.getElementById('pokeNature').value = card.dataset.nature || '';
+      document.getElementById('pokeAbility').value = card.dataset.ability || '';
+      const moves = (card.dataset.moves || '').split(',').map(m => m.trim());
+      document.getElementById('pokeMove1').value = (moves[0] && moves[0] !== '-') ? moves[0] : '';
+      document.getElementById('pokeMove2').value = (moves[1] && moves[1] !== '-') ? moves[1] : '';
+      document.getElementById('pokeMove3').value = (moves[2] && moves[2] !== '-') ? moves[2] : '';
+      document.getElementById('pokeMove4').value = (moves[3] && moves[3] !== '-') ? moves[3] : '';
+
+      const firstTabBtn = document.querySelector('.admin-tab');
+      switchAdminTab('tabAddPoke', firstTabBtn);
+      document.getElementById('btnSavePoke').innerText = '💾 Guardar cambios del Pokémon';
+      document.getElementById('btnCancelEdit').style.display = 'inline-block';
+      document.getElementById('adminMsg').innerText = `✏️ Editando a ${rawNick}. Modifica los campos y pulsa "Guardar cambios del Pokémon".`;
+    }
+
     function renderManageList() {
       const container = document.getElementById('manageListContainer');
       if (!container) return;
@@ -2251,6 +2344,7 @@
                 </div>
               </div>
               <div style="display:flex; gap:4px; flex-shrink:0;">
+                <button title="Editar datos de este Pokémon" onclick="editPokemonCard('${sec.id}', ${idx})" style="background:#a855f7; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">✏️</button>
                 ${sec.id !== 'teamGrid' ? `<button title="Mover al Equipo" onclick="movePokemonCard('${sec.id}', ${idx}, 'teamGrid')" style="background:#38bdf8; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">⚡</button>` : ''}
                 ${sec.id !== 'pcGrid' ? `<button title="Mover al PC" onclick="movePokemonCard('${sec.id}', ${idx}, 'pcGrid')" style="background:#facc15; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">💻</button>` : ''}
                 ${sec.id !== 'graveGrid' ? `<button title="Mandar al Cementerio" onclick="movePokemonCard('${sec.id}', ${idx}, 'graveGrid')" style="background:#64748b; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">🕊️</button>` : ''}
