@@ -1519,6 +1519,16 @@
             <label>Enlace del botón (opcional)</label>
             <input type="text" id="logBtnUrlInput" placeholder="https://x.com/Ruta01_">
           </div>
+          <div class="admin-field">
+            <label>Sprite destacado (opcional, nombre en inglés o nº)</label>
+            <input type="text" id="logSpriteInput" placeholder="Ej: riolu, 447, zoroark-hisui">
+          </div>
+          <div class="admin-field" style="justify-content:center;">
+            <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; color:#facc15; font-weight:700; margin-top:14px;">
+              <input type="checkbox" id="logSpriteShiny"> ✨ Sprite Shiny
+            </label>
+          </div>
+        </div>
         </div>
 
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:0.8rem;">
@@ -2181,9 +2191,14 @@
     }
 
     function toggleAdminDrawer(show) {
-      document.getElementById('adminDrawer').classList.toggle('open', show);
-      if (show) initSpanishPokedexData();
-    }
+   document.getElementById('adminDrawer').classList.toggle('open', show);
+   if (show) {
+     initSpanishPokedexData();
+     document.getElementById('editGame').value = document.getElementById('statGame').innerText.trim();
+     document.getElementById('editBadges').value = document.getElementById('statBadges').innerText.trim();
+     document.getElementById('editDeaths').value = document.getElementById('statDeaths').innerText.trim();
+   }
+ }
 
     function switchAdminTab(tabId, btn) {
       document.querySelectorAll('.admin-tab-content').forEach(el => el.style.display = 'none');
@@ -2328,9 +2343,16 @@
     }
 
     function applyStatsLive() {
-      document.getElementById('statGame').innerText = document.getElementById('editGame').value;
-      document.getElementById('statBadges').innerText = document.getElementById('editBadges').value;
-      document.getElementById('statDeaths').innerText = document.getElementById('editDeaths').value;
+   const g = document.getElementById('editGame').value;
+   const b = document.getElementById('editBadges').value;
+   const d = document.getElementById('editDeaths').value;
+   document.getElementById('statGame').innerText = g;
+   document.getElementById('statBadges').innerText = b;
+   document.getElementById('statDeaths').innerText = d;
+   document.getElementById('editGame').setAttribute('value', g);
+   document.getElementById('editBadges').setAttribute('value', b);
+   document.getElementById('editDeaths').setAttribute('value', d);
+ }
     }
 
     function saveGhConfig() {
@@ -2616,10 +2638,30 @@
       document.getElementById('logBodyInput').value = '';
       document.getElementById('logBtnTextInput').value = '';
       document.getElementById('logBtnUrlInput').value = '';
+      document.getElementById('logSpriteInput').value = '';
+      document.getElementById('logSpriteShiny').checked = false;
       document.getElementById('logMsg').innerText = '';
     }
 
-    function saveLogEntry() {
+    async function resolveLogSpriteUrl(rawQuery, isShiny) {
+      const q = rawQuery.trim().toLowerCase().replace(/\s+/g, '-');
+      if (!q) return '';
+      if (q.startsWith('http')) return q;
+      const shinyPath = isShiny ? 'shiny/' : '';
+      if (/^\d+$/.test(q)) {
+        return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${shinyPath}${q}.png`;
+      }
+      try {
+        const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${q}`);
+        if (!res.ok) return '';
+        const data = await res.json();
+        return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${shinyPath}${data.id}.png`;
+      } catch {
+        return '';
+      }
+    }
+
+    async function saveLogEntry() {
       const list = document.getElementById('logList');
       if (!list) return;
 
@@ -2629,29 +2671,39 @@
       const body = document.getElementById('logBodyInput').value.trim();
       const btnText = document.getElementById('logBtnTextInput').value.trim();
       const btnUrl = document.getElementById('logBtnUrlInput').value.trim();
+      const spriteRaw = document.getElementById('logSpriteInput').value.trim();
+      const spriteShiny = document.getElementById('logSpriteShiny').checked;
 
       if (!title || !body) {
         document.getElementById('logMsg').innerText = '⚠️ Escribe al menos el título y el resumen del capítulo.';
         return;
       }
 
+      document.getElementById('logMsg').innerText = '⏳ Guardando capítulo...';
+      const spriteUrl = await resolveLogSpriteUrl(spriteRaw, spriteShiny);
+
       const badgeHtml = badgeType
         ? `<span class="badge ${badgeType}" data-btype="${badgeType}">${BADGE_LABELS[badgeType]}</span>`
         : '';
       const btnHtml = (btnText && btnUrl)
-        ? `\n            <a href="${btnUrl}" target="_blank" class="vote-cta">${btnText}</a>`
+        ? `\n              <a href="${btnUrl}" target="_blank" class="vote-cta">${btnText}</a>`
+        : '';
+      const spriteHtml = spriteUrl
+        ? `\n            <div class="sprite-box" data-raw-sprite="${spriteRaw}" style="width:68px; height:68px; border:1px solid ${spriteShiny ? '#facc15' : 'var(--border-color)'};">\n              <img src="${spriteUrl}" alt="Sprite capítulo" style="width:64px; height:64px; image-rendering:pixelated;">\n            </div>`
         : '';
 
       const cardHtml = `
-          <div class="log-card">
-            <div class="log-header">
-              <span class="log-title">${title}</span>
-              <div style="display:flex; align-items:center; gap:8px;">
-                ${badgeHtml}
-                <span class="log-date">${date}</span>
+          <div class="log-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+            <div style="flex:1; min-width:0;">
+              <div class="log-header">
+                <span class="log-title">${title}</span>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  ${badgeHtml}
+                  <span class="log-date">${date}</span>
+                </div>
               </div>
-            </div>
-            <p>${body.replace(/\n/g, '<br>')}</p>${btnHtml}
+              <p>${body.replace(/\n/g, '<br>')}</p>${btnHtml}
+            </div>${spriteHtml}
           </div>`;
 
       if (editingLogIndex !== null && list.children[editingLogIndex]) {
@@ -2659,7 +2711,6 @@
         cancelLogEdit();
         document.getElementById('logMsg').innerText = '✏️ Capítulo actualizado. Pulsa "Publicar en GitHub" para guardar.';
       } else {
-        // Insertar arriba del todo para que el capítulo más reciente salga primero
         list.insertAdjacentHTML('afterbegin', cardHtml);
         cancelLogEdit();
         document.getElementById('logMsg').innerText = '✅ Capítulo añadido arriba de la Bitácora. Pulsa "Publicar en GitHub".';
@@ -2690,6 +2741,11 @@
       const linkEl = card.querySelector('.vote-cta');
       document.getElementById('logBtnTextInput').value = linkEl ? linkEl.innerText : '';
       document.getElementById('logBtnUrlInput').value = linkEl ? linkEl.getAttribute('href') : '';
+
+      const spBox = card.querySelector('.sprite-box');
+      const spImg = spBox?.querySelector('img');
+      document.getElementById('logSpriteInput').value = spBox?.dataset.rawSprite || (spImg ? spImg.src : '');
+      document.getElementById('logSpriteShiny').checked = spImg ? spImg.src.includes('/shiny/') : false;
 
       document.getElementById('btnSaveLog').innerText = '💾 Guardar cambios';
       document.getElementById('btnCancelLogEdit').style.display = 'inline-block';
