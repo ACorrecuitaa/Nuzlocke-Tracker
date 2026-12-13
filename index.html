@@ -1048,7 +1048,7 @@
   <meta property="og:image" content="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/820.png">
   <meta property="og:url" content="https://ruta01.github.io">
   <meta name="twitter:card" content="summary_large_image">
-<style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style></head>
+<style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style></head>
 <body>
 
   <!-- INTRO POKÉDEX -->
@@ -1064,7 +1064,7 @@
   <!-- CABECERA -->
   <header>
     <div class="pokedex-lights">
-      <div class="lens-big" style="box-shadow: rgb(56, 189, 248) 0px 0px 18px;"></div>
+      <div class="lens-big" style="box-shadow: rgb(250, 204, 21) 0px 0px 18px;"></div>
       <div class="dot red"></div>
       <div class="dot yellow"></div>
       <div class="dot green"></div>
@@ -1098,8 +1098,8 @@
     </div>
 
     <!-- CONSOLA DE ESTADO DEL MÓDULO POKÉDEX -->
-    <div class="pokedex-status-bar" id="pokedexConsole" style="color: rgb(56, 189, 248); border-color: rgb(56, 189, 248);">
-      <div><span class="status-pulse" id="consoleLed" style="background: rgb(56, 189, 248); box-shadow: rgb(56, 189, 248) 0px 0px 8px;"></span><span id="consoleText">SYS // MÓDULO: EQUIPO TITULAR Y PC</span></div>
+    <div class="pokedex-status-bar" id="pokedexConsole" style="color: rgb(250, 204, 21); border-color: rgb(250, 204, 21);">
+      <div><span class="status-pulse" id="consoleLed" style="background: rgb(250, 204, 21); box-shadow: rgb(250, 204, 21) 0px 0px 8px;"></span><span id="consoleText">LOG // ARCHIVO: CRÓNICA DE CAPÍTULOS</span></div>
       <div style="opacity: 0.6;">DEX-OS v2.6</div>
     </div>
 
@@ -1113,7 +1113,7 @@
     </nav>
 
     <div class="screen-viewport">
-      <div class="scan-beam scanning" id="scanBeam" style="background: rgb(56, 189, 248); box-shadow: rgb(56, 189, 248) 0px 0px 15px 4px;"></div>
+      <div class="scan-beam scanning" id="scanBeam" style="background: rgb(250, 204, 21); box-shadow: rgb(250, 204, 21) 0px 0px 15px 4px;"></div>
 
       <!-- SECCIÓN 1: EQUIPO ACTUAL -->
       <section id="equipo" class="section active">
@@ -1184,6 +1184,22 @@
       <section id="bitacora" class="section">
         <h2 class="section-title">Crónica de la Aventura</h2>
         <div id="logList">
+          <div class="log-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+            <div style="flex:1; min-width:0;">
+              <div class="log-header">
+                <span class="log-title">Escuela de Entrenadores</span>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span class="badge death" data-btype="death">Baja</span>
+                  <span class="log-date">13 DIC 2026</span>
+                </div>
+              </div>
+              <p>Lamentablemente, un golpe fatídico con Finta de un Dragonair finalizó con la vida de Shalv, DEP</p>
+              <a href="https://x.com/Ruta01_/status/2132183100935532714?s=20" target="_blank" class="vote-cta">Ver publicación en X</a>
+            </div>
+            <div class="sprite-box" data-raw-sprite="946" style="width:68px; height:68px; border:1px solid var(--border-color);">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/946.png" alt="Sprite capítulo" style="width:64px; height:64px; image-rendering:pixelated;">
+            </div>
+          </div>
           <div class="log-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
             <div style="flex:1; min-width:0;">
               <div class="log-header">
@@ -1389,15 +1405,15 @@
       </div>
 
       <div class="admin-tabs">
-        <button class="admin-tab active" onclick="switchAdminTab('tabAddPoke', this)">➕ Añadir</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabAddPoke', this)">➕ Añadir</button>
         <button class="admin-tab" onclick="switchAdminTab('tabManage', this); renderManageList()">🗑️ Gestionar</button>
-        <button class="admin-tab" onclick="switchAdminTab('tabLog', this); renderLogManageList()">📖 Bitácora</button>
+        <button class="admin-tab active" onclick="switchAdminTab('tabLog', this); renderLogManageList()">📖 Bitácora</button>
         <button class="admin-tab" onclick="switchAdminTab('tabStats', this)">📊 Marcador</button>
         <button class="admin-tab" onclick="switchAdminTab('tabGithub', this)">⚙️ Auto-GitHub</button>
       </div>
 
       <!-- PESTAÑA 1: AÑADIR POKÉMON CON BUSCADOR ROTOMDEX -->
-      <div id="tabAddPoke" class="admin-tab-content" style="display: block;">
+      <div id="tabAddPoke" class="admin-tab-content" style="display: none;">
         <div class="admin-field full">
           <label>🔍 Buscar Pokémon en PokeAPI (ej: charizard, zoroark-hisui, sandslash-alola, toxtricity-low-key)</label>
           <div style="display:flex; gap:6px;">
@@ -1511,7 +1527,7 @@
         <div id="manageMsg" style="margin-top:0.6rem; font-size:0.8rem; color:#4ade80;"></div>
       </div>
 <!-- PESTAÑA BITÁCORA -->
-      <div id="tabLog" class="admin-tab-content" style="display: none;">
+      <div id="tabLog" class="admin-tab-content" style="display: block;">
         <div class="admin-grid">
           <div class="admin-field full">
             <label>Título del Capítulo</label>
