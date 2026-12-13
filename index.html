@@ -1227,7 +1227,7 @@
             <div class="poke-meta">Ciudad Fayenza (Evento)</div>
           </div>
 
-          <div class="pc-card" data-nature="Amable" data-ability="Capa Tóxica" data-moves="Cargatóxica, Tormenta Arena, Autodestrucción, Avalancha" data-story="Capturado en Cueva Electrorroca. Mote propuesto por @GraziLisa_686.">
+          <div class="pc-card" data-nature="Amable" data-ability="Capa Tóxica" data-moves="Carga Tóxica, Tormenta de Arena, Autodestrucción, Avalancha" data-story="Capturado en Cueva Electrorroca. Mote propuesto por @GraziLisa_686.">
             <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/969.png" alt="Glimmet">
             <h3>Grazilisa</h3>
             <div class="poke-species">Glimmet • Nv. 33</div>
@@ -1360,44 +1360,49 @@
     <div class="modal-box" style="border-color: var(--poke-blue); box-shadow: rgba(0, 0, 0, 0.6) 0px 10px 30px;">
       <button class="modal-close" onclick="closeModal(event, true)">✕</button>
       <div class="modal-header">
-        <img id="m-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10102.png" alt="Sprite" style="filter: none;">
+        <img id="m-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/969.png" alt="Sprite" style="filter: none;">
         <div>
-          <h3 id="m-name" style="font-size: 1.3rem;">Hanabi</h3>
-          <div id="m-species" style="color: var(--poke-blue); font-weight: 700; font-size: 0.9rem;">Sandslash (Alola) • Nv. 39</div>
-          <div id="m-meta" style="color: var(--text-muted); font-size: 0.8rem; margin-top: 2px;">Ruta 6 • Por @AdictBoy17</div>
+          <h3 id="m-name" style="font-size: 1.3rem;">Grazilisa</h3>
+          <div id="m-species" style="color: var(--poke-blue); font-weight: 700; font-size: 0.9rem;">Glimmet • Nv. 33</div>
+          <div id="m-meta" style="color: var(--text-muted); font-size: 0.8rem; margin-top: 2px;">Cueva Electrorroca</div>
         </div>
       </div>
 
       <div class="modal-grid">
-        <div class="modal-stat"><span>Naturaleza</span><strong id="m-nature">Seria <div class="stat-neu" style="margin-top:2px;">Neutra</div></strong></div>
-        <div class="modal-stat" title="Pulsa o pasa el ratón para ver qué hace" style="cursor: pointer;"><span>Habilidad</span><strong id="m-ability">Manto Níveo <span style="font-size:0.72rem; color:var(--poke-blue); font-weight:600;">ℹ️</span></strong></div>
+        <div class="modal-stat"><span>Naturaleza</span><strong id="m-nature">Amable <div style="font-size:0.72rem; margin-top:2px;"><span class="stat-up">+Def.Esp</span> / <span class="stat-down">-Def</span></div></strong></div>
+        <div class="modal-stat" title="Pulsa o pasa el ratón para ver qué hace" style="cursor: pointer;"><span>Habilidad</span><strong id="m-ability">Capa Tóxica <span style="font-size:0.72rem; color:var(--poke-blue); font-weight:600;">ℹ️</span></strong></div>
       </div>
 
       <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Movimientos</div>
-      <div class="moves-grid" id="m-moves">
-            <div class="move-pill" style="border-color: #22d3ee66;" data-mid="333" data-mname="Carámbano" data-mtype="Hielo" data-mbg="#22d3ee" data-mfg="#090d16" data-mdmg="💥 Físico" data-mpow="25" data-macc="100" data-mpp="30" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
-              <div class="move-pill-top">Carámbano</div>
-              <div class="move-pill-meta">
-                <span class="dex-tag" style="background:#22d3ee; color:#090d16;">Hielo</span>
-                <span>💥 Físico • 25</span>
-              </div>
-            </div>
-            <div class="move-pill" style="border-color: #94a3b866;" data-mid="14" data-mname="Danza Espada" data-mtype="Normal" data-mbg="#94a3b8" data-mfg="#090d16" data-mdmg="✨ Estado" data-mpow="—" data-macc="" data-mpp="20" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
-              <div class="move-pill-top">Danza Espada</div>
+      <div class="moves-grid" id="m-moves"><div class="move-pill"><div class="move-pill-top">Cargatóxica</div></div><div class="move-pill"><div class="move-pill-top">Tormenta Arena</div></div>
+            <div class="move-pill selected" style="border-color: #94a3b866;" data-mid="120" data-mname="Autodestrucción" data-mtype="Normal" data-mbg="#94a3b8" data-mfg="#090d16" data-mdmg="💥 Físico" data-mpow="200" data-macc="100" data-mpp="5" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+              <div class="move-pill-top">Autodestrucción</div>
               <div class="move-pill-meta">
                 <span class="dex-tag" style="background:#94a3b8; color:#090d16;">Normal</span>
-                <span>✨ Estado</span>
+                <span>💥 Físico • 200</span>
               </div>
             </div>
-            <div class="move-pill" style="border-color: #94a3b866;" data-mid="163" data-mname="Cuchillada" data-mtype="Normal" data-mbg="#94a3b8" data-mfg="#090d16" data-mdmg="💥 Físico" data-mpow="70" data-macc="100" data-mpp="20" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
-              <div class="move-pill-top">Cuchillada</div>
+            <div class="move-pill" style="border-color: #a1620766;" data-mid="157" data-mname="Avalancha" data-mtype="Roca" data-mbg="#a16207" data-mfg="#fff" data-mdmg="💥 Físico" data-mpow="75" data-macc="90" data-mpp="10" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+              <div class="move-pill-top">Avalancha</div>
               <div class="move-pill-meta">
-                <span class="dex-tag" style="background:#94a3b8; color:#090d16;">Normal</span>
-                <span>💥 Físico • 70</span>
+                <span class="dex-tag" style="background:#a16207; color:#fff;">Roca</span>
+                <span>💥 Físico • 75</span>
               </div>
-            </div><div class="move-pill"><div class="move-pill-top">Cabezahierro</div></div></div>
-<div class="move-inspector" id="m-move-detail" style="border-color: rgb(148, 163, 184);"></div>
-      <div class="modal-story" id="m-story">Capturado en Ruta 6. Mote propuesto por @AdictBoy17.</div>
+            </div></div>
+<div class="move-inspector open" id="m-move-detail" style="border-color: rgb(148, 163, 184);">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong style="font-size:0.92rem; color:#fff;">Autodestrucción</strong>
+          <span class="dex-tag" style="background:#94a3b8; color:#090d16;">Normal</span>
+        </div>
+        <div class="move-inspector-stats">
+          <span class="move-stat-chip">💥 Físico</span>
+          <span class="move-stat-chip">⚔️ Potencia: 200</span>
+          <span class="move-stat-chip">🎯 Precisión: 100%</span>
+          <span class="move-stat-chip">🔋 PP: 5</span>
+        </div>
+        <div class="move-inspector-desc" id="m-move-desc-text">El atacante explota y causa daño a su alrededor. El usuario se debilita de inmediato.</div>
+      </div>
+      <div class="modal-story" id="m-story">Capturado en Cueva Electrorroca. Mote propuesto por @GraziLisa_686.</div>
     </div>
   </div>
 
@@ -1431,9 +1436,9 @@
         </div>
 
         <div class="sprite-preview-bar">
-          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/589.png" alt="Preview">
+          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/969.png" alt="Preview">
           <div style="flex:1; font-size:0.82rem;">
-            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">✏️ Editando: Lexbel (ID: 589)</div>
+            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">✏️ Editando: Grazilisa (ID: 969)</div>
             <div id="dexCatalogStatus" style="font-size:0.72rem; color:#94a3b8; margin-top:2px;">⚡ RotomDex lista (920 ataques y 313 habilidades)</div>
             <label style="display:inline-flex; align-items:center; gap:6px; margin-top:4px; cursor:pointer; color:#facc15; font-weight:700;">
               <input type="checkbox" id="isShinyCheck" onchange="updatePreviewSprite()"> ✨ Versión Shiny
