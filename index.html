@@ -1040,68 +1040,6 @@
       background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
       box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
     }
-    /* =======================================================
-       CONTROLES DIRECTOS SOBRE TARJETAS (MODO ADMIN)
-       ======================================================= */
-    body.admin-mode .poke-card:not(.empty),
-    body.admin-mode .pc-card,
-    body.admin-mode .grave-card,
-    body.admin-mode .log-card {
-      position: relative;
-    }
-
-    .quick-admin-bar {
-      display: none;
-      position: absolute;
-      top: 6px;
-      left: 6px;
-      gap: 4px;
-      z-index: 25;
-      background: rgba(9, 13, 22, 0.9);
-      padding: 3px 5px;
-      border-radius: 8px;
-      border: 1px solid #facc15;
-    }
-
-    body.admin-mode .quick-admin-bar {
-      display: flex;
-    }
-
-    .q-btn {
-      border: none;
-      border-radius: 5px;
-      padding: 2px 6px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      cursor: pointer;
-      color: #fff;
-    }
-
-    #floatingPublishBtn {
-      display: none;
-      position: fixed;
-      bottom: 20px;
-      right: 195px;
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: #090d16;
-      border: 2px solid #090d16;
-      border-radius: 999px;
-      padding: 0.8rem 1.2rem;
-      font-weight: 800;
-      font-size: 0.88rem;
-      cursor: pointer;
-      z-index: 2000;
-      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.45);
-    }
-
-    #floatingPublishBtn.has-changes {
-      animation: pulseSave 1.4s infinite;
-    }
-
-    @keyframes pulseSave {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); box-shadow: 0 0 22px rgba(34, 197, 94, 0.85); }
-    }
    </style>
 
   <!-- Tarjeta de vista previa para X (Twitter) y Discord -->
@@ -1188,13 +1126,13 @@
           
           
         
-          <div class="poke-card" data-nature="Dócil" data-ability="Títere Tóxico" data-moves="Ala Mortífera, Ataque Arena, Niebla Clara, Furia Candente" data-story="Capturado en Inicial. Mote propuesto por @planeteiro3.">
+          <div class="poke-card" data-nature="Dócil" data-ability="Menos" data-moves="Absorber, Ataque Arena, Niebla Clara, Finta" data-story="Capturado en Inicial. Mote propuesto por @planeteiro3.">
             <div class="sprite-box">
-              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/5.png" alt="Charmeleon">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Charmander">
             </div>
             <div class="poke-info">
               <h3>Planeteiro</h3>
-              <div class="poke-species">Charmeleon • Nv. 13</div>
+              <div class="poke-species">Charmander • Nv. 13</div>
               <div class="poke-meta">Inicial • Por @planeteiro3</div>
             </div>
           </div>
@@ -1441,64 +1379,58 @@
     <div class="modal-box" style="border-color: var(--poke-blue); box-shadow: rgba(0, 0, 0, 0.6) 0px 10px 30px;">
       <button class="modal-close" onclick="closeModal(event, true)">✕</button>
       <div class="modal-header">
-        <img id="m-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/946.png" alt="Sprite" style="filter: grayscale(100%);">
+        <img id="m-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Sprite" style="filter: none;">
         <div>
-          <h3 id="m-name" style="font-size: 1.3rem;">Shalv</h3>
-          <div id="m-species" style="color: var(--poke-blue); font-weight: 700; font-size: 0.9rem;">Bramblin • Nv. 6</div>
-          <div id="m-meta" style="color: var(--text-muted); font-size: 0.8rem; margin-top: 2px;">Dragonair de la Directora de la Escuela de Entrenadores</div>
+          <h3 id="m-name" style="font-size: 1.3rem;">Planeteiro</h3>
+          <div id="m-species" style="color: var(--poke-blue); font-weight: 700; font-size: 0.9rem;">Charmander • Nv. 13</div>
+          <div id="m-meta" style="color: var(--text-muted); font-size: 0.8rem; margin-top: 2px;">Inicial • Por @planeteiro3</div>
         </div>
       </div>
 
       <div class="modal-grid">
-        <div class="modal-stat"><span>Naturaleza</span><strong id="m-nature">Huraña <div style="font-size:0.72rem; margin-top:2px;"><span class="stat-up">+Atq</span> / <span class="stat-down">-Def</span></div></strong></div>
-        <div class="modal-stat" title="Pulsa o pasa el ratón para ver qué hace" style="cursor: pointer;"><span>Habilidad</span><strong id="m-ability">Entusiasmo <span style="font-size:0.72rem; color:var(--poke-blue); font-weight:600;">ℹ️</span></strong></div>
-      </div><div id="m-ability-detail" class="move-inspector open" style="margin-top: 0px; margin-bottom: 0.85rem; border-color: rgb(250, 204, 21);">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong style="font-size:0.88rem; color:#facc15;">✨ Habilidad: Entusiasmo</strong>
-        </div>
-        <div class="move-inspector-desc" style="margin-top:4px;">Aumenta su Ataque, pero reduce su Precisión.</div>
+        <div class="modal-stat"><span>Naturaleza</span><strong id="m-nature">Dócil <div class="stat-neu" style="margin-top:2px;">Neutra</div></strong></div>
+        <div class="modal-stat" title="Pulsa o pasa el ratón para ver qué hace" style="cursor: pointer;"><span>Habilidad</span><strong id="m-ability">Menos <span style="font-size:0.72rem; color:var(--poke-blue); font-weight:600;">ℹ️</span></strong></div>
       </div>
 
       <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Movimientos</div>
       <div class="moves-grid" id="m-moves">
-            <div class="move-pill" style="border-color: #dc262666;" data-mid="2" data-mname="Golpe Kárate" data-mtype="Lucha" data-mbg="#dc2626" data-mfg="#fff" data-mdmg="💥 Físico" data-mpow="50" data-macc="100" data-mpp="25" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
-              <div class="move-pill-top">Golpe Kárate</div>
+            <div class="move-pill" style="border-color: #22c55e66;" data-mid="71" data-mname="Absorber" data-mtype="Planta" data-mbg="#22c55e" data-mfg="#090d16" data-mdmg="🌀 Especial" data-mpow="20" data-macc="100" data-mpp="25" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+              <div class="move-pill-top">Absorber</div>
               <div class="move-pill-meta">
-                <span class="dex-tag" style="background:#dc2626; color:#fff;">Lucha</span>
-                <span>💥 Físico • 50</span>
+                <span class="dex-tag" style="background:#22c55e; color:#090d16;">Planta</span>
+                <span>🌀 Especial • 20</span>
               </div>
             </div>
-            <div class="move-pill" style="border-color: #94a3b866;" data-mid="311" data-mname="Meteorobola" data-mtype="Normal" data-mbg="#94a3b8" data-mfg="#090d16" data-mdmg="🌀 Especial" data-mpow="50" data-macc="100" data-mpp="10" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
-              <div class="move-pill-top">Meteorobola</div>
+            <div class="move-pill" style="border-color: #d9770666;" data-mid="28" data-mname="Ataque Arena" data-mtype="Tierra" data-mbg="#d97706" data-mfg="#fff" data-mdmg="✨ Estado" data-mpow="—" data-macc="100" data-mpp="15" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+              <div class="move-pill-top">Ataque Arena</div>
               <div class="move-pill-meta">
-                <span class="dex-tag" style="background:#94a3b8; color:#090d16;">Normal</span>
+                <span class="dex-tag" style="background:#d97706; color:#fff;">Tierra</span>
+                <span>✨ Estado</span>
+              </div>
+            </div>
+            <div class="move-pill" style="border-color: #a855f766;" data-mid="499" data-mname="Niebla Clara" data-mtype="Veneno" data-mbg="#a855f7" data-mfg="#fff" data-mdmg="🌀 Especial" data-mpow="50" data-macc="" data-mpp="15" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+              <div class="move-pill-top">Niebla Clara</div>
+              <div class="move-pill-meta">
+                <span class="dex-tag" style="background:#a855f7; color:#fff;">Veneno</span>
                 <span>🌀 Especial • 50</span>
               </div>
             </div>
-            <div class="move-pill" style="border-color: #0284c766;" data-mid="55" data-mname="Pistola Agua" data-mtype="Agua" data-mbg="#0284c7" data-mfg="#fff" data-mdmg="🌀 Especial" data-mpow="40" data-macc="100" data-mpp="25" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
-              <div class="move-pill-top">Pistola Agua</div>
+            <div class="move-pill" style="border-color: #33415566;" data-mid="185" data-mname="Finta" data-mtype="Siniestro" data-mbg="#334155" data-mfg="#f8fafc" data-mdmg="💥 Físico" data-mpow="60" data-macc="" data-mpp="20" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+              <div class="move-pill-top">Finta</div>
               <div class="move-pill-meta">
-                <span class="dex-tag" style="background:#0284c7; color:#fff;">Agua</span>
-                <span>🌀 Especial • 40</span>
-              </div>
-            </div>
-            <div class="move-pill" style="border-color: #a855f766;" data-mid="810" data-mname="Gas Corrosivo" data-mtype="Veneno" data-mbg="#a855f7" data-mfg="#fff" data-mdmg="✨ Estado" data-mpow="—" data-macc="100" data-mpp="40" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
-              <div class="move-pill-top">Gas Corrosivo</div>
-              <div class="move-pill-meta">
-                <span class="dex-tag" style="background:#a855f7; color:#fff;">Veneno</span>
-                <span>✨ Estado</span>
+                <span class="dex-tag" style="background:#334155; color:#f8fafc;">Siniestro</span>
+                <span>💥 Físico • 60</span>
               </div>
             </div></div>
 <div class="move-inspector" id="m-move-detail" style="border-color: rgb(148, 163, 184);"></div>
-      <div class="modal-story" id="m-story">Caído en combate (Dragonair de la Directora de la Escuela de Entrenadores). Mote propuesto por @ShalvDraws_.</div>
+      <div class="modal-story" id="m-story">Capturado en Inicial. Mote propuesto por @planeteiro3.</div>
     </div>
   </div>
 
   <!-- =======================================================
        BOTÓN Y PANEL SECRETO DE ADMINISTRACIÓN (?admin=true)
        ======================================================= -->
-  <button id="floatingPublishBtn" onclick="publishToGithub()">🚀 Subir a GitHub</button>
-  <button id="adminFab" onclick="toggleAdminDrawer(true)" style="display: none;">➕ Añadir / Config</button>
+  <button id="adminFab" onclick="toggleAdminDrawer(true)" style="display: none;">🛠️ Panel Pokédex</button>
 
 <div id="adminDrawer" onclick="if(event.target.id==='adminDrawer') toggleAdminDrawer(false)" class="">
     <div class="admin-panel">
@@ -1508,15 +1440,15 @@
       </div>
 
       <div class="admin-tabs">
-        <button class="admin-tab active" onclick="switchAdminTab('tabAddPoke', this)">➕ Añadir</button>
-        <button class="admin-tab" onclick="switchAdminTab('tabManage', this); renderManageList()">🗑️ Gestionar</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabAddPoke', this)">➕ Añadir</button>
+        <button class="admin-tab active" onclick="switchAdminTab('tabManage', this); renderManageList()">🗑️ Gestionar</button>
         <button class="admin-tab" onclick="switchAdminTab('tabLog', this); renderLogManageList()">📖 Bitácora</button>
         <button class="admin-tab" onclick="switchAdminTab('tabStats', this)">📊 Marcador</button>
         <button class="admin-tab" onclick="switchAdminTab('tabGithub', this)">⚙️ Auto-GitHub</button>
       </div>
 
       <!-- PESTAÑA 1: AÑADIR POKÉMON CON BUSCADOR ROTOMDEX -->
-      <div id="tabAddPoke" class="admin-tab-content" style="display: block;">
+      <div id="tabAddPoke" class="admin-tab-content" style="display: none;">
         <div class="admin-field full">
           <label>🔍 Buscar Pokémon en PokeAPI (ej: charizard, zoroark-hisui, sandslash-alola, toxtricity-low-key)</label>
           <div style="display:flex; gap:6px;">
@@ -1526,9 +1458,9 @@
         </div>
 
         <div class="sprite-preview-bar">
-          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/5.png" alt="Preview">
+          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10164.png" alt="Preview">
           <div style="flex:1; font-size:0.82rem;">
-            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">✅ Encontrado: Charmeleon (ID: 5)</div>
+            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">✅ Encontrado: Slowpoke-galar (ID: 10164)</div>
             <div id="dexCatalogStatus" style="font-size:0.72rem; color:#94a3b8; margin-top:2px;">⚡ RotomDex lista (920 ataques y 313 habilidades)</div>
             <label style="display:inline-flex; align-items:center; gap:6px; margin-top:4px; cursor:pointer; color:#facc15; font-weight:700;">
               <input type="checkbox" id="isShinyCheck" onchange="updatePreviewSprite()"> ✨ Versión Shiny
@@ -1577,7 +1509,7 @@
           <div class="admin-field">
             <label>✨ Habilidad (del Pokémon o catálogo)</label>
             <div class="dex-ac-wrap">
-              <input type="text" id="pokeAbility" autocomplete="off" placeholder="⭐ Mar Llamas / Poder Solar">
+              <input type="text" id="pokeAbility" autocomplete="off" placeholder="⭐ Gula / Ritmo Propio / Regeneración">
               <div class="dex-ac-menu" id="menuAbility"></div>
             </div>
           </div>
@@ -1619,7 +1551,7 @@
       </div>
 
       <!-- PESTAÑA 2: GESTIONAR / ELIMINAR / MOVER POKÉMON -->
-      <div id="tabManage" class="admin-tab-content" style="display: none;">
+      <div id="tabManage" class="admin-tab-content" style="display: block;">
         <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.8rem;">
           Elimina Pokémon o muévelos entre Equipo, PC y Cementerio. Al terminar, pulsa <strong>Guardar cambios en GitHub</strong>.
         </p>
@@ -1735,30 +1667,6 @@
   </div>
 
   <script>
-    let isAdminMode = false;
-    let hasUnsavedChanges = false;
-
-    function markUnsavedChanges(state = true) {
-      hasUnsavedChanges = state;
-      const btn = document.getElementById('floatingPublishBtn');
-      if (!btn) return;
-      if (state) {
-        btn.classList.add('has-changes');
-        btn.innerText = '🚀 Subir cambios (●)';
-      } else {
-        btn.classList.remove('has-changes');
-        btn.innerText = '🚀 Subir a GitHub';
-      }
-    }
-
-    function enableAdminMode() {
-      isAdminMode = true;
-      document.body.classList.add('admin-mode');
-      document.getElementById('adminFab').style.display = 'block';
-      document.getElementById('floatingPublishBtn').style.display = 'block';
-      injectQuickAdminControls();
-    }
-
     window.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => {
         const intro = document.getElementById('pokedexIntro');
@@ -1766,73 +1674,18 @@
       }, 450);
 
       if (new URLSearchParams(window.location.search).get('admin') === 'true') {
-        enableAdminMode();
+        document.getElementById('adminFab').style.display = 'block';
       }
       loadGhConfig();
       setupRotomAutocomplete();
-      if (typeof initSpanishPokedexData === 'function') {
-        initSpanishPokedexData();
-      }
     });
 
     document.addEventListener('keydown', (e) => {
       if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'e') {
-        enableAdminMode();
+        document.getElementById('adminFab').style.display = 'block';
         toggleAdminDrawer(true);
       }
     });
-
-    /* =======================================================
-       BOTONES RÁPIDOS DIRECTOS EN CADA POKÉMON Y CAPÍTULO
-       ======================================================= */
-    function injectQuickAdminControls() {
-      if (!isAdminMode) return;
-      document.querySelectorAll('.quick-admin-bar').forEach(el => el.remove());
-
-      ['teamGrid', 'pcGrid', 'graveGrid'].forEach(gridId => {
-        const grid = document.getElementById(gridId);
-        if (!grid) return;
-        Array.from(grid.children).forEach((card, idx) => {
-          if (card.classList.contains('empty')) return;
-          const bar = document.createElement('div');
-          bar.className = 'quick-admin-bar';
-          bar.innerHTML = `
-            <button class="q-btn" style="background:#a855f7;" title="Editar ficha" onclick="event.stopPropagation(); openEditPokemonModal('${gridId}', ${idx})">✏️</button>
-            ${gridId !== 'teamGrid' ? `<button class="q-btn" style="background:#0284c7;" title="Al Equipo" onclick="event.stopPropagation(); movePokemonCard('${gridId}', ${idx}, 'teamGrid')">⚡</button>` : ''}
-            ${gridId !== 'pcGrid' ? `<button class="q-btn" style="background:#eab308; color:#090d16;" title="Al PC" onclick="event.stopPropagation(); movePokemonCard('${gridId}', ${idx}, 'pcGrid')">💻</button>` : ''}
-            ${gridId !== 'graveGrid' ? `<button class="q-btn" style="background:#475569;" title="Al Cementerio" onclick="event.stopPropagation(); movePokemonCard('${gridId}', ${idx}, 'graveGrid')">🕊️</button>` : ''}
-            <button class="q-btn" style="background:#dc2626;" title="Borrar" onclick="event.stopPropagation(); deletePokemonCard('${gridId}', ${idx})">🗑️</button>
-          `;
-          card.appendChild(bar);
-        });
-      });
-
-      const logList = document.getElementById('logList');
-      if (logList) {
-        Array.from(logList.children).forEach((card, idx) => {
-          const bar = document.createElement('div');
-          bar.className = 'quick-admin-bar';
-          bar.innerHTML = `
-            <button class="q-btn" style="background:#a855f7;" title="Editar capítulo" onclick="event.stopPropagation(); openEditLogModal(${idx})">✏️</button>
-            <button class="q-btn" style="background:#dc2626;" title="Borrar capítulo" onclick="event.stopPropagation(); deleteLogEntry(${idx})">🗑️</button>
-          `;
-          card.appendChild(bar);
-        });
-      }
-    }
-
-    function openEditPokemonModal(gridId, idx) {
-      toggleAdminDrawer(true);
-      editPokemonCard(gridId, idx);
-    }
-
-    function openEditLogModal(idx) {
-      toggleAdminDrawer(true);
-      const logTabBtn = document.querySelectorAll('.admin-tab')[2];
-      switchAdminTab('tabLog', logTabBtn);
-      renderLogManageList();
-      editLogEntry(idx);
-    }
 
     function openTab(tabId, btn) {
       document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
@@ -1867,11 +1720,44 @@
       }
     }
 
-    /* =======================================================
-       MODAL DE FICHA POKÉMON (LECTURA)
-       ======================================================= */
+   // Cargar diccionario en segundo plano también para visitantes normales
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof initSpanishPokedexData === 'function') {
+        initSpanishPokedexData();
+      }
+    });
+
+    // Abrir ficha enriquecida al pulsar cualquier Pokémon
+    // Crear la ventana emergente de ficha Pokémon automáticamente si no existe en el HTML
+    function ensurePokeModalExists() {
+      if (document.getElementById('pokeModal')) return;
+      const modalHtml = `
+        <div id="pokeModal" class="modal-overlay" onclick="closeModal(event)">
+          <div class="modal-box">
+            <button class="modal-close" onclick="closeModal(event, true)">✕</button>
+            <div class="modal-header">
+              <img id="m-img" src="" alt="Sprite">
+              <div>
+                <h3 id="m-name" style="font-size: 1.3rem;">Mote</h3>
+                <div id="m-species" style="color: var(--poke-blue); font-weight: 700; font-size: 0.9rem;">Especie</div>
+                <div id="m-meta" style="color: var(--text-muted); font-size: 0.8rem; margin-top: 2px;">Origen</div>
+              </div>
+            </div>
+            <div class="modal-grid">
+              <div class="modal-stat"><span>Naturaleza</span><strong id="m-nature">-</strong></div>
+              <div class="modal-stat"><span>Habilidad</span><strong id="m-ability">-</strong></div>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Movimientos (pasa el ratón o pulsa)</div>
+            <div class="moves-grid" id="m-moves"></div>
+            <div class="move-inspector" id="m-move-detail"></div>
+            <div class="modal-story" id="m-story">Sin notas adicionales.</div>
+          </div>
+        </div>
+      `;
+      document.body.insertAdjacentHTML('beforeend', modalHtml);
+    }
+
     const moveDescCache = JSON.parse(localStorage.getItem('r01_move_desc_es') || '{}');
-    const abilDescCache = JSON.parse(localStorage.getItem('r01_abil_desc_es') || '{}');
 
     async function fetchMoveDescriptionEs(moveId) {
       if (!moveId) return 'Sin descripción disponible.';
@@ -1890,13 +1776,39 @@
         return 'No se pudo cargar la descripción.';
       }
     }
+    const abilDescCache = JSON.parse(localStorage.getItem('r01_abil_desc_es') || '{}');
 
     async function fetchAbilityDescriptionEs(abilName) {
       const clean = normText(abilName);
       if (abilDescCache[clean]) return abilDescCache[clean];
-      let found = dexAbilities.find(a => a && typeof a === 'object' && normText(a.n) === clean);
+
+      let found = (typeof dexAbilities !== 'undefined')
+        ? dexAbilities.find(a => a && typeof a === 'object' && normText(a.n) === clean)
+        : null;
       let abilId = found?.id;
-      if (!abilId) return 'Sin descripción disponible.';
+
+      // Si la caché antigua no tenía IDs, los descargamos y actualizamos automáticamente
+      if (!abilId) {
+        try {
+          const csv = await fetch('https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/ability_names.csv').then(r => r.text());
+          const abilMap = new Map();
+          csv.split('\n').forEach(line => {
+            const c = line.split(',');
+            if (c[1] === '7' && c[2]) {
+              const name = c[2].trim();
+              abilMap.set(name, { id: c[0], n: name });
+            }
+          });
+          dexAbilities = Array.from(abilMap.values()).sort((a, b) => a.n.localeCompare(b.n, 'es'));
+          localStorage.setItem('r01_rotom_abil_v2', JSON.stringify(dexAbilities));
+
+          found = dexAbilities.find(a => normText(a.n) === clean);
+          abilId = found?.id;
+        } catch {}
+      }
+
+      if (!abilId) return 'No se encontró descripción oficial para esta habilidad.';
+
       try {
         const res = await fetch(`https://pokeapi.co/api/v2/ability/${abilId}/`);
         const data = await res.json();
@@ -1908,7 +1820,7 @@
         localStorage.setItem('r01_abil_desc_es', JSON.stringify(abilDescCache));
         return text;
       } catch {
-        return 'No se pudo cargar la descripción.';
+        return 'No se pudo cargar la descripción de la habilidad.';
       }
     }
 
@@ -1924,15 +1836,24 @@
         const grid = document.querySelector('.modal-grid');
         if (grid) grid.insertAdjacentElement('afterend', box);
       }
-      box.innerHTML = `<strong style="font-size:0.88rem; color:#facc15;">✨ Habilidad: ${abilName}</strong><div class="move-inspector-desc" style="margin-top:4px;">⏳ Cargando...</div>`;
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:0.88rem; color:#facc15;">✨ Habilidad: ${abilName}</strong>
+        </div>
+        <div class="move-inspector-desc" style="margin-top:4px;">⏳ Cargando descripción oficial...</div>
+      `;
       box.classList.add('open');
+
       const desc = await fetchAbilityDescriptionEs(abilName);
-      if (box) box.querySelector('.move-inspector-desc').innerText = desc;
+      if (box) {
+        box.querySelector('.move-inspector-desc').innerText = desc;
+      }
     }
 
     async function inspectModalMove(pillEl) {
       document.querySelectorAll('.move-pill').forEach(p => p.classList.remove('selected'));
       pillEl.classList.add('selected');
+
       const box = document.getElementById('m-move-detail');
       if (!box) return;
 
@@ -1958,24 +1879,29 @@
           <span class="move-stat-chip">🎯 Precisión: ${acc}</span>
           <span class="move-stat-chip">🔋 PP: ${pp}</span>
         </div>
-        <div class="move-inspector-desc" id="m-move-desc-text">⏳ Cargando...</div>
+        <div class="move-inspector-desc" id="m-move-desc-text">⏳ Cargando descripción oficial...</div>
       `;
       box.classList.add('open');
+
       const desc = await fetchMoveDescriptionEs(id);
       const descEl = document.getElementById('m-move-desc-text');
       if (descEl) descEl.innerText = desc;
     }
 
+    // Abrir ficha enriquecida al pulsar cualquier Pokémon
     document.addEventListener('click', async function(e) {
       if (!e.target.closest('.dex-ac-wrap')) {
         document.querySelectorAll('.dex-ac-menu').forEach(m => m.classList.remove('open'));
       }
-      if (e.target.closest('.quick-admin-bar')) return;
 
       const card = e.target.closest('.poke-card:not(.empty), .grave-card, .pc-card');
       if (!card) return;
 
-      if (!dexCatalogLoaded) await initSpanishPokedexData();
+      ensurePokeModalExists();
+
+      if (typeof initSpanishPokedexData === 'function' && !dexCatalogLoaded) {
+        await initSpanishPokedexData();
+      }
 
       const img = card.querySelector('img')?.src || '';
       const name = card.querySelector('h3')?.innerText || '';
@@ -1989,30 +1915,41 @@
       document.getElementById('m-meta').innerText = meta;
 
       const rawNature = (card.dataset.nature || 'Desconocida').trim();
-      const natObj = ROTOM_NATURES.find(n => normText(n.name) === normText(rawNature));
-      document.getElementById('m-nature').innerHTML = natObj
-        ? (natObj.up
+      const natObj = (typeof ROTOM_NATURES !== 'undefined')
+        ? ROTOM_NATURES.find(n => normText(n.name) === normText(rawNature))
+        : null;
+
+      if (natObj) {
+        document.getElementById('m-nature').innerHTML = natObj.up
           ? `${natObj.name} <div style="font-size:0.72rem; margin-top:2px;"><span class="stat-up">${natObj.up}</span> / <span class="stat-down">${natObj.down}</span></div>`
-          : `${natObj.name} <div class="stat-neu" style="margin-top:2px;">Neutra</div>`)
-        : rawNature;
+          : `${natObj.name} <div class="stat-neu" style="margin-top:2px;">Neutra</div>`;
+      } else {
+        document.getElementById('m-nature').innerText = rawNature;
+      }
 
       const rawAbil = (card.dataset.ability || 'Desconocida').trim();
       const abilEl = document.getElementById('m-ability');
       const abilStatBox = abilEl.closest('.modal-stat');
-      const oldAbilBox = document.getElementById('m-ability-detail');
+
+      let oldAbilBox = document.getElementById('m-ability-detail');
       if (oldAbilBox) oldAbilBox.remove();
 
       if (rawAbil && rawAbil !== 'Desconocida') {
         abilEl.innerHTML = `${rawAbil} <span style="font-size:0.72rem; color:var(--poke-blue); font-weight:600;">ℹ️</span>`;
         if (abilStatBox) {
           abilStatBox.style.cursor = 'pointer';
+          abilStatBox.title = 'Pulsa o pasa el ratón para ver qué hace';
           abilStatBox.onmouseenter = () => inspectModalAbility(rawAbil);
           abilStatBox.onclick = () => inspectModalAbility(rawAbil);
         }
       } else {
         abilEl.innerText = rawAbil;
+        if (abilStatBox) {
+          abilStatBox.style.cursor = 'default';
+          abilStatBox.onmouseenter = null;
+          abilStatBox.onclick = null;
+        }
       }
-
       document.getElementById('m-story').innerText = card.dataset.story || 'Un compañero fiel en esta aventura.';
 
       const modalBox = document.querySelector('.modal-box');
@@ -2028,19 +1965,33 @@
       const moves = (card.dataset.moves || 'Placaje, Gruñido, -, -').split(',');
       document.getElementById('m-moves').innerHTML = moves.map(rawMove => {
         const mName = rawMove.trim();
-        if (!mName || mName === '-') return `<div class="move-pill"><span class="move-pill-top" style="color:#64748b;">—</span></div>`;
+        if (!mName || mName === '-') {
+          return `<div class="move-pill"><span class="move-pill-top" style="color:#64748b;">—</span></div>`;
+        }
+
         const cleanSearch = normText(mName.replace(/\.$/, ''));
-        const moveInfo = dexMoves.find(dm => normText(dm.n) === cleanSearch || normText(dm.n).startsWith(cleanSearch));
-        if (moveInfo) {
+        const moveInfo = (typeof dexMoves !== 'undefined')
+          ? dexMoves.find(dm => normText(dm.n) === cleanSearch || normText(dm.n).startsWith(cleanSearch))
+          : null;
+
+        if (moveInfo && typeof TYPE_META !== 'undefined') {
           const tp = TYPE_META[moveInfo.t] || TYPE_META['1'];
-          const dmg = DMG_CLASS[moveInfo.d] || '';
+          const dmg = (typeof DMG_CLASS !== 'undefined' && DMG_CLASS[moveInfo.d]) ? DMG_CLASS[moveInfo.d] : '';
           const pow = moveInfo.p ? ` • ${moveInfo.p}` : '';
           return `
-            <div class="move-pill" style="border-color: ${tp.bg}66;"
-                 data-mid="${moveInfo.id || ''}" data-mname="${mName}" data-mtype="${tp.name}"
-                 data-mbg="${tp.bg}" data-mfg="${tp.fg}" data-mdmg="${dmg}"
-                 data-mpow="${moveInfo.p || '—'}" data-macc="${moveInfo.a || ''}" data-mpp="${moveInfo.pp || '—'}"
-                 onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+            <div class="move-pill"
+                 style="border-color: ${tp.bg}66;"
+                 data-mid="${moveInfo.id || ''}"
+                 data-mname="${mName}"
+                 data-mtype="${tp.name}"
+                 data-mbg="${tp.bg}"
+                 data-mfg="${tp.fg}"
+                 data-mdmg="${dmg}"
+                 data-mpow="${moveInfo.p || '—'}"
+                 data-macc="${moveInfo.a || ''}"
+                 data-mpp="${moveInfo.pp || '—'}"
+                 onmouseenter="inspectModalMove(this)"
+                 onclick="inspectModalMove(this)">
               <div class="move-pill-top">${mName}</div>
               <div class="move-pill-meta">
                 <span class="dex-tag" style="background:${tp.bg}; color:${tp.fg};">${tp.name}</span>
@@ -2048,6 +1999,7 @@
               </div>
             </div>`;
         }
+
         return `<div class="move-pill"><div class="move-pill-top">${mName}</div></div>`;
       }).join('');
 
@@ -2061,7 +2013,7 @@
     }
 
     /* =======================================================
-       ROTOMDEX ENGINE: CATÁLOGOS Y AUTOCOMPLETADO
+       ROTOMDEX ENGINE: NATURALEZAS, HABILIDADES Y MOVIMIENTOS
        ======================================================= */
     let currentSpriteId = 25;
     let dexMoves = [];
@@ -2069,110 +2021,136 @@
     let featuredAbilities = [];
     let dexCatalogLoaded = false;
     let dexPokemon = [];
-    let dexTrainers = [];
+ let dexTrainers = [];
 
-    const TRAINER_ES_DICT = {
-      'red': 'Rojo', 'blue': 'Azul', 'green': 'Verde', 'leaf': 'Hoja', 'oak': 'Prof. Oak',
-      'brock': 'Brock', 'misty': 'Misty', 'ltsurge': 'Lt. Surge', 'erika': 'Erika', 'koga': 'Koga',
-      'sabrina': 'Sabrina', 'blaine': 'Blaine', 'giovanni': 'Giovanni', 'lorelei': 'Lorelei',
-      'bruno': 'Bruno (Alto Mando)', 'agatha': 'Agatha', 'lance': 'Lance', 'ethan': 'Eco',
-      'lyra': 'Lira', 'kris': 'Cristal', 'silver': 'Plata', 'falkner': 'Pegaso', 'bugsy': 'Antón',
-      'whitney': 'Blanca', 'morty': 'Morti', 'chuck': 'Aníbal', 'jasmine': 'Yasmina',
-      'pryce': 'Fredo', 'clair': 'Débora', 'will': 'Mento', 'karen': 'Karen', 'eusine': 'Eusine',
-      'brendan': 'Bruno', 'may': 'Aura', 'wally': 'Blasco', 'roxanne': 'Petra', 'brawly': 'Marcial',
-      'wattson': 'Erico', 'flannery': 'Candela', 'norman': 'Norman', 'winona': 'Alana',
-      'tate': 'Vito', 'liza': 'Leti', 'wallace': 'Plubio', 'juan': 'Galano', 'sidney': 'Sixto',
-      'phoebe': 'Fátima', 'glacia': 'Nívea', 'drake': 'Dracón', 'steven': 'Máximo',
-      'archie': 'Aquiles', 'maxie': 'Magno', 'zinnia': 'Tristana',
-      'lucas': 'León', 'dawn': 'Maya', 'barry': 'Israel', 'roark': 'Roco', 'gardenia': 'Gardenia',
-      'maylene': 'Brega', 'crasherwake': 'Mananti', 'fantina': 'Fantina', 'byron': 'Acerón',
-      'candice': 'Inverna', 'volkner': 'Lectro', 'aaron': 'Alecrán', 'bertha': 'Gaia',
-      'flint': 'Fausto', 'lucian': 'Delos', 'cynthia': 'Cintia', 'cyrus': 'Helio', 'looker': 'Handsome',
-      'volo': 'Volus', 'akari': 'Akari', 'rei': 'Rei', 'irida': 'Nákara', 'adaman': 'Adamas',
-      'hilbert': 'Lucho', 'hilda': 'Liza', 'nate': 'Rizzo', 'rosa': 'Nanci', 'hugh': 'Matís',
-      'cheren': 'Cheren', 'bianca': 'Bel', 'cilan': 'Millo', 'chili': 'Zeo', 'cress': 'Maíz',
-      'lenora': 'Aloe', 'burgh': 'Camus', 'elesa': 'Camila', 'clay': 'Yakón', 'skyla': 'Gerania',
-      'brycen': 'Junco', 'drayden': 'Lirio', 'iris': 'Iris', 'roxie': 'Hiedra', 'marlon': 'Ciprián',
-      'shauntal': 'Anís', 'marshal': 'Lotto', 'grimsley': 'Aza', 'caitlin': 'Catleya',
-      'alder': 'Mirto', 'n': 'N', 'ghetsis': 'Ghechis', 'colress': 'Acromo', 'benga': 'Guayo',
-      'calem': 'Kalm', 'serena': 'Serena', 'shauna': 'Xana', 'tierno': 'Benigno', 'trevor': 'Trovato',
-      'viola': 'Violeta', 'grant': 'Lino', 'korrina': 'Corelia', 'ramos': 'Amaro', 'clemont': 'Lem',
-      'valerie': 'Valeria', 'olympia': 'Ástrid', 'wulfric': 'Édel', 'diantha': 'Dianta', 'lysandre': 'Lysson',
-      'guzma': 'Guzmán', 'lusamine': 'Samina', 'lillie': 'Lylia', 'gladion': 'Gladio', 'hau': 'Tilo',
-      'kukui': 'Prof. Kukui', 'leon': 'Lionel', 'marnie': 'Roxy', 'hop': 'Paul', 'bede': 'Berto',
-      'raihan': 'Roy', 'piers': 'Nerio', 'nessa': 'Cathy', 'bea': 'Judith', 'allister': 'Alistair',
-      'nemona': 'Mencia', 'arven': 'Damián', 'penny': 'Noa', 'iono': 'e-Nigma', 'larry': 'Laureano',
-      'grusha': 'Grusha', 'rika': 'Cayena', 'poppy': 'Pola', 'hassel': 'Hesperio', 'geeta': 'Ságita',
-      'youngster': 'Joven', 'lass': 'Chica', 'acetrainer': 'Entrenador Guay', 'nurse': 'Enfermera Joy',
-      'rocket': 'Recluta Rocket', 'plasma': 'Recluta Plasma', 'galactic': 'Recluta Galaxia',
-      'hiker': 'Montañero', 'swimmer': 'Nadador', 'psychic': 'Médium', 'scientist': 'Científico'
-    };
+ const TRAINER_ES_DICT = {
+   'red': 'Rojo', 'blue': 'Azul', 'green': 'Verde', 'leaf': 'Hoja', 'oak': 'Prof. Oak',
+   'brock': 'Brock', 'misty': 'Misty', 'ltsurge': 'Lt. Surge', 'erika': 'Erika', 'koga': 'Koga',
+   'sabrina': 'Sabrina', 'blaine': 'Blaine', 'giovanni': 'Giovanni', 'lorelei': 'Lorelei',
+   'bruno': 'Bruno (Alto Mando)', 'agatha': 'Agatha', 'lance': 'Lance', 'ethan': 'Eco',
+   'lyra': 'Lira', 'kris': 'Cristal', 'silver': 'Plata', 'falkner': 'Pegaso', 'bugsy': 'Antón',
+   'whitney': 'Blanca', 'morty': 'Morti', 'chuck': 'Aníbal', 'jasmine': 'Yasmina',
+   'pryce': 'Fredo', 'clair': 'Débora', 'will': 'Mento', 'karen': 'Karen', 'eusine': 'Eusine',
+   'brendan': 'Bruno', 'may': 'Aura', 'wally': 'Blasco', 'roxanne': 'Petra', 'brawly': 'Marcial',
+   'wattson': 'Erico', 'flannery': 'Candela', 'norman': 'Norman', 'winona': 'Alana',
+   'tate': 'Vito', 'liza': 'Leti', 'wallace': 'Plubio', 'juan': 'Galano', 'sidney': 'Sixto',
+   'phoebe': 'Fátima', 'glacia': 'Nívea', 'drake': 'Dracón', 'steven': 'Máximo',
+   'archie': 'Aquiles', 'maxie': 'Magno', 'zinnia': 'Tristana',
+   'lucas': 'León', 'dawn': 'Maya', 'barry': 'Israel', 'roark': 'Roco', 'gardenia': 'Gardenia',
+   'maylene': 'Brega', 'crasherwake': 'Mananti', 'fantina': 'Fantina', 'byron': 'Acerón',
+   'candice': 'Inverna', 'volkner': 'Lectro', 'aaron': 'Alecrán', 'bertha': 'Gaia',
+   'flint': 'Fausto', 'lucian': 'Delos', 'cynthia': 'Cintia', 'cyrus': 'Helio', 'looker': 'Handsome',
+   'volo': 'Volus', 'akari': 'Akari', 'rei': 'Rei', 'irida': 'Nákara', 'adaman': 'Adamas',
+   'hilbert': 'Lucho', 'hilda': 'Liza', 'nate': 'Rizzo', 'rosa': 'Nanci', 'hugh': 'Matís',
+   'cheren': 'Cheren', 'bianca': 'Bel', 'cilan': 'Millo', 'chili': 'Zeo', 'cress': 'Maíz',
+   'lenora': 'Aloe', 'burgh': 'Camus', 'elesa': 'Camila', 'clay': 'Yakón', 'skyla': 'Gerania',
+   'brycen': 'Junco', 'drayden': 'Lirio', 'iris': 'Iris', 'roxie': 'Hiedra', 'marlon': 'Ciprián',
+   'shauntal': 'Anís', 'marshal': 'Lotto', 'grimsley': 'Aza', 'caitlin': 'Catleya',
+   'alder': 'Mirto', 'n': 'N', 'ghetsis': 'Ghechis', 'colress': 'Acromo', 'benga': 'Guayo',
+   'calem': 'Kalm', 'serena': 'Serena', 'shauna': 'Xana', 'tierno': 'Benigno', 'trevor': 'Trovato',
+   'viola': 'Violeta', 'grant': 'Lino', 'korrina': 'Corelia', 'ramos': 'Amaro', 'clemont': 'Lem',
+   'valerie': 'Valeria', 'olympia': 'Ástrid', 'wulfric': 'Édel', 'diantha': 'Dianta', 'lysandre': 'Lysson',
+   'guzma': 'Guzmán', 'lusamine': 'Samina', 'lillie': 'Lylia', 'gladion': 'Gladio', 'hau': 'Tilo',
+   'kukui': 'Prof. Kukui', 'leon': 'Lionel', 'marnie': 'Roxy', 'hop': 'Paul', 'bede': 'Berto',
+   'raihan': 'Roy', 'piers': 'Nerio', 'nessa': 'Cathy', 'bea': 'Judith', 'allister': 'Alistair',
+   'nemona': 'Mencia', 'arven': 'Damián', 'penny': 'Noa', 'iono': 'e-Nigma', 'larry': 'Laureano',
+   'grusha': 'Grusha', 'rika': 'Cayena', 'poppy': 'Pola', 'hassel': 'Hesperio', 'geeta': 'Ságita',
+   'youngster': 'Joven', 'lass': 'Chica', 'acetrainer': 'Entrenador Guay', 'nurse': 'Enfermera Joy',
+   'rocket': 'Recluta Rocket', 'plasma': 'Recluta Plasma', 'galactic': 'Recluta Galaxia',
+   'hiker': 'Montañero', 'swimmer': 'Nadador', 'psychic': 'Médium', 'scientist': 'Científico'
+ };
 
-    const TRAINER_VARIANTS = {
-      'red': ['red', 'red-gen5bw2', 'red-gen3', 'red-masters'],
-      'blue': ['blue', 'blue-gen5bw2', 'blue-gen3', 'blue-masters'],
-      'green': ['green', 'leaf'],
-      'cheren': ['cheren-gen5bw2', 'cheren'],
-      'elesa': ['elesa-gen5bw2', 'elesa'],
-      'iris': ['iris-gen5bw2', 'iris', 'iris-masters'],
-      'ghetsis': ['ghetsis-gen5bw', 'ghetsis'],
-      'cynthia': ['cynthia-gen4', 'cynthia', 'cynthia-masters'],
-      'skyla': ['skyla', 'skyla-masters'],
-      'drayden': ['drayden'],
-      'colress': ['colress'],
-      'n': ['n', 'n-masters'],
-      'steven': ['steven', 'steven-masters'],
-      'lance': ['lance', 'lance-masters'],
-      'leon': ['leon', 'leon-masters'],
-      'marnie': ['marnie', 'marnie-masters'],
-      'volo': ['volo']
-    };
+ const TRAINER_VARIANTS = {
+   'red': ['red', 'red-gen5bw2', 'red-gen3', 'red-masters'],
+   'blue': ['blue', 'blue-gen5bw2', 'blue-gen3', 'blue-masters'],
+   'green': ['green', 'leaf'],
+   'cheren': ['cheren-gen5bw2', 'cheren'],
+   'elesa': ['elesa-gen5bw2', 'elesa'],
+   'iris': ['iris-gen5bw2', 'iris', 'iris-masters'],
+   'ghetsis': ['ghetsis-gen5bw', 'ghetsis'],
+   'cynthia': ['cynthia-gen4', 'cynthia', 'cynthia-masters'],
+   'skyla': ['skyla', 'skyla-masters'],
+   'drayden': ['drayden'],
+   'colress': ['colress'],
+   'n': ['n', 'n-masters'],
+   'steven': ['steven', 'steven-masters'],
+   'lance': ['lance', 'lance-masters'],
+   'leon': ['leon', 'leon-masters'],
+   'marnie': ['marnie', 'marnie-masters'],
+   'volo': ['volo']
+ };
 
-    function buildAllTrainersList() {
-      const list = [];
-      Object.entries(TRAINER_ES_DICT).forEach(([slug, esName]) => {
-        const variants = TRAINER_VARIANTS[slug] || [slug];
-        variants.forEach(v => {
-          const extra = v === slug ? '' : ` (${v.replace(slug + '-', '')})`;
-          list.push({
-            n: esName + extra,
-            raw: v,
-            url: `https://play.pokemonshowdown.com/sprites/trainers/${v}.png`
-          });
-        });
-      });
-      return list;
-    }
+ function buildAllTrainersList() {
+   const list = [];
+   Object.entries(TRAINER_ES_DICT).forEach(([slug, esName]) => {
+     const variants = TRAINER_VARIANTS[slug] || [slug];
+     variants.forEach(v => {
+       const extra = v === slug ? '' : ` (${v.replace(slug + '-', '')})`;
+       list.push({
+         n: esName + extra,
+         raw: v,
+         url: `https://play.pokemonshowdown.com/sprites/trainers/${v}.png`
+       });
+     });
+   });
+   return list;
+ }
 
     const ROTOM_NATURES = [
-      { name: 'Activa', up: '+Vel', down: '-Def' }, { name: 'Afable', up: '+At.Esp', down: '-Def' },
-      { name: 'Agitada', up: '+Def', down: '-At.Esp' }, { name: 'Alegre', up: '+Vel', down: '-At.Esp' },
-      { name: 'Alocada', up: '+At.Esp', down: '-Def.Esp' }, { name: 'Amable', up: '+Def.Esp', down: '-Def' },
-      { name: 'Audaz', up: '+Atq', down: '-Vel' }, { name: 'Cauta', up: '+Def.Esp', down: '-At.Esp' },
-      { name: 'Dócil', up: '', down: '' }, { name: 'Firme', up: '+Atq', down: '-At.Esp' },
-      { name: 'Floja', up: '+Def', down: '-Def.Esp' }, { name: 'Fuerte', up: '', down: '' },
-      { name: 'Grosera', up: '+Def.Esp', down: '-Vel' }, { name: 'Huraña', up: '+Atq', down: '-Def' },
-      { name: 'Ingenua', up: '+Vel', down: '-Def.Esp' }, { name: 'Mansa', up: '+At.Esp', down: '-Vel' },
-      { name: 'Miedosa', up: '+Vel', down: '-Atq' }, { name: 'Modesta', up: '+At.Esp', down: '-Atq' },
-      { name: 'Osada', up: '+Def', down: '-Atq' }, { name: 'Pícara', up: '+Atq', down: '-Def.Esp' },
-      { name: 'Plácida', up: '+Def', down: '-Vel' }, { name: 'Rara', up: '', down: '' },
-      { name: 'Serena', up: '+Def.Esp', down: '-Atq' }, { name: 'Seria', up: '', down: '' },
-      { name: 'Tímida', up: '', down: '' }
+      { name: 'Activa',   up: '+Vel',    down: '-Def' },
+      { name: 'Afable',   up: '+At.Esp', down: '-Def' },
+      { name: 'Agitada',  up: '+Def',    down: '-At.Esp' },
+      { name: 'Alegre',   up: '+Vel',    down: '-At.Esp' },
+      { name: 'Alocada',  up: '+At.Esp', down: '-Def.Esp' },
+      { name: 'Amable',   up: '+Def.Esp',down: '-Def' },
+      { name: 'Audaz',    up: '+Atq',    down: '-Vel' },
+      { name: 'Cauta',    up: '+Def.Esp',down: '-At.Esp' },
+      { name: 'Dócil',    up: '',        down: '' },
+      { name: 'Firme',    up: '+Atq',    down: '-At.Esp' },
+      { name: 'Floja',    up: '+Def',    down: '-Def.Esp' },
+      { name: 'Fuerte',   up: '',        down: '' },
+      { name: 'Grosera',  up: '+Def.Esp',down: '-Vel' },
+      { name: 'Huraña',   up: '+Atq',    down: '-Def' },
+      { name: 'Ingenua',  up: '+Vel',    down: '-Def.Esp' },
+      { name: 'Mansa',    up: '+At.Esp', down: '-Vel' },
+      { name: 'Miedosa',  up: '+Vel',    down: '-Atq' },
+      { name: 'Modesta',  up: '+At.Esp', down: '-Atq' },
+      { name: 'Osada',    up: '+Def',    down: '-Atq' },
+      { name: 'Pícara',   up: '+Atq',    down: '-Def.Esp' },
+      { name: 'Plácida',  up: '+Def',    down: '-Vel' },
+      { name: 'Rara',     up: '',        down: '' },
+      { name: 'Serena',   up: '+Def.Esp',down: '-Atq' },
+      { name: 'Seria',    up: '',        down: '' },
+      { name: 'Tímida',   up: '',        down: '' }
     ];
 
     const TYPE_META = {
-      '1': { name: 'Normal', bg: '#94a3b8', fg: '#090d16' }, '2': { name: 'Lucha', bg: '#dc2626', fg: '#fff' },
-      '3': { name: 'Volador', bg: '#7dd3fc', fg: '#090d16' }, '4': { name: 'Veneno', bg: '#a855f7', fg: '#fff' },
-      '5': { name: 'Tierra', bg: '#d97706', fg: '#fff' }, '6': { name: 'Roca', bg: '#a16207', fg: '#fff' },
-      '7': { name: 'Bicho', bg: '#84cc16', fg: '#090d16' }, '8': { name: 'Fantasma', bg: '#6366f1', fg: '#fff' },
-      '9': { name: 'Acero', bg: '#64748b', fg: '#fff' }, '10': { name: 'Fuego', bg: '#f97316', fg: '#fff' },
-      '11': { name: 'Agua', bg: '#0284c7', fg: '#fff' }, '12': { name: 'Planta', bg: '#22c55e', fg: '#090d16' },
-      '13': { name: 'Eléctrico', bg: '#facc15', fg: '#090d16' }, '14': { name: 'Psíquico', bg: '#ec4899', fg: '#fff' },
-      '15': { name: 'Hielo', bg: '#22d3ee', fg: '#090d16' }, '16': { name: 'Dragón', bg: '#4f46e5', fg: '#fff' },
-      '17': { name: 'Siniestro', bg: '#334155', fg: '#f8fafc' }, '18': { name: 'Hada', bg: '#f472b6', fg: '#090d16' }
+      '1':  { name: 'Normal',    bg: '#94a3b8', fg: '#090d16' },
+      '2':  { name: 'Lucha',     bg: '#dc2626', fg: '#fff' },
+      '3':  { name: 'Volador',   bg: '#7dd3fc', fg: '#090d16' },
+      '4':  { name: 'Veneno',    bg: '#a855f7', fg: '#fff' },
+      '5':  { name: 'Tierra',    bg: '#d97706', fg: '#fff' },
+      '6':  { name: 'Roca',      bg: '#a16207', fg: '#fff' },
+      '7':  { name: 'Bicho',     bg: '#84cc16', fg: '#090d16' },
+      '8':  { name: 'Fantasma',  bg: '#6366f1', fg: '#fff' },
+      '9':  { name: 'Acero',     bg: '#64748b', fg: '#fff' },
+      '10': { name: 'Fuego',     bg: '#f97316', fg: '#fff' },
+      '11': { name: 'Agua',      bg: '#0284c7', fg: '#fff' },
+      '12': { name: 'Planta',    bg: '#22c55e', fg: '#090d16' },
+      '13': { name: 'Eléctrico', bg: '#facc15', fg: '#090d16' },
+      '14': { name: 'Psíquico',  bg: '#ec4899', fg: '#fff' },
+      '15': { name: 'Hielo',     bg: '#22d3ee', fg: '#090d16' },
+      '16': { name: 'Dragón',    bg: '#4f46e5', fg: '#fff' },
+      '17': { name: 'Siniestro', bg: '#334155', fg: '#f8fafc' },
+      '18': { name: 'Hada',      bg: '#f472b6', fg: '#090d16' }
     };
 
-    const DMG_CLASS = { '1': '✨ Estado', '2': '💥 Físico', '3': '🌀 Especial' };
+    const DMG_CLASS = {
+      '1': '✨ Estado',
+      '2': '💥 Físico',
+      '3': '🌀 Especial'
+    };
+
     const normText = (str) => str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
     async function initSpanishPokedexData() {
@@ -2183,7 +2161,7 @@
         let cachedAbilities = JSON.parse(localStorage.getItem('r01_rotom_abil_v2') || 'null');
 
         if (!cachedMoves || !cachedAbilities) {
-          if (statusEl) statusEl.innerText = '⏳ Descargando catálogo RotomDex...';
+          if (statusEl) statusEl.innerText = '⏳ Descargando ataques con tipos, potencias, precisión y PP...';
           const [moveNamesCsv, movesDataCsv, abilNamesCsv] = await Promise.all([
             fetch('https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/move_names.csv').then(r => r.text()),
             fetch('https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/moves.csv').then(r => r.text()),
@@ -2193,7 +2171,16 @@
           const moveStatsMap = {};
           movesDataCsv.split('\n').slice(1).forEach(line => {
             const c = line.split(',');
-            if (c[0]) moveStatsMap[c[0]] = { id: c[0], t: c[3] || '1', p: c[4] || '', pp: c[5] || '', a: c[6] || '', d: c[9] || '1' };
+            if (c[0]) {
+              moveStatsMap[c[0]] = {
+                id: c[0],
+                t: c[3] || '1',
+                p: c[4] || '',
+                pp: c[5] || '',
+                a: c[6] || '',
+                d: c[9] || '1'
+              };
+            }
           });
 
           const movesMap = new Map();
@@ -2209,35 +2196,41 @@
           const abilMap = new Map();
           abilNamesCsv.split('\n').forEach(line => {
             const c = line.split(',');
-            if (c[1] === '7' && c[2]) abilMap.set(c[2].trim(), { id: c[0], n: c[2].trim() });
+            if (c[1] === '7' && c[2]) {
+              const name = c[2].trim();
+              abilMap.set(name, { id: c[0], n: name });
+            }
           });
 
           cachedMoves = Array.from(movesMap.values()).sort((a, b) => a.n.localeCompare(b.n, 'es'));
           cachedAbilities = Array.from(abilMap.values()).sort((a, b) => a.n.localeCompare(b.n, 'es'));
+
           localStorage.setItem('r01_rotom_moves_v3', JSON.stringify(cachedMoves));
           localStorage.setItem('r01_rotom_abil_v2', JSON.stringify(cachedAbilities));
         }
 
         dexMoves = cachedMoves;
         dexAbilities = cachedAbilities;
-
         let cachedPoke = JSON.parse(localStorage.getItem('r01_rotom_poke_v1') || 'null');
-        if (!cachedPoke) {
-          const spCsv = await fetch('https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species_names.csv').then(r => r.text());
-          const spList = [];
-          spCsv.split('\n').forEach(line => {
-            const c = line.split(',');
-            if (c[1] === '7' && c[2]) spList.push({ id: c[0], n: c[2].trim() });
-          });
-          cachedPoke = spList;
-          localStorage.setItem('r01_rotom_poke_v1', JSON.stringify(cachedPoke));
-        }
-        dexPokemon = cachedPoke;
-        dexTrainers = buildAllTrainersList();
+     if (!cachedPoke) {
+       const spCsv = await fetch('https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species_names.csv').then(r => r.text());
+       const spList = [];
+       spCsv.split('\n').forEach(line => {
+         const c = line.split(',');
+         if (c[1] === '7' && c[2]) {
+           spList.push({ id: c[0], n: c[2].trim() });
+         }
+       });
+       cachedPoke = spList;
+       localStorage.setItem('r01_rotom_poke_v1', JSON.stringify(cachedPoke));
+     }
+     dexPokemon = cachedPoke;
+
+    dexTrainers = buildAllTrainersList();
         dexCatalogLoaded = true;
         if (statusEl) statusEl.innerText = `⚡ RotomDex lista (${dexMoves.length} ataques y ${dexAbilities.length} habilidades)`;
-      } catch {
-        if (statusEl) statusEl.innerText = '⚠️ Modo sin conexión';
+      } catch (e) {
+        if (statusEl) statusEl.innerText = '⚠️ Modo sin conexión (puedes escribir manual)';
       }
     }
 
@@ -2279,21 +2272,30 @@
       input.addEventListener('keydown', (e) => {
         const rows = menu.querySelectorAll('.dex-ac-item');
         if (!menu.classList.contains('open') || !rows.length) return;
-        if (e.key === 'ArrowDown') { e.preventDefault(); activeIdx = (activeIdx + 1) % rows.length; }
-        else if (e.key === 'ArrowUp') { e.preventDefault(); activeIdx = (activeIdx - 1 + rows.length) % rows.length; }
-        else if (e.key === 'Enter' && activeIdx >= 0) {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          activeIdx = (activeIdx + 1) % rows.length;
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          activeIdx = (activeIdx - 1 + rows.length) % rows.length;
+        } else if (e.key === 'Enter' && activeIdx >= 0) {
           e.preventDefault();
           input.value = rows[activeIdx].dataset.val;
           menu.classList.remove('open');
           return;
-        } else if (e.key === 'Escape') { menu.classList.remove('open'); return; }
-        else return;
+        } else if (e.key === 'Escape') {
+          menu.classList.remove('open');
+          return;
+        } else {
+          return;
+        }
         rows.forEach((r, idx) => r.classList.toggle('active', idx === activeIdx));
         rows[activeIdx].scrollIntoView({ block: 'nearest' });
       });
     }
 
     function setupRotomAutocomplete() {
+      // 1. Naturalezas con +Stat / -Stat
       attachRotomDropdown('pokeNature', 'menuNature', (q) => {
         const nq = normText(q);
         return ROTOM_NATURES
@@ -2306,23 +2308,33 @@
           }));
       });
 
+     // 2. Habilidades (destacando las propias del Pokémon buscado)
       attachRotomDropdown('pokeAbility', 'menuAbility', (q) => {
         const nq = normText(q);
         const feat = featuredAbilities
           .filter(a => !nq || normText(a).includes(nq))
-          .map(a => ({ value: a, featured: true, html: `<strong>⭐ ${a}</strong><span class="dex-tag" style="background:#facc15; color:#090d16;">Propia</span>` }));
+          .map(a => ({
+            value: a,
+            featured: true,
+            html: `<strong>⭐ ${a}</strong><span class="dex-tag" style="background:#facc15; color:#090d16;">Propia</span>`
+          }));
         const rest = dexAbilities
           .map(a => (a && typeof a === 'object') ? a.n : a)
           .filter(a => a && !featuredAbilities.includes(a) && (!nq || normText(a).includes(nq)))
-          .map(a => ({ value: a, html: `<span>${a}</span>` }));
+          .map(a => ({
+            value: a,
+            html: `<span>${a}</span>`
+          }));
         return [...feat, ...rest];
       });
 
+      // 3. Movimientos (con Tipo, Categoría y Potencia)
       ['1', '2', '3', '4'].forEach(num => {
         attachRotomDropdown(`pokeMove${num}`, `menuMove${num}`, (q) => {
           const nq = normText(q);
           if (!nq) return [];
-          const starts = [], contains = [];
+          const starts = [];
+          const contains = [];
           for (const m of dexMoves) {
             const nm = normText(m.n);
             if (nm.startsWith(nq)) starts.push(m);
@@ -2344,38 +2356,55 @@
           });
         });
       });
-
+       // 4. Sprite destacado en Bitácora (Todos los Entrenadores + Pokémon en español)
       attachRotomDropdown('logSpriteInput', 'menuLogSprite', (q) => {
         const nq = normText(q);
         if (!nq) return [];
+
         const trainers = dexTrainers
           .filter(t => normText(t.n).includes(nq) || normText(t.raw).includes(nq))
           .slice(0, 25)
           .map(t => ({
             value: t.url,
             featured: true,
-            html: `<div style="display:flex; align-items:center; gap:8px;"><img src="${t.url}" style="width:32px; height:32px; image-rendering:pixelated;"><strong>${t.n}</strong></div><span class="dex-tag" style="background:#facc15; color:#090d16;">Entrenador</span>`
+            html: `
+              <div style="display:flex; align-items:center; gap:8px;">
+                <img src="${t.url}" style="width:32px; height:32px; image-rendering:pixelated;">
+                <strong>${t.n}</strong>
+              </div>
+              <span class="dex-tag" style="background:#facc15; color:#090d16;">Entrenador</span>`
           }));
+
         const pokes = dexPokemon
           .filter(p => normText(p.n).includes(nq))
           .slice(0, 20)
-          .map(p => ({
-            value: p.id,
-            html: `<div style="display:flex; align-items:center; gap:8px;"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${p.id}.png" style="width:34px; height:34px; image-rendering:pixelated;"><strong>${p.n}</strong></div><span class="dex-tag" style="background:#38bdf8; color:#090d16;">#${String(p.id).padStart(3, '0')}</span>`
-          }));
+          .map(p => {
+            const imgUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${p.id}.png`;
+            return {
+              value: p.id,
+              html: `
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <img src="${imgUrl}" style="width:34px; height:34px; image-rendering:pixelated;">
+                  <strong>${p.n}</strong>
+                </div>
+                <span class="dex-tag" style="background:#38bdf8; color:#090d16;">#${String(p.id).padStart(3, '0')}</span>`
+            };
+          });
+
         return [...trainers, ...pokes];
       });
     }
+   
 
     function toggleAdminDrawer(show) {
-      document.getElementById('adminDrawer').classList.toggle('open', show);
-      if (show) {
-        initSpanishPokedexData();
-        document.getElementById('editGame').value = document.getElementById('statGame').innerText.trim();
-        document.getElementById('editBadges').value = document.getElementById('statBadges').innerText.trim();
-        document.getElementById('editDeaths').value = document.getElementById('statDeaths').innerText.trim();
-      }
-    }
+   document.getElementById('adminDrawer').classList.toggle('open', show);
+   if (show) {
+     initSpanishPokedexData();
+     document.getElementById('editGame').value = document.getElementById('statGame').innerText.trim();
+     document.getElementById('editBadges').value = document.getElementById('statBadges').innerText.trim();
+     document.getElementById('editDeaths').value = document.getElementById('statDeaths').innerText.trim();
+   }
+ }
 
     function switchAdminTab(tabId, btn) {
       document.querySelectorAll('.admin-tab-content').forEach(el => el.style.display = 'none');
@@ -2385,22 +2414,16 @@
     }
 
     async function searchPokeApi() {
-      const raw = document.getElementById('pokeSearchInput').value.trim();
-      if (!raw) return;
+      const q = document.getElementById('pokeSearchInput').value.trim().toLowerCase().replace(/\s+/g, '-');
+      if (!q) return;
       const status = document.getElementById('previewStatus');
       status.innerText = 'Buscando en PokeAPI...';
-
-      // Traducir nombre español -> ID si coincide en dexPokemon
-      let q = raw.toLowerCase().replace(/\s+/g, '-');
-      const esMatch = dexPokemon.find(p => normText(p.n) === normText(raw));
-      if (esMatch) q = esMatch.id;
-
       try {
         const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${q}`);
         if (!res.ok) throw new Error('No encontrado');
         const data = await res.json();
         currentSpriteId = data.id;
-        const cleanName = esMatch ? esMatch.n : (data.name.charAt(0).toUpperCase() + data.name.slice(1));
+        const cleanName = data.name.charAt(0).toUpperCase() + data.name.slice(1);
         status.innerText = `✅ Encontrado: ${cleanName} (ID: ${data.id})`;
         document.getElementById('pokeSpeciesLabel').value = cleanName;
         updatePreviewSprite();
@@ -2424,7 +2447,7 @@
           document.getElementById('pokeAbility').value = '';
           document.getElementById('pokeAbility').placeholder = `⭐ ${featuredAbilities.join(' / ')}`;
         }
-      } catch {
+      } catch (err) {
         status.innerText = '❌ No encontrado. Prueba en inglés (ej: zoroark-hisui, sandslash-alola)';
       }
     }
@@ -2447,7 +2470,11 @@
       const nature = document.getElementById('pokeNature').value.trim() || 'Desconocida';
       const ability = document.getElementById('pokeAbility').value.trim() || 'Desconocida';
 
-      const movesArray = ['1', '2', '3', '4'].map(n => document.getElementById(`pokeMove${n}`).value.trim()).filter(Boolean);
+      const m1 = document.getElementById('pokeMove1').value.trim();
+      const m2 = document.getElementById('pokeMove2').value.trim();
+      const m3 = document.getElementById('pokeMove3').value.trim();
+      const m4 = document.getElementById('pokeMove4').value.trim();
+      const movesArray = [m1, m2, m3, m4].filter(Boolean);
       const moves = movesArray.length ? movesArray.join(', ') : 'Placaje, Gruñido, -, -';
 
       const customStory = document.getElementById('pokeStory').value.trim();
@@ -2464,29 +2491,37 @@
 
       if (dest === 'teamGrid') {
         const metaText = user ? `${route} • Por ${user}` : route;
-        return `<div class="${cardClass}${shinyClass}" data-nature="${nature}" data-ability="${ability}" data-moves="${moves}" data-story="${storyText}"><div class="sprite-box"><img src="${spriteUrl}" alt="${species}"></div><div class="poke-info"><h3>${displayNick}</h3><div class="poke-species">${displaySpecies}</div><div class="poke-meta">${metaText}</div></div></div>`;
+        return `\n          <div class="${cardClass}${shinyClass}"\n               data-nature="${nature}"\n               data-ability="${ability}"\n               data-moves="${moves}"\n               data-story="${storyText}">\n            <div class="sprite-box">\n              <img src="${spriteUrl}" alt="${species}">\n            </div>\n            <div class="poke-info">\n              <h3>${displayNick}</h3>\n              <div class="poke-species">${displaySpecies}</div>\n              <div class="poke-meta">${metaText}</div>\n            </div>\n          </div>\n`;
       } else {
-        return `<div class="${cardClass}${shinyClass}" data-nature="${nature}" data-ability="${ability}" data-moves="${moves}" data-story="${storyText}"><img src="${spriteUrl}" alt="${species}"><h3>${displayNick}</h3><div class="poke-species">${displaySpecies}</div><div class="poke-meta">${route}</div></div>`;
+        return `\n          <div class="${cardClass}${shinyClass}"\n               data-nature="${nature}"\n               data-ability="${ability}"\n               data-moves="${moves}"\n               data-story="${storyText}">\n            <img src="${spriteUrl}" alt="${species}">\n            <h3>${displayNick}</h3>\n            <div class="poke-species">${displaySpecies}</div>\n            <div class="poke-meta">${route}</div>\n          </div>\n`;
       }
     }
 
-    let editingTarget = null;
+    let editingTarget = null; // Guarda { gridId, index } cuando estamos editando
 
     function cancelEditMode() {
       editingTarget = null;
-      document.getElementById('btnSavePoke').innerText = '✅ Guardar Pokémon';
+      document.getElementById('btnSavePoke').innerText = '📋 Añadir y Copiar HTML';
       document.getElementById('btnCancelEdit').style.display = 'none';
-      ['pokeNick', 'pokeSpeciesLabel', 'pokeLevel', 'pokeRoute', 'pokeUser', 'pokeNature', 'pokeAbility', 'pokeMove1', 'pokeMove2', 'pokeMove3', 'pokeMove4', 'pokeStory'].forEach(id => {
-        document.getElementById(id).value = '';
-      });
+      document.getElementById('pokeNick').value = '';
+      document.getElementById('pokeSpeciesLabel').value = '';
+      document.getElementById('pokeLevel').value = '';
+      document.getElementById('pokeRoute').value = '';
+      document.getElementById('pokeUser').value = '';
+      document.getElementById('pokeNature').value = '';
+      document.getElementById('pokeAbility').value = '';
+      document.getElementById('pokeMove1').value = '';
+      document.getElementById('pokeMove2').value = '';
+      document.getElementById('pokeMove3').value = '';
+      document.getElementById('pokeMove4').value = '';
+      document.getElementById('pokeStory').value = '';
       document.getElementById('isShinyCheck').checked = false;
       document.getElementById('adminMsg').innerText = '';
     }
 
-    function addPokemonLive(closeAfter = true) {
+    function addPokemonLive(copyToClipboard) {
       const dest = document.getElementById('pokeDest').value;
       const html = buildCardHtml();
-      const savedName = document.getElementById('pokeNick').value.trim() || document.getElementById('pokeSpeciesLabel').value.trim() || 'Pokémon';
 
       if (editingTarget) {
         const oldGrid = document.getElementById(editingTarget.gridId);
@@ -2499,34 +2534,32 @@
             document.getElementById(dest).insertAdjacentHTML('beforeend', html);
           }
         }
-      } else {
-        document.getElementById(dest).insertAdjacentHTML('beforeend', html);
+        const editedName = document.getElementById('pokeNick').value.trim() || 'Pokémon';
+        cancelEditMode();
+        renderManageList();
+        document.getElementById('adminMsg').innerText = `✏️ ¡${editedName} actualizado! Pulsa "Publicar directo en GitHub" para guardar en la web.`;
+        return;
       }
 
-      cancelEditMode();
-      injectQuickAdminControls();
-      renderManageList();
-      markUnsavedChanges(true);
-
-      if (closeAfter) {
-        toggleAdminDrawer(false);
-      } else {
-        document.getElementById('adminMsg').innerText = `✅ ¡${savedName} guardado! Pulsa "Subir cambios" cuando termines.`;
+      document.getElementById(dest).insertAdjacentHTML('beforeend', html);
+      if (copyToClipboard) {
+        navigator.clipboard.writeText(html.trim());
+        document.getElementById('adminMsg').innerText = '✅ ¡Añadido a la pantalla y código HTML copiado al portapapeles!';
       }
     }
 
     function applyStatsLive() {
-      const g = document.getElementById('editGame').value;
-      const b = document.getElementById('editBadges').value;
-      const d = document.getElementById('editDeaths').value;
-      document.getElementById('statGame').innerText = g;
-      document.getElementById('statBadges').innerText = b;
-      document.getElementById('statDeaths').innerText = d;
-      document.getElementById('editGame').setAttribute('value', g);
-      document.getElementById('editBadges').setAttribute('value', b);
-      document.getElementById('editDeaths').setAttribute('value', d);
-      markUnsavedChanges(true);
-    }
+   const g = document.getElementById('editGame').value;
+   const b = document.getElementById('editBadges').value;
+   const d = document.getElementById('editDeaths').value;
+   document.getElementById('statGame').innerText = g;
+   document.getElementById('statBadges').innerText = b;
+   document.getElementById('statDeaths').innerText = d;
+   document.getElementById('editGame').setAttribute('value', g);
+   document.getElementById('editBadges').setAttribute('value', b);
+   document.getElementById('editDeaths').setAttribute('value', d);
+ }
+    
 
     function saveGhConfig() {
       localStorage.setItem('r01_gh_owner', document.getElementById('ghOwner').value.trim());
@@ -2545,25 +2578,24 @@
       const owner = localStorage.getItem('r01_gh_owner');
       const repo = localStorage.getItem('r01_gh_repo');
       const token = localStorage.getItem('r01_gh_token');
-      const floatBtn = document.getElementById('floatingPublishBtn');
+      const msg = document.getElementById('adminMsg');
 
       if (!owner || !repo || !token) {
-        toggleAdminDrawer(true);
-        switchAdminTab('tabGithub', document.querySelectorAll('.admin-tab')[4]);
-        alert('Primero configura tu usuario, repositorio y token de GitHub.');
+        msg.innerText = '⚠️ Primero configura tu usuario, repo y token en la pestaña "⚙️ Auto-GitHub".';
         return;
       }
 
-      if (floatBtn) floatBtn.innerText = '⏳ Subiendo...';
+      if (document.getElementById('pokeNick').value.trim()) {
+        addPokemonLive(false);
+        cancelEditMode();
+      }
+      applyStatsLive();
 
       const clone = document.documentElement.cloneNode(true);
-      clone.querySelector('body').classList.remove('admin-mode');
-      clone.querySelectorAll('.quick-admin-bar').forEach(el => el.remove());
-      clone.querySelectorAll('head style').forEach((s, idx) => { if (idx > 0 && !s.innerHTML.trim()) s.remove(); });
       clone.querySelector('#adminDrawer').classList.remove('open');
       clone.querySelector('#adminFab').style.display = 'none';
-      if (clone.querySelector('#floatingPublishBtn')) clone.querySelector('#floatingPublishBtn').style.display = 'none';
       clone.querySelector('#pokedexIntro').classList.remove('opened');
+      // Forzar que la web pública siempre arranque en la primera pestaña (Equipo)
       clone.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
       clone.querySelectorAll('.section').forEach((s, i) => s.classList.toggle('active', i === 0));
       clone.querySelectorAll('.dex-ac-menu').forEach(m => { m.innerHTML = ''; m.classList.remove('open'); });
@@ -2575,6 +2607,9 @@
 
       const fullHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
 
+      msg.innerText = '⏳ Subiendo cambios a GitHub...';
+      if (document.getElementById('manageMsg')) document.getElementById('manageMsg').innerText = msg.innerText;
+
       try {
         const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/index.html`;
         const getRes = await fetch(apiUrl, { headers: { Authorization: `token ${token}` } });
@@ -2583,7 +2618,10 @@
         const encoded = btoa(unescape(encodeURIComponent(fullHtml)));
         const putRes = await fetch(apiUrl, {
           method: 'PUT',
-          headers: { Authorization: `token ${token}`, 'Content-Type': 'application/json' },
+          headers: {
+            Authorization: `token ${token}`,
+            'Content-Type': 'application/json'
+          },
           body: JSON.stringify({
             message: 'Actualización Pokédex desde Panel Admin',
             content: encoded,
@@ -2592,17 +2630,15 @@
         });
 
         if (!putRes.ok) throw new Error('Error al guardar en GitHub');
-        markUnsavedChanges(false);
-        if (floatBtn) floatBtn.innerText = '✅ ¡Publicado!';
-        setTimeout(() => { if (!hasUnsavedChanges && floatBtn) floatBtn.innerText = '🚀 Subir a GitHub'; }, 3500);
-      } catch {
-        if (floatBtn) floatBtn.innerText = '❌ Error al subir';
-        alert('Error al conectar con GitHub. Revisa tu Token y nombre de repo.');
+        msg.innerText = '🚀 ¡Publicado en GitHub! Tardará ~30 segundos en verse en vivo.';
+        if (document.getElementById('manageMsg')) document.getElementById('manageMsg').innerText = msg.innerText;
+      } catch (e) {
+        msg.innerText = '❌ Error al conectar con GitHub. Revisa tu Token y nombre de repo.';
       }
     }
 
     /* =======================================================
-       GESTIÓN DE POKÉMON EXISTENTES
+       GESTIÓN: EDITAR, ELIMINAR Y MOVER POKÉMON EXISTENTES
        ======================================================= */
     function editPokemonCard(gridId, index) {
       const grid = document.getElementById(gridId);
@@ -2642,14 +2678,16 @@
       document.getElementById('pokeNature').value = card.dataset.nature || '';
       document.getElementById('pokeAbility').value = card.dataset.ability || '';
       const moves = (card.dataset.moves || '').split(',').map(m => m.trim());
-      ['1', '2', '3', '4'].forEach((n, i) => {
-        document.getElementById(`pokeMove${n}`).value = (moves[i] && moves[i] !== '-') ? moves[i] : '';
-      });
+      document.getElementById('pokeMove1').value = (moves[0] && moves[0] !== '-') ? moves[0] : '';
+      document.getElementById('pokeMove2').value = (moves[1] && moves[1] !== '-') ? moves[1] : '';
+      document.getElementById('pokeMove3').value = (moves[2] && moves[2] !== '-') ? moves[2] : '';
+      document.getElementById('pokeMove4').value = (moves[3] && moves[3] !== '-') ? moves[3] : '';
 
       const firstTabBtn = document.querySelector('.admin-tab');
       switchAdminTab('tabAddPoke', firstTabBtn);
-      document.getElementById('btnSavePoke').innerText = '💾 Aplicar cambios';
+      document.getElementById('btnSavePoke').innerText = '💾 Guardar cambios del Pokémon';
       document.getElementById('btnCancelEdit').style.display = 'inline-block';
+      document.getElementById('adminMsg').innerText = `✏️ Editando a ${rawNick}. Modifica los campos y pulsa "Guardar cambios del Pokémon".`;
     }
 
     function renderManageList() {
@@ -2666,11 +2704,10 @@
       sections.forEach(sec => {
         const grid = document.getElementById(sec.id);
         if (!grid) return;
-        const cards = Array.from(grid.children).filter(c => !c.classList.contains('empty'));
+        const cards = Array.from(grid.children);
         html += `<div style="font-size:0.78rem; font-weight:800; color:#facc15; margin-top:6px;">${sec.title} (${cards.length})</div>`;
 
-        Array.from(grid.children).forEach((card, idx) => {
-          if (card.classList.contains('empty')) return;
+        cards.forEach((card, idx) => {
           const img = card.querySelector('img')?.src || '';
           const nick = card.querySelector('h3')?.innerText || 'Sin mote';
           const species = card.querySelector('.poke-species')?.innerText || '';
@@ -2685,16 +2722,17 @@
                 </div>
               </div>
               <div style="display:flex; gap:4px; flex-shrink:0;">
-                <button onclick="editPokemonCard('${sec.id}', ${idx})" style="background:#a855f7; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">✏️</button>
-                ${sec.id !== 'teamGrid' ? `<button onclick="movePokemonCard('${sec.id}', ${idx}, 'teamGrid')" style="background:#38bdf8; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">⚡</button>` : ''}
-                ${sec.id !== 'pcGrid' ? `<button onclick="movePokemonCard('${sec.id}', ${idx}, 'pcGrid')" style="background:#facc15; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">💻</button>` : ''}
-                ${sec.id !== 'graveGrid' ? `<button onclick="movePokemonCard('${sec.id}', ${idx}, 'graveGrid')" style="background:#64748b; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">🕊️</button>` : ''}
-                <button onclick="deletePokemonCard('${sec.id}', ${idx})" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
+                <button title="Editar datos de este Pokémon" onclick="editPokemonCard('${sec.id}', ${idx})" style="background:#a855f7; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">✏️</button>
+                ${sec.id !== 'teamGrid' ? `<button title="Mover al Equipo" onclick="movePokemonCard('${sec.id}', ${idx}, 'teamGrid')" style="background:#38bdf8; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">⚡</button>` : ''}
+                ${sec.id !== 'pcGrid' ? `<button title="Mover al PC" onclick="movePokemonCard('${sec.id}', ${idx}, 'pcGrid')" style="background:#facc15; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">💻</button>` : ''}
+                ${sec.id !== 'graveGrid' ? `<button title="Mandar al Cementerio" onclick="movePokemonCard('${sec.id}', ${idx}, 'graveGrid')" style="background:#64748b; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">🕊️</button>` : ''}
+                <button title="Eliminar definitivamente" onclick="deletePokemonCard('${sec.id}', ${idx})" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
               </div>
             </div>
           `;
         });
       });
+
       container.innerHTML = html;
     }
 
@@ -2703,11 +2741,11 @@
       const card = grid?.children[index];
       if (!card) return;
       const nick = card.querySelector('h3')?.innerText || 'este Pokémon';
-      if (!confirm(`¿Eliminar a ${nick}?`)) return;
+      if (!confirm(`¿Seguro que quieres eliminar a ${nick}?`)) return;
       card.remove();
-      injectQuickAdminControls();
       renderManageList();
-      markUnsavedChanges(true);
+      const m = document.getElementById('manageMsg');
+      if (m) m.innerText = `🗑️ ${nick} eliminado. Pulsa "Guardar cambios en GitHub".`;
     }
 
     function movePokemonCard(fromGridId, index, toGridId) {
@@ -2756,24 +2794,40 @@
 
       if (toGridId === 'teamGrid') {
         newCard.className = 'poke-card' + (isShiny ? ' shiny' : '');
-        newCard.innerHTML = `<div class="sprite-box"><img src="${spriteUrl}" alt="${species}"></div><div class="poke-info"><h3>${nick}</h3><div class="poke-species">${species}</div><div class="poke-meta">${meta}</div></div>`;
+        newCard.innerHTML = `
+          <div class="sprite-box"><img src="${spriteUrl}" alt="${species}"></div>
+          <div class="poke-info">
+            <h3>${nick}</h3>
+            <div class="poke-species">${species}</div>
+            <div class="poke-meta">${meta}</div>
+          </div>`;
       } else {
         newCard.className = (toGridId === 'pcGrid' ? 'pc-card' : 'grave-card') + (isShiny ? ' shiny' : '');
-        newCard.innerHTML = `<img src="${spriteUrl}" alt="${species}"><h3>${nick}</h3><div class="poke-species">${species}</div><div class="poke-meta">${meta}</div>`;
+        newCard.innerHTML = `
+          <img src="${spriteUrl}" alt="${species}">
+          <h3>${nick}</h3>
+          <div class="poke-species">${species}</div>
+          <div class="poke-meta">${meta}</div>`;
       }
 
       toGrid.appendChild(newCard);
       card.remove();
-      injectQuickAdminControls();
       renderManageList();
-      markUnsavedChanges(true);
+      const m = document.getElementById('manageMsg');
+      if (m) m.innerText = `✅ ${nick} movido y actualizado. Pulsa "Guardar cambios en GitHub".`;
     }
 
     /* =======================================================
-       GESTIÓN DE BITÁCORA
+       GESTIÓN DE BITÁCORA (AÑADIR, EDITAR Y BORRAR CAPÍTULOS)
        ======================================================= */
     let editingLogIndex = null;
-    const BADGE_LABELS = { catch: 'Captura', gym: 'Gimnasio', safe: 'Superado', death: 'Baja' };
+
+    const BADGE_LABELS = {
+      catch: 'Captura',
+      gym: 'Gimnasio',
+      safe: 'Superado',
+      death: 'Baja'
+    };
 
     function getTodayEs() {
       const months = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
@@ -2783,7 +2837,7 @@
 
     function cancelLogEdit() {
       editingLogIndex = null;
-      document.getElementById('btnSaveLog').innerText = '✅ Guardar capítulo';
+      document.getElementById('btnSaveLog').innerText = '➕ Añadir capítulo';
       document.getElementById('btnCancelLogEdit').style.display = 'none';
       document.getElementById('logTitleInput').value = '';
       document.getElementById('logDateInput').value = getTodayEs();
@@ -2797,29 +2851,14 @@
     }
 
     async function resolveLogSpriteUrl(rawQuery, isShiny) {
-      const raw = rawQuery.trim();
-      if (!raw) return '';
-      if (raw.startsWith('http')) return raw;
-
+      const q = rawQuery.trim().toLowerCase().replace(/\s+/g, '-');
+      if (!q) return '';
+      if (q.startsWith('http')) return q;
       const shinyPath = isShiny ? 'shiny/' : '';
-      if (/^\d+$/.test(raw)) {
-        return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${shinyPath}${raw}.png`;
+      if (/^\d+$/.test(q)) {
+        return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${shinyPath}${q}.png`;
       }
-
-      const nq = normText(raw);
-      // 1. Buscar coincidencia en Entrenadores en español
-      const trMatch = dexTrainers.find(t => normText(t.n) === nq || normText(t.raw) === nq);
-      if (trMatch) return trMatch.url;
-
-      // 2. Buscar coincidencia en Pokémon en español
-      const pkMatch = dexPokemon.find(p => normText(p.n) === nq);
-      if (pkMatch) {
-        return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${shinyPath}${pkMatch.id}.png`;
-      }
-
-      // 3. Fallback a PokeAPI en inglés
       try {
-        const q = raw.toLowerCase().replace(/\s+/g, '-');
         const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${q}`);
         if (!res.ok) return '';
         const data = await res.json();
@@ -2847,37 +2886,44 @@
         return;
       }
 
-      document.getElementById('logMsg').innerText = '⏳ Guardando...';
+      document.getElementById('logMsg').innerText = '⏳ Guardando capítulo...';
       const spriteUrl = await resolveLogSpriteUrl(spriteRaw, spriteShiny);
 
-      const badgeHtml = badgeType ? `<span class="badge ${badgeType}" data-btype="${badgeType}">${BADGE_LABELS[badgeType]}</span>` : '';
-      const btnHtml = (btnText && btnUrl) ? `<a href="${btnUrl}" target="_blank" class="vote-cta">${btnText}</a>` : '';
+      const badgeHtml = badgeType
+        ? `<span class="badge ${badgeType}" data-btype="${badgeType}">${BADGE_LABELS[badgeType]}</span>`
+        : '';
+      const btnHtml = (btnText && btnUrl)
+        ? `\n              <a href="${btnUrl}" target="_blank" class="vote-cta">${btnText}</a>`
+        : '';
       const spriteHtml = spriteUrl
-        ? `<div class="sprite-box" data-raw-sprite="${spriteRaw}" style="width:68px; height:68px; border:1px solid ${spriteShiny ? '#facc15' : 'var(--border-color)'};"><img src="${spriteUrl}" alt="Sprite capítulo" style="width:64px; height:64px; image-rendering:pixelated;"></div>`
+        ? `\n            <div class="sprite-box" data-raw-sprite="${spriteRaw}" style="width:68px; height:68px; border:1px solid ${spriteShiny ? '#facc15' : 'var(--border-color)'};">\n              <img src="${spriteUrl}" alt="Sprite capítulo" style="width:64px; height:64px; image-rendering:pixelated;">\n            </div>`
         : '';
 
       const cardHtml = `
-        <div class="log-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
-          <div style="flex:1; min-width:0;">
-            <div class="log-header">
-              <span class="log-title">${title}</span>
-              <div style="display:flex; align-items:center; gap:8px;">${badgeHtml}<span class="log-date">${date}</span></div>
-            </div>
-            <p>${body.replace(/\n/g, '<br>')}</p>${btnHtml}
-          </div>${spriteHtml}
-        </div>`;
+          <div class="log-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+            <div style="flex:1; min-width:0;">
+              <div class="log-header">
+                <span class="log-title">${title}</span>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  ${badgeHtml}
+                  <span class="log-date">${date}</span>
+                </div>
+              </div>
+              <p>${body.replace(/\n/g, '<br>')}</p>${btnHtml}
+            </div>${spriteHtml}
+          </div>`;
 
       if (editingLogIndex !== null && list.children[editingLogIndex]) {
         list.children[editingLogIndex].outerHTML = cardHtml.trim();
+        cancelLogEdit();
+        document.getElementById('logMsg').innerText = '✏️ Capítulo actualizado. Pulsa "Publicar en GitHub" para guardar.';
       } else {
         list.insertAdjacentHTML('afterbegin', cardHtml);
+        cancelLogEdit();
+        document.getElementById('logMsg').innerText = '✅ Capítulo añadido arriba de la Bitácora. Pulsa "Publicar en GitHub".';
       }
 
-      cancelLogEdit();
-      injectQuickAdminControls();
       renderLogManageList();
-      markUnsavedChanges(true);
-      toggleAdminDrawer(false);
     }
 
     function editLogEntry(index) {
@@ -2891,7 +2937,9 @@
 
       const badgeEl = card.querySelector('.badge');
       let bType = badgeEl?.dataset.btype || '';
-      if (!bType && badgeEl) ['catch', 'gym', 'safe', 'death'].forEach(t => { if (badgeEl.classList.contains(t)) bType = t; });
+      if (!bType && badgeEl) {
+        ['catch', 'gym', 'safe', 'death'].forEach(t => { if (badgeEl.classList.contains(t)) bType = t; });
+      }
       document.getElementById('logBadgeInput').value = bType;
 
       const pEl = card.querySelector('p');
@@ -2906,8 +2954,9 @@
       document.getElementById('logSpriteInput').value = spBox?.dataset.rawSprite || (spImg ? spImg.src : '');
       document.getElementById('logSpriteShiny').checked = spImg ? spImg.src.includes('/shiny/') : false;
 
-      document.getElementById('btnSaveLog').innerText = '💾 Aplicar cambios';
+      document.getElementById('btnSaveLog').innerText = '💾 Guardar cambios';
       document.getElementById('btnCancelLogEdit').style.display = 'inline-block';
+      document.getElementById('logMsg').innerText = '✏️ Editando capítulo...';
     }
 
     function deleteLogEntry(index) {
@@ -2915,18 +2964,20 @@
       const card = list?.children[index];
       if (!card) return;
       const title = card.querySelector('.log-title')?.innerText || 'este capítulo';
-      if (!confirm(`¿Borrar "${title}"?`)) return;
+      if (!confirm(`¿Seguro que quieres borrar "${title}"?`)) return;
       card.remove();
-      injectQuickAdminControls();
       renderLogManageList();
-      markUnsavedChanges(true);
+      document.getElementById('logMsg').innerText = '🗑️ Capítulo eliminado. Pulsa "Publicar en GitHub".';
     }
 
     function renderLogManageList() {
       const container = document.getElementById('logManageList');
       const list = document.getElementById('logList');
       if (!container || !list) return;
-      if (!document.getElementById('logDateInput').value) document.getElementById('logDateInput').value = getTodayEs();
+
+      if (!document.getElementById('logDateInput').value) {
+        document.getElementById('logDateInput').value = getTodayEs();
+      }
 
       const cards = Array.from(list.children);
       if (!cards.length) {
@@ -2944,8 +2995,8 @@
               <div style="font-size:0.7rem; color:#94a3b8;">${date}</div>
             </div>
             <div style="display:flex; gap:4px; flex-shrink:0;">
-              <button onclick="editLogEntry(${idx})" style="background:#a855f7; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">✏️</button>
-              <button onclick="deleteLogEntry(${idx})" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
+              <button title="Editar capítulo" onclick="editLogEntry(${idx})" style="background:#a855f7; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">✏️</button>
+              <button title="Borrar capítulo" onclick="deleteLogEntry(${idx})" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
             </div>
           </div>
         `;
