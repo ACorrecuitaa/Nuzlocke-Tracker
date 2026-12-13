@@ -1179,7 +1179,29 @@
     <div class="poke-meta">Esperando sustituto</div>
   </div>
 </div>
-        </div>
+        
+          <div class="poke-card" data-nature="Dócil" data-ability="Menos" data-moves="Absorber, Ataque Arena" data-story="Capturado en Inicial. Mote propuesto por @planeteiro3.">
+            <div class="sprite-box">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Charmander">
+            </div>
+            <div class="poke-info">
+              <h3>Planeteiro</h3>
+              <div class="poke-species">Charmander • Nv. 5</div>
+              <div class="poke-meta">Inicial • Por @planeteiro3</div>
+            </div>
+          </div>
+
+          <div class="poke-card" data-nature="Dócil" data-ability="Menos" data-moves="Absorber, Ataque Arena" data-story="Capturado en Inicial. Mote propuesto por @planeteiro3.">
+            <div class="sprite-box">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Charmander">
+            </div>
+            <div class="poke-info">
+              <h3>Planeteiro</h3>
+              <div class="poke-species">Charmander • Nv. 5</div>
+              <div class="poke-meta">Inicial • Por @planeteiro3</div>
+            </div>
+          </div>
+</div>
 
         <!-- CAJA DEL PC (RESERVAS) -->
         <div class="pc-header">
@@ -1210,26 +1232,17 @@
       <section id="bitacora" class="section">
         <h2 class="section-title">Crónica de la Aventura</h2>
         <div id="logList">
-          <div class="log-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
-            <div style="flex:1; min-width:0;">
-              <div class="log-header">
-                <span class="log-title">ELECCIÓN DE INICIAL</span>
-                <div style="display:flex; align-items:center; gap:8px;">
-                  
-                  <span class="log-date">13 DIC 2026</span>
-                </div>
-              </div>
-              <p>Sin lugar a dudas, Charmander tenia que ser el elegido para esta aventura entre Bellsprout y Grubbin, la verdad que no había ningún tipo de duda.</p>
-              <a href="https://x.com/Ruta01_/status/2132111025369751845?s=20" target="_blank" class="vote-cta">Carta de presentación</a>
+          
+          
+          
+          <div class="log-card">
+            <div class="log-header">
+              <span class="log-title">Capítulo 0: PRÓXIMAMENTE...</span>
+              <span class="log-date">12 DIC 2026</span>
             </div>
-            <div class="sprite-box" data-raw-sprite="4" style="width:68px; height:68px; border:1px solid var(--border-color);">
-              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Sprite capítulo" style="width:64px; height:64px; image-rendering:pixelated;">
-            </div>
+            <p>🏗️🚧En construcción...🚧🏗️</p>
+            <a href="https://x.com/Ruta01_" target="_blank" class="vote-cta">Mi perfil de X →</a>
           </div>
-          
-          
-          
-          
         </div>
       </section>
 
@@ -1379,15 +1392,15 @@
       </div>
 
       <div class="admin-tabs">
-        <button class="admin-tab" onclick="switchAdminTab('tabAddPoke', this)">➕ Añadir</button>
+        <button class="admin-tab active" onclick="switchAdminTab('tabAddPoke', this)">➕ Añadir</button>
         <button class="admin-tab" onclick="switchAdminTab('tabManage', this); renderManageList()">🗑️ Gestionar</button>
-        <button class="admin-tab active" onclick="switchAdminTab('tabLog', this); renderLogManageList()">📖 Bitácora</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabLog', this); renderLogManageList()">📖 Bitácora</button>
         <button class="admin-tab" onclick="switchAdminTab('tabStats', this)">📊 Marcador</button>
         <button class="admin-tab" onclick="switchAdminTab('tabGithub', this)">⚙️ Auto-GitHub</button>
       </div>
 
       <!-- PESTAÑA 1: AÑADIR POKÉMON CON BUSCADOR ROTOMDEX -->
-      <div id="tabAddPoke" class="admin-tab-content" style="display: none;">
+      <div id="tabAddPoke" class="admin-tab-content" style="display: block;">
         <div class="admin-field full">
           <label>🔍 Buscar Pokémon en PokeAPI (ej: charizard, zoroark-hisui, sandslash-alola, toxtricity-low-key)</label>
           <div style="display:flex; gap:6px;">
@@ -1397,9 +1410,9 @@
         </div>
 
         <div class="sprite-preview-bar">
-          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/970.png" alt="Preview">
+          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Preview">
           <div style="flex:1; font-size:0.82rem;">
-            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">✅ Encontrado: Glimmora (ID: 970)</div>
+            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">✅ Encontrado: Charmander (ID: 4)</div>
             <div id="dexCatalogStatus" style="font-size:0.72rem; color:#94a3b8; margin-top:2px;">⚡ RotomDex lista (920 ataques y 313 habilidades)</div>
             <label style="display:inline-flex; align-items:center; gap:6px; margin-top:4px; cursor:pointer; color:#facc15; font-weight:700;">
               <input type="checkbox" id="isShinyCheck" onchange="updatePreviewSprite()"> ✨ Versión Shiny
@@ -1448,7 +1461,7 @@
           <div class="admin-field">
             <label>✨ Habilidad (del Pokémon o catálogo)</label>
             <div class="dex-ac-wrap">
-              <input type="text" id="pokeAbility" autocomplete="off" placeholder="⭐ Capa Tóxica / Corrosión">
+              <input type="text" id="pokeAbility" autocomplete="off" placeholder="⭐ Mar Llamas / Poder Solar">
               <div class="dex-ac-menu" id="menuAbility"></div>
             </div>
           </div>
@@ -1501,7 +1514,7 @@
         <div id="manageMsg" style="margin-top:0.6rem; font-size:0.8rem; color:#4ade80;"></div>
       </div>
 <!-- PESTAÑA BITÁCORA -->
-      <div id="tabLog" class="admin-tab-content" style="display: block;">
+      <div id="tabLog" class="admin-tab-content" style="display: none;">
         <div class="admin-grid">
           <div class="admin-field full">
             <label>Título del Capítulo</label>
