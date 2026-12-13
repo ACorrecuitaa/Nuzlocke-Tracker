@@ -1165,16 +1165,7 @@
         <div class="team-grid" id="teamGrid">
           <div class="poke-card" data-nature="Dócil" data-ability="Títere Tóxico" data-moves="Ala Mortífera, Ataque Arena, Niebla Clara, Furia Candente" data-story="Capturado en Inicial. Mote propuesto por @planeteiro3."><div class="sprite-box"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/5.png" alt="Charmeleon"></div><div class="poke-info"><h3>Planeteiro</h3><div class="poke-species">Charmeleon • Nv. 18</div><div class="poke-meta">Inicial • Por @planeteiro3</div></div></div>
 
-          <div class="poke-card" data-nature="Afable" data-ability="Multiescamas" data-moves="Ácido, Impresionar, Golpe Kárate, Relajo" data-story="Capturado en Escuela de Entrenadores. Mote propuesto por @Nany17535337149.">
-            <div class="sprite-box">
-              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/627.png" alt="Rufflet">
-            </div>
-            <div class="poke-info">
-              <h3>DAMIAN 23</h3>
-              <div class="poke-species">Rufflet • Nv. 13</div>
-              <div class="poke-meta">Escuela de Entrenadores • Por @Nany17535337149</div>
-            </div>
-          </div>
+          
 
           <div class="poke-card" data-nature="Cauta" data-ability="Transportarrocas" data-moves="Arañazo, Onda Vacío, Picotazo Veneno, Rugido" data-story="Capturado en Ruta 2. Mote propuesto por @CandelRush.">
             <div class="sprite-box">
@@ -1311,7 +1302,7 @@
             <div class="poke-species">Bramblin • Nv. 6</div>
             <div class="poke-meta">Dragonair de la Directora de la Escuela de Entrenadores</div>
           </div>
-        </div>
+        <div data-nature="Afable" data-ability="Multiescamas" data-moves="Danza Acuática, Impresionar, Golpe Kárate, Relajo" data-story="Caído en combate (Porygon dominante). Mote propuesto por @Nany17535337149." data-orig-route="Ruta desconocida" class="grave-card"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/627.png" alt="Rufflet • Nv. 18"><h3>DAMIAN 23</h3><div class="poke-species">Rufflet • Nv. 18</div><div class="poke-meta">Porygon dominante</div></div></div>
       </section>
 
       <!-- SECCIÓN 4: REGLAS -->
@@ -1392,15 +1383,15 @@
       </div>
 
       <div class="admin-tabs">
-        <button class="admin-tab active" onclick="switchAdminTab('tabAddPoke', this)">➕ Pokémon</button>
-        <button class="admin-tab" onclick="switchAdminTab('tabManage', this); renderManageList()">📋 Lista</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabAddPoke', this)">➕ Pokémon</button>
+        <button class="admin-tab active" onclick="switchAdminTab('tabManage', this); renderManageList()">📋 Lista</button>
         <button class="admin-tab" onclick="switchAdminTab('tabLog', this); renderLogManageList()">📖 Bitácora</button>
         <button class="admin-tab" onclick="switchAdminTab('tabStats', this)">📊 Marcador</button>
         <button class="admin-tab" onclick="switchAdminTab('tabGithub', this)">⚙️ Auto-GitHub</button>
       </div>
 
       <!-- PESTAÑA 1: AÑADIR / EDITAR POKÉMON -->
-      <div id="tabAddPoke" class="admin-tab-content" style="display: block;">
+      <div id="tabAddPoke" class="admin-tab-content" style="display: none;">
         <div class="admin-field full">
           <label>🔍 Buscar Pokémon (en español, inglés o nº Pokédex)</label>
           <div style="display:flex; gap:6px;">
@@ -1410,9 +1401,9 @@
         </div>
 
         <div class="sprite-preview-bar">
-          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/5.png" alt="Preview">
+          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/627.png" alt="Preview">
           <div style="flex:1; font-size:0.82rem;">
-            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">✅ Encontrado: Charmeleon (ID: 5)</div>
+            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">✏️ Editando: DAMIAN 23 (ID: 627)</div>
             <div id="dexCatalogStatus" style="font-size:0.72rem; color:#94a3b8; margin-top:2px;">⚡ RotomDex lista (920 ataques y 313 habilidades)</div>
             <label style="display:inline-flex; align-items:center; gap:6px; margin-top:4px; cursor:pointer; color:#facc15; font-weight:700;">
               <input type="checkbox" id="isShinyCheck" onchange="updatePreviewSprite()"> ✨ Versión Shiny
@@ -1502,7 +1493,7 @@
       </div>
 
       <!-- PESTAÑA 2: LISTA RÁPIDA -->
-      <div id="tabManage" class="admin-tab-content" style="display: none;">
+      <div id="tabManage" class="admin-tab-content" style="display: block;">
         <div id="manageListContainer" style="display:flex; flex-direction:column; gap:8px; max-height:46vh; overflow-y:auto; padding-right:4px;"></div>
         <div id="manageMsg" style="margin-top:0.6rem; font-size:0.8rem; color:#4ade80;"></div>
       </div>
