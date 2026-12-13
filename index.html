@@ -2135,7 +2135,7 @@
           }));
       });
 
-      // 2. Habilidades (destacando las propias del Pokémon buscado)
+     // 2. Habilidades (destacando las propias del Pokémon buscado)
       attachRotomDropdown('pokeAbility', 'menuAbility', (q) => {
         const nq = normText(q);
         const feat = featuredAbilities
@@ -2146,7 +2146,8 @@
             html: `<strong>⭐ ${a}</strong><span class="dex-tag" style="background:#facc15; color:#090d16;">Propia</span>`
           }));
         const rest = dexAbilities
-          .filter(a => !featuredAbilities.includes(a) && (!nq || normText(a).includes(nq)))
+          .map(a => (a && typeof a === 'object') ? a.n : a)
+          .filter(a => a && !featuredAbilities.includes(a) && (!nq || normText(a).includes(nq)))
           .map(a => ({
             value: a,
             html: `<span>${a}</span>`
