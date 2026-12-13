@@ -2000,17 +2000,40 @@
    'hiker': 'Montañero', 'swimmer': 'Nadador', 'psychic': 'Médium', 'scientist': 'Científico'
  };
 
- function formatTrainerLabel(filename) {
-   const slug = filename.replace(/\.png$/i, '');
-   const parts = slug.split('-');
-   const baseKey = parts[0].toLowerCase();
-   const esName = TRAINER_ES_DICT[baseKey] || (baseKey.charAt(0).toUpperCase() + baseKey.slice(1));
-   const variant = parts.slice(1).join(' ');
-   return {
-     n: variant ? `${esName} (${variant})` : esName,
-     raw: slug,
-     url: `https://play.pokemonshowdown.com/sprites/trainers/${filename}`
-   };
+ const TRAINER_VARIANTS = {
+   'red': ['red', 'red-gen5bw2', 'red-gen3', 'red-masters'],
+   'blue': ['blue', 'blue-gen5bw2', 'blue-gen3', 'blue-masters'],
+   'green': ['green', 'leaf'],
+   'cheren': ['cheren-gen5bw2', 'cheren'],
+   'elesa': ['elesa-gen5bw2', 'elesa'],
+   'iris': ['iris-gen5bw2', 'iris', 'iris-masters'],
+   'ghetsis': ['ghetsis-gen5bw', 'ghetsis'],
+   'cynthia': ['cynthia-gen4', 'cynthia', 'cynthia-masters'],
+   'skyla': ['skyla', 'skyla-masters'],
+   'drayden': ['drayden'],
+   'colress': ['colress'],
+   'n': ['n', 'n-masters'],
+   'steven': ['steven', 'steven-masters'],
+   'lance': ['lance', 'lance-masters'],
+   'leon': ['leon', 'leon-masters'],
+   'marnie': ['marnie', 'marnie-masters'],
+   'volo': ['volo']
+ };
+
+ function buildAllTrainersList() {
+   const list = [];
+   Object.entries(TRAINER_ES_DICT).forEach(([slug, esName]) => {
+     const variants = TRAINER_VARIANTS[slug] || [slug];
+     variants.forEach(v => {
+       const extra = v === slug ? '' : ` (${v.replace(slug + '-', '')})`;
+       list.push({
+         n: esName + extra,
+         raw: v,
+         url: `https://play.pokemonshowdown.com/sprites/trainers/${v}.png`
+       });
+     });
+   });
+   return list;
  }
 
     const ROTOM_NATURES = [
@@ -2143,15 +2166,7 @@
      }
      dexPokemon = cachedPoke;
 
-     let cachedTrainers = JSON.parse(localStorage.getItem('r01_rotom_trainers_v1') || 'null');
-     if (!cachedTrainers) {
-       const dirHtml = await fetch('https://play.pokemonshowdown.com/sprites/trainers/').then(r => r.text());
-       const matches = [...dirHtml.matchAll(/href="([a-z0-9_-]+\.png)"/gi)];
-       const uniqueFiles = [...new Set(matches.map(m => m[1]))];
-       cachedTrainers = uniqueFiles.map(formatTrainerLabel);
-       localStorage.setItem('r01_rotom_trainers_v1', JSON.stringify(cachedTrainers));
-     }
-     dexTrainers = cachedTrainers;
+    dexTrainers = buildAllTrainersList();
         dexCatalogLoaded = true;
         if (statusEl) statusEl.innerText = `⚡ RotomDex lista (${dexMoves.length} ataques y ${dexAbilities.length} habilidades)`;
       } catch (e) {
