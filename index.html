@@ -1048,7 +1048,7 @@
   <meta property="og:image" content="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/820.png">
   <meta property="og:url" content="https://ruta01.github.io">
   <meta name="twitter:card" content="summary_large_image">
-<style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style></head>
+<style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style></head>
 <body>
 
   <!-- INTRO POKÉDEX -->
@@ -1085,7 +1085,7 @@
     <div class="status-bar">
       <div class="stat-box">
         <div class="stat-label">Partida Activa</div>
-        <div class="stat-value" id="statGame">Próximamente...</div>
+        <div class="stat-value" id="statGame">Pokémon Ultra Sol Random (Todas las Generaciones)</div>
       </div>
       <div class="stat-box">
         <div class="stat-label">Medallas</div>
@@ -1372,8 +1372,8 @@
       <div class="admin-tabs">
         <button class="admin-tab" onclick="switchAdminTab('tabAddPoke', this)">➕ Añadir</button>
         <button class="admin-tab" onclick="switchAdminTab('tabManage', this); renderManageList()">🗑️ Gestionar</button>
-        <button class="admin-tab active" onclick="switchAdminTab('tabLog', this); renderLogManageList()">📖 Bitácora</button>
-        <button class="admin-tab" onclick="switchAdminTab('tabStats', this)">📊 Marcador</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabLog', this); renderLogManageList()">📖 Bitácora</button>
+        <button class="admin-tab active" onclick="switchAdminTab('tabStats', this)">📊 Marcador</button>
         <button class="admin-tab" onclick="switchAdminTab('tabGithub', this)">⚙️ Auto-GitHub</button>
       </div>
 
@@ -1492,7 +1492,7 @@
         <div id="manageMsg" style="margin-top:0.6rem; font-size:0.8rem; color:#4ade80;"></div>
       </div>
 <!-- PESTAÑA BITÁCORA -->
-      <div id="tabLog" class="admin-tab-content" style="display: block;">
+      <div id="tabLog" class="admin-tab-content" style="display: none;">
         <div class="admin-grid">
           <div class="admin-field full">
             <label>Título del Capítulo</label>
@@ -1551,11 +1551,11 @@
         </div>
       </div>
       <!-- PESTAÑA 3: MARCADOR -->
-      <div id="tabStats" class="admin-tab-content" style="display: none;">
+      <div id="tabStats" class="admin-tab-content" style="display: block;">
         <div class="admin-grid">
           <div class="admin-field full">
             <label>Partida Activa</label>
-            <input type="text" id="editGame" value="Próximamente...">
+            <input type="text" id="editGame" value="Pokémon Ultra Sol Random (Todas las Generaciones)">
           </div>
           <div class="admin-field">
             <label>Medallas</label>
