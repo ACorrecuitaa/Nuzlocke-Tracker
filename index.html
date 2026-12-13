@@ -1048,7 +1048,7 @@
   <meta property="og:image" content="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/820.png">
   <meta property="og:url" content="https://ruta01.github.io">
   <meta name="twitter:card" content="summary_large_image">
-<style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style></head>
+<style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style></head>
 <body>
 
   <!-- INTRO POKÉDEX -->
@@ -1064,7 +1064,7 @@
   <!-- CABECERA -->
   <header>
     <div class="pokedex-lights">
-      <div class="lens-big" style="box-shadow: rgb(250, 204, 21) 0px 0px 18px;"></div>
+      <div class="lens-big" style="box-shadow: rgb(56, 189, 248) 0px 0px 18px;"></div>
       <div class="dot red"></div>
       <div class="dot yellow"></div>
       <div class="dot green"></div>
@@ -1098,8 +1098,8 @@
     </div>
 
     <!-- CONSOLA DE ESTADO DEL MÓDULO POKÉDEX -->
-    <div class="pokedex-status-bar" id="pokedexConsole" style="color: rgb(250, 204, 21); border-color: rgb(250, 204, 21);">
-      <div><span class="status-pulse" id="consoleLed" style="background: rgb(250, 204, 21); box-shadow: rgb(250, 204, 21) 0px 0px 8px;"></span><span id="consoleText">LOG // ARCHIVO: CRÓNICA DE CAPÍTULOS</span></div>
+    <div class="pokedex-status-bar" id="pokedexConsole" style="color: rgb(56, 189, 248); border-color: rgb(56, 189, 248);">
+      <div><span class="status-pulse" id="consoleLed" style="background: rgb(56, 189, 248); box-shadow: rgb(56, 189, 248) 0px 0px 8px;"></span><span id="consoleText">SYS // MÓDULO: EQUIPO TITULAR Y PC</span></div>
       <div style="opacity: 0.6;">DEX-OS v2.6</div>
     </div>
 
@@ -1113,7 +1113,7 @@
     </nav>
 
     <div class="screen-viewport">
-      <div class="scan-beam scanning" id="scanBeam" style="background: rgb(250, 204, 21); box-shadow: rgb(250, 204, 21) 0px 0px 15px 4px;"></div>
+      <div class="scan-beam scanning" id="scanBeam" style="background: rgb(56, 189, 248); box-shadow: rgb(56, 189, 248) 0px 0px 15px 4px;"></div>
 
       <!-- SECCIÓN 1: EQUIPO ACTUAL -->
       <section id="equipo" class="section active">
@@ -1126,13 +1126,13 @@
           
           
         
-          <div class="poke-card" data-nature="Dócil" data-ability="Menos" data-moves="Absorber, Ataque Arena, Niebla Clara" data-story="Capturado en Inicial. Mote propuesto por @planeteiro3.">
+          <div class="poke-card" data-nature="Dócil" data-ability="Menos" data-moves="Absorber, Ataque Arena, Niebla Clara, Finta" data-story="Capturado en Inicial. Mote propuesto por @planeteiro3.">
             <div class="sprite-box">
               <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Charmander">
             </div>
             <div class="poke-info">
               <h3>Planeteiro</h3>
-              <div class="poke-species">Charmander • Nv. 8</div>
+              <div class="poke-species">Charmander • Nv. 13</div>
               <div class="poke-meta">Inicial • Por @planeteiro3</div>
             </div>
           </div>
@@ -1323,49 +1323,56 @@
     <div class="modal-box" style="border-color: var(--poke-blue); box-shadow: rgba(0, 0, 0, 0.6) 0px 10px 30px;">
       <button class="modal-close" onclick="closeModal(event, true)">✕</button>
       <div class="modal-header">
-        <img id="m-img" src="https://acorrecuitaa.github.io/Nuzlocke-Tracker/" alt="Sprite" style="filter: none;">
+        <img id="m-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/946.png" alt="Sprite" style="filter: grayscale(100%);">
         <div>
-          <h3 id="m-name" style="font-size: 1.3rem;">Hueco Libre</h3>
-          <div id="m-species" style="color: var(--poke-blue); font-weight: 700; font-size: 0.9rem;">Disponible</div>
-          <div id="m-meta" style="color: var(--text-muted); font-size: 0.8rem; margin-top: 2px;">Esperando sustituto</div>
+          <h3 id="m-name" style="font-size: 1.3rem;">Shalv</h3>
+          <div id="m-species" style="color: var(--poke-blue); font-weight: 700; font-size: 0.9rem;">Bramblin • Nv. 6</div>
+          <div id="m-meta" style="color: var(--text-muted); font-size: 0.8rem; margin-top: 2px;">Dragonair de la Directora de la Escuela de Entrenadores</div>
         </div>
       </div>
 
       <div class="modal-grid">
-        <div class="modal-stat"><span>Naturaleza</span><strong id="m-nature">Desconocida</strong></div>
-        <div class="modal-stat" title="Pulsa o pasa el ratón para ver qué hace" style="cursor: default;"><span>Habilidad</span><strong id="m-ability">Desconocida</strong></div>
+        <div class="modal-stat"><span>Naturaleza</span><strong id="m-nature">Huraña <div style="font-size:0.72rem; margin-top:2px;"><span class="stat-up">+Atq</span> / <span class="stat-down">-Def</span></div></strong></div>
+        <div class="modal-stat" title="Pulsa o pasa el ratón para ver qué hace" style="cursor: pointer;"><span>Habilidad</span><strong id="m-ability">Entusiasmo <span style="font-size:0.72rem; color:var(--poke-blue); font-weight:600;">ℹ️</span></strong></div>
+      </div><div id="m-ability-detail" class="move-inspector open" style="margin-top: 0px; margin-bottom: 0.85rem; border-color: rgb(250, 204, 21);">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:0.88rem; color:#facc15;">✨ Habilidad: Entusiasmo</strong>
+        </div>
+        <div class="move-inspector-desc" style="margin-top:4px;">Aumenta su Ataque, pero reduce su Precisión.</div>
       </div>
 
       <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Movimientos</div>
       <div class="moves-grid" id="m-moves">
-            <div class="move-pill" style="border-color: #94a3b866;" data-mid="33" data-mname="Placaje" data-mtype="Normal" data-mbg="#94a3b8" data-mfg="#090d16" data-mdmg="💥 Físico" data-mpow="40" data-macc="100" data-mpp="35" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
-              <div class="move-pill-top">Placaje</div>
+            <div class="move-pill" style="border-color: #dc262666;" data-mid="2" data-mname="Golpe Kárate" data-mtype="Lucha" data-mbg="#dc2626" data-mfg="#fff" data-mdmg="💥 Físico" data-mpow="50" data-macc="100" data-mpp="25" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+              <div class="move-pill-top">Golpe Kárate</div>
               <div class="move-pill-meta">
-                <span class="dex-tag" style="background:#94a3b8; color:#090d16;">Normal</span>
-                <span>💥 Físico • 40</span>
+                <span class="dex-tag" style="background:#dc2626; color:#fff;">Lucha</span>
+                <span>💥 Físico • 50</span>
               </div>
             </div>
-            <div class="move-pill selected" style="border-color: #94a3b866;" data-mid="45" data-mname="Gruñido" data-mtype="Normal" data-mbg="#94a3b8" data-mfg="#090d16" data-mdmg="✨ Estado" data-mpow="—" data-macc="100" data-mpp="40" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
-              <div class="move-pill-top">Gruñido</div>
+            <div class="move-pill" style="border-color: #94a3b866;" data-mid="311" data-mname="Meteorobola" data-mtype="Normal" data-mbg="#94a3b8" data-mfg="#090d16" data-mdmg="🌀 Especial" data-mpow="50" data-macc="100" data-mpp="10" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+              <div class="move-pill-top">Meteorobola</div>
               <div class="move-pill-meta">
                 <span class="dex-tag" style="background:#94a3b8; color:#090d16;">Normal</span>
+                <span>🌀 Especial • 50</span>
+              </div>
+            </div>
+            <div class="move-pill" style="border-color: #0284c766;" data-mid="55" data-mname="Pistola Agua" data-mtype="Agua" data-mbg="#0284c7" data-mfg="#fff" data-mdmg="🌀 Especial" data-mpow="40" data-macc="100" data-mpp="25" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+              <div class="move-pill-top">Pistola Agua</div>
+              <div class="move-pill-meta">
+                <span class="dex-tag" style="background:#0284c7; color:#fff;">Agua</span>
+                <span>🌀 Especial • 40</span>
+              </div>
+            </div>
+            <div class="move-pill" style="border-color: #a855f766;" data-mid="810" data-mname="Gas Corrosivo" data-mtype="Veneno" data-mbg="#a855f7" data-mfg="#fff" data-mdmg="✨ Estado" data-mpow="—" data-macc="100" data-mpp="40" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+              <div class="move-pill-top">Gas Corrosivo</div>
+              <div class="move-pill-meta">
+                <span class="dex-tag" style="background:#a855f7; color:#fff;">Veneno</span>
                 <span>✨ Estado</span>
               </div>
-            </div><div class="move-pill"><span class="move-pill-top" style="color:#64748b;">—</span></div><div class="move-pill"><span class="move-pill-top" style="color:#64748b;">—</span></div></div>
-<div class="move-inspector open" id="m-move-detail" style="border-color: rgb(148, 163, 184);">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <strong style="font-size:0.92rem; color:#fff;">Gruñido</strong>
-          <span class="dex-tag" style="background:#94a3b8; color:#090d16;">Normal</span>
-        </div>
-        <div class="move-inspector-stats">
-          <span class="move-stat-chip">✨ Estado</span>
-          <span class="move-stat-chip">⚔️ Potencia: —</span>
-          <span class="move-stat-chip">🎯 Precisión: 100%</span>
-          <span class="move-stat-chip">🔋 PP: 40</span>
-        </div>
-        <div class="move-inspector-desc" id="m-move-desc-text">Embestida con todo el cuerpo.</div>
-      </div>
-      <div class="modal-story" id="m-story">Un compañero fiel en esta aventura.</div>
+            </div></div>
+<div class="move-inspector" id="m-move-detail" style="border-color: rgb(148, 163, 184);"></div>
+      <div class="modal-story" id="m-story">Caído en combate (Dragonair de la Directora de la Escuela de Entrenadores). Mote propuesto por @ShalvDraws_.</div>
     </div>
   </div>
 
@@ -1382,15 +1389,15 @@
       </div>
 
       <div class="admin-tabs">
-        <button class="admin-tab" onclick="switchAdminTab('tabAddPoke', this)">➕ Añadir</button>
-        <button class="admin-tab active" onclick="switchAdminTab('tabManage', this); renderManageList()">🗑️ Gestionar</button>
+        <button class="admin-tab active" onclick="switchAdminTab('tabAddPoke', this)">➕ Añadir</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabManage', this); renderManageList()">🗑️ Gestionar</button>
         <button class="admin-tab" onclick="switchAdminTab('tabLog', this); renderLogManageList()">📖 Bitácora</button>
         <button class="admin-tab" onclick="switchAdminTab('tabStats', this)">📊 Marcador</button>
         <button class="admin-tab" onclick="switchAdminTab('tabGithub', this)">⚙️ Auto-GitHub</button>
       </div>
 
       <!-- PESTAÑA 1: AÑADIR POKÉMON CON BUSCADOR ROTOMDEX -->
-      <div id="tabAddPoke" class="admin-tab-content" style="display: none;">
+      <div id="tabAddPoke" class="admin-tab-content" style="display: block;">
         <div class="admin-field full">
           <label>🔍 Buscar Pokémon en PokeAPI (ej: charizard, zoroark-hisui, sandslash-alola, toxtricity-low-key)</label>
           <div style="display:flex; gap:6px;">
@@ -1400,9 +1407,9 @@
         </div>
 
         <div class="sprite-preview-bar">
-          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/627.png" alt="Preview">
+          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Preview">
           <div style="flex:1; font-size:0.82rem;">
-            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">✅ Encontrado: Rufflet (ID: 627)</div>
+            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">✏️ Editando: Planeteiro (ID: 4)</div>
             <div id="dexCatalogStatus" style="font-size:0.72rem; color:#94a3b8; margin-top:2px;">⚡ RotomDex lista (920 ataques y 313 habilidades)</div>
             <label style="display:inline-flex; align-items:center; gap:6px; margin-top:4px; cursor:pointer; color:#facc15; font-weight:700;">
               <input type="checkbox" id="isShinyCheck" onchange="updatePreviewSprite()"> ✨ Versión Shiny
@@ -1493,7 +1500,7 @@
       </div>
 
       <!-- PESTAÑA 2: GESTIONAR / ELIMINAR / MOVER POKÉMON -->
-      <div id="tabManage" class="admin-tab-content" style="display: block;">
+      <div id="tabManage" class="admin-tab-content" style="display: none;">
         <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.8rem;">
           Elimina Pokémon o muévelos entre Equipo, PC y Cementerio. Al terminar, pulsa <strong>Guardar cambios en GitHub</strong>.
         </p>
