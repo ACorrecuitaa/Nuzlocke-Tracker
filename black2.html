@@ -1397,4 +1397,400 @@
       <div class="modal-story" id="m-story">✨ ¡Zoroark de Hisui Shiny! Un espectro único en el equipo. Mote por @MousekaBoom3.</div>
     </div>
   </div>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const intro = document.getElementById('pokedexIntro');
+        if (intro) intro.classList.add('opened');
+      }, 450);
+
+      if (typeof initSpanishPokedexData === 'function') {
+        initSpanishPokedexData();
+      }
+    });
+
+    function openTab(tabId, btn) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+
+      const color = btn.dataset.color || '#38bdf8';
+      const label = btn.dataset.label || 'SYS // POKÉDEX ACTIVA';
+
+      const consoleBar = document.getElementById('pokedexConsole');
+      const consoleLed = document.getElementById('consoleLed');
+      const consoleText = document.getElementById('consoleText');
+      if (consoleBar && consoleLed && consoleText) {
+        consoleBar.style.color = color;
+        consoleBar.style.borderColor = color;
+        consoleLed.style.background = color;
+        consoleLed.style.boxShadow = `0 0 8px ${color}`;
+        consoleText.innerText = label;
+      }
+
+      const mainLens = document.querySelector('.lens-big');
+      if (mainLens) mainLens.style.boxShadow = `0 0 18px ${color}`;
+
+      const beam = document.getElementById('scanBeam');
+      if (beam) {
+        beam.style.background = color;
+        beam.style.boxShadow = `0 0 15px 4px ${color}`;
+        beam.classList.remove('scanning');
+        void beam.offsetWidth;
+        beam.classList.add('scanning');
+      }
+    }
+
+    function ensurePokeModalExists() {
+      if (document.getElementById('pokeModal')) return;
+      const modalHtml = `
+        <div id="pokeModal" class="modal-overlay" onclick="closeModal(event)">
+          <div class="modal-box">
+            <button class="modal-close" onclick="closeModal(event, true)">✕</button>
+            <div class="modal-header">
+              <img id="m-img" src="" alt="Sprite">
+              <div>
+                <h3 id="m-name" style="font-size: 1.3rem;">Mote</h3>
+                <div id="m-species" style="color: var(--poke-blue); font-weight: 700; font-size: 0.9rem;">Especie</div>
+                <div id="m-meta" style="color: var(--text-muted); font-size: 0.8rem; margin-top: 2px;">Origen</div>
+              </div>
+            </div>
+            <div class="modal-grid">
+              <div class="modal-stat"><span>Naturaleza</span><strong id="m-nature">-</strong></div>
+              <div class="modal-stat"><span>Habilidad</span><strong id="m-ability">-</strong></div>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Movimientos (pasa el ratón o pulsa)</div>
+            <div class="moves-grid" id="m-moves"></div>
+            <div class="move-inspector" id="m-move-detail"></div>
+            <div class="modal-story" id="m-story">Sin notas adicionales.</div>
+          </div>
+        </div>
+      `;
+      document.body.insertAdjacentHTML('beforeend', modalHtml);
+    }
+
+    const moveDescCache = JSON.parse(localStorage.getItem('r01_move_desc_es') || '{}');
+    const abilDescCache = JSON.parse(localStorage.getItem('r01_abil_desc_es') || '{}');
+
+    async function fetchMoveDescriptionEs(moveId) {
+      if (!moveId) return 'Sin descripción disponible.';
+      if (moveDescCache[moveId]) return moveDescCache[moveId];
+      try {
+        const res = await fetch(`https://pokeapi.co/api/v2/move/${moveId}/`);
+        const data = await res.json();
+        const esFlavors = data.flavor_text_entries.filter(f => f.language.name === 'es');
+        const text = esFlavors.length
+          ? esFlavors[esFlavors.length - 1].flavor_text.replace(/\s+/g, ' ').trim()
+          : 'Sin descripción en español disponible.';
+        moveDescCache[moveId] = text;
+        localStorage.setItem('r01_move_desc_es', JSON.stringify(moveDescCache));
+        return text;
+      } catch {
+        return 'No se pudo cargar la descripción.';
+      }
+    }
+
+    async function fetchAbilityDescriptionEs(abilName) {
+      const clean = normText(abilName);
+      if (abilDescCache[clean]) return abilDescCache[clean];
+
+      let found = (typeof dexAbilities !== 'undefined')
+        ? dexAbilities.find(a => a && typeof a === 'object' && normText(a.n) === clean)
+        : null;
+      let abilId = found?.id;
+
+      if (!abilId) {
+        try {
+          const csv = await fetch('https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/ability_names.csv').then(r => r.text());
+          const abilMap = new Map();
+          csv.split('\n').forEach(line => {
+            const c = line.split(',');
+            if (c[1] === '7' && c[2]) {
+              const name = c[2].trim();
+              abilMap.set(name, { id: c[0], n: name });
+            }
+          });
+          dexAbilities = Array.from(abilMap.values()).sort((a, b) => a.n.localeCompare(b.n, 'es'));
+          localStorage.setItem('r01_rotom_abil_v2', JSON.stringify(dexAbilities));
+          found = dexAbilities.find(a => normText(a.n) === clean);
+          abilId = found?.id;
+        } catch {}
+      }
+
+      if (!abilId) return 'No se encontró descripción oficial para esta habilidad.';
+
+      try {
+        const res = await fetch(`https://pokeapi.co/api/v2/ability/${abilId}/`);
+        const data = await res.json();
+        const esFlavors = data.flavor_text_entries.filter(f => f.language.name === 'es');
+        const text = esFlavors.length
+          ? esFlavors[esFlavors.length - 1].flavor_text.replace(/\s+/g, ' ').trim()
+          : 'Sin descripción en español disponible.';
+        abilDescCache[clean] = text;
+        localStorage.setItem('r01_abil_desc_es', JSON.stringify(abilDescCache));
+        return text;
+      } catch {
+        return 'No se pudo cargar la descripción de la habilidad.';
+      }
+    }
+
+    async function inspectModalAbility(abilName) {
+      let box = document.getElementById('m-ability-detail');
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'm-ability-detail';
+        box.className = 'move-inspector open';
+        box.style.marginTop = '0';
+        box.style.marginBottom = '0.85rem';
+        box.style.borderColor = '#facc15';
+        const grid = document.querySelector('.modal-grid');
+        if (grid) grid.insertAdjacentElement('afterend', box);
+      }
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:0.88rem; color:#facc15;">✨ Habilidad: ${abilName}</strong>
+        </div>
+        <div class="move-inspector-desc" style="margin-top:4px;">⏳ Cargando descripción oficial...</div>
+      `;
+      box.classList.add('open');
+
+      const desc = await fetchAbilityDescriptionEs(abilName);
+      if (box) box.querySelector('.move-inspector-desc').innerText = desc;
+    }
+
+    async function inspectModalMove(pillEl) {
+      document.querySelectorAll('.move-pill').forEach(p => p.classList.remove('selected'));
+      pillEl.classList.add('selected');
+
+      const box = document.getElementById('m-move-detail');
+      if (!box) return;
+
+      const name = pillEl.dataset.mname || '';
+      const id = pillEl.dataset.mid || '';
+      const typeName = pillEl.dataset.mtype || 'Normal';
+      const typeBg = pillEl.dataset.mbg || '#94a3b8';
+      const typeFg = pillEl.dataset.mfg || '#090d16';
+      const dmg = pillEl.dataset.mdmg || '';
+      const pow = pillEl.dataset.mpow || '—';
+      const acc = pillEl.dataset.macc ? `${pillEl.dataset.macc}%` : '—';
+      const pp = pillEl.dataset.mpp || '—';
+
+      box.style.borderColor = typeBg;
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong style="font-size:0.92rem; color:#fff;">${name}</strong>
+          <span class="dex-tag" style="background:${typeBg}; color:${typeFg};">${typeName}</span>
+        </div>
+        <div class="move-inspector-stats">
+          ${dmg ? `<span class="move-stat-chip">${dmg}</span>` : ''}
+          <span class="move-stat-chip">⚔️ Potencia: ${pow}</span>
+          <span class="move-stat-chip">🎯 Precisión: ${acc}</span>
+          <span class="move-stat-chip">🔋 PP: ${pp}</span>
+        </div>
+        <div class="move-inspector-desc" id="m-move-desc-text">⏳ Cargando descripción oficial...</div>
+      `;
+      box.classList.add('open');
+
+      const desc = await fetchMoveDescriptionEs(id);
+      const descEl = document.getElementById('m-move-desc-text');
+      if (descEl) descEl.innerText = desc;
+    }
+
+    document.addEventListener('click', async function(e) {
+      const card = e.target.closest('.poke-card:not(.empty), .grave-card, .pc-card');
+      if (!card) return;
+
+      ensurePokeModalExists();
+
+      if (typeof initSpanishPokedexData === 'function' && !dexCatalogLoaded) {
+        await initSpanishPokedexData();
+      }
+
+      const img = card.querySelector('img')?.src || '';
+      const name = card.querySelector('h3')?.innerText || '';
+      const species = card.querySelector('.poke-species')?.innerText || '';
+      const meta = card.querySelector('.poke-meta')?.innerText || '';
+
+      document.getElementById('m-img').src = img;
+      document.getElementById('m-img').style.filter = card.classList.contains('grave-card') ? 'grayscale(100%)' : 'none';
+      document.getElementById('m-name').innerText = name;
+      document.getElementById('m-species').innerText = species;
+      document.getElementById('m-meta').innerText = meta;
+
+      const rawNature = (card.dataset.nature || 'Desconocida').trim();
+      const natObj = ROTOM_NATURES.find(n => normText(n.name) === normText(rawNature));
+      if (natObj) {
+        document.getElementById('m-nature').innerHTML = natObj.up
+          ? `${natObj.name} <div style="font-size:0.72rem; margin-top:2px;"><span class="stat-up">${natObj.up}</span> / <span class="stat-down">${natObj.down}</span></div>`
+          : `${natObj.name} <div class="stat-neu" style="margin-top:2px;">Neutra</div>`;
+      } else {
+        document.getElementById('m-nature').innerText = rawNature;
+      }
+
+      const rawAbil = (card.dataset.ability || 'Desconocida').trim();
+      const abilEl = document.getElementById('m-ability');
+      const abilStatBox = abilEl.closest('.modal-stat');
+      const oldAbilBox = document.getElementById('m-ability-detail');
+      if (oldAbilBox) oldAbilBox.remove();
+
+      if (rawAbil && rawAbil !== 'Desconocida') {
+        abilEl.innerHTML = `${rawAbil} <span style="font-size:0.72rem; color:var(--poke-blue); font-weight:600;">ℹ️</span>`;
+        if (abilStatBox) {
+          abilStatBox.style.cursor = 'pointer';
+          abilStatBox.onmouseenter = () => inspectModalAbility(rawAbil);
+          abilStatBox.onclick = () => inspectModalAbility(rawAbil);
+        }
+      } else {
+        abilEl.innerText = rawAbil;
+        if (abilStatBox) {
+          abilStatBox.style.cursor = 'default';
+          abilStatBox.onmouseenter = null;
+          abilStatBox.onclick = null;
+        }
+      }
+
+      document.getElementById('m-story').innerText = card.dataset.story || 'Un compañero fiel en esta aventura.';
+
+      const modalBox = document.querySelector('.modal-box');
+      modalBox.style.borderColor = card.classList.contains('shiny') ? '#facc15' : 'var(--poke-blue)';
+      modalBox.style.boxShadow = card.classList.contains('shiny') ? '0 0 28px rgba(250, 204, 21, 0.45)' : '0 10px 30px rgba(0, 0, 0, 0.6)';
+
+      const detailBox = document.getElementById('m-move-detail');
+      if (detailBox) {
+        detailBox.classList.remove('open');
+        detailBox.innerHTML = '';
+      }
+
+      const moves = (card.dataset.moves || 'Placaje, Gruñido, -, -').split(',');
+      document.getElementById('m-moves').innerHTML = moves.map(rawMove => {
+        const mName = rawMove.trim();
+        if (!mName || mName === '-') {
+          return `<div class="move-pill"><span class="move-pill-top" style="color:#64748b;">—</span></div>`;
+        }
+        const cleanSearch = normText(mName.replace(/\.$/, ''));
+        const moveInfo = dexMoves.find(dm => normText(dm.n) === cleanSearch || normText(dm.n).startsWith(cleanSearch));
+        if (moveInfo) {
+          const tp = TYPE_META[moveInfo.t] || TYPE_META['1'];
+          const dmg = DMG_CLASS[moveInfo.d] || '';
+          const pow = moveInfo.p ? ` • ${moveInfo.p}` : '';
+          return `
+            <div class="move-pill"
+                 style="border-color: ${tp.bg}66;"
+                 data-mid="${moveInfo.id || ''}"
+                 data-mname="${mName}"
+                 data-mtype="${tp.name}"
+                 data-mbg="${tp.bg}"
+                 data-mfg="${tp.fg}"
+                 data-mdmg="${dmg}"
+                 data-mpow="${moveInfo.p || '—'}"
+                 data-macc="${moveInfo.a || ''}"
+                 data-mpp="${moveInfo.pp || '—'}"
+                 onmouseenter="inspectModalMove(this)"
+                 onclick="inspectModalMove(this)">
+              <div class="move-pill-top">${mName}</div>
+              <div class="move-pill-meta">
+                <span class="dex-tag" style="background:${tp.bg}; color:${tp.fg};">${tp.name}</span>
+                <span>${dmg}${pow}</span>
+              </div>
+            </div>`;
+        }
+        return `<div class="move-pill"><div class="move-pill-top">${mName}</div></div>`;
+      }).join('');
+
+      document.getElementById('pokeModal').classList.add('open');
+    });
+
+    function closeModal(e, force) {
+      if (force || e.target.id === 'pokeModal') {
+        document.getElementById('pokeModal').classList.remove('open');
+      }
+    }
+
+    let dexMoves = [];
+    let dexAbilities = [];
+    let dexCatalogLoaded = false;
+
+    const ROTOM_NATURES = [
+      { name: 'Activa', up: '+Vel', down: '-Def' }, { name: 'Afable', up: '+At.Esp', down: '-Def' },
+      { name: 'Agitada', up: '+Def', down: '-At.Esp' }, { name: 'Alegre', up: '+Vel', down: '-At.Esp' },
+      { name: 'Alocada', up: '+At.Esp', down: '-Def.Esp' }, { name: 'Amable', up: '+Def.Esp', down: '-Def' },
+      { name: 'Audaz', up: '+Atq', down: '-Vel' }, { name: 'Cauta', up: '+Def.Esp', down: '-At.Esp' },
+      { name: 'Dócil', up: '', down: '' }, { name: 'Firme', up: '+Atq', down: '-At.Esp' },
+      { name: 'Floja', up: '+Def', down: '-Def.Esp' }, { name: 'Fuerte', up: '', down: '' },
+      { name: 'Grosera', up: '+Def.Esp', down: '-Vel' }, { name: 'Huraña', up: '+Atq', down: '-Def' },
+      { name: 'Ingenua', up: '+Vel', down: '-Def.Esp' }, { name: 'Mansa', up: '+At.Esp', down: '-Vel' },
+      { name: 'Miedosa', up: '+Vel', down: '-Atq' }, { name: 'Modesta', up: '+At.Esp', down: '-Atq' },
+      { name: 'Osada', up: '+Def', down: '-Atq' }, { name: 'Pícara', up: '+Atq', down: '-Def.Esp' },
+      { name: 'Plácida', up: '+Def', down: '-Vel' }, { name: 'Rara', up: '', down: '' },
+      { name: 'Serena', up: '+Def.Esp', down: '-Atq' }, { name: 'Seria', up: '', down: '' },
+      { name: 'Tímida', up: '', down: '' }
+    ];
+
+    const TYPE_META = {
+      '1': { name: 'Normal', bg: '#94a3b8', fg: '#090d16' }, '2': { name: 'Lucha', bg: '#dc2626', fg: '#fff' },
+      '3': { name: 'Volador', bg: '#7dd3fc', fg: '#090d16' }, '4': { name: 'Veneno', bg: '#a855f7', fg: '#fff' },
+      '5': { name: 'Tierra', bg: '#d97706', fg: '#fff' }, '6': { name: 'Roca', bg: '#a16207', fg: '#fff' },
+      '7': { name: 'Bicho', bg: '#84cc16', fg: '#090d16' }, '8': { name: 'Fantasma', bg: '#6366f1', fg: '#fff' },
+      '9': { name: 'Acero', bg: '#64748b', fg: '#fff' }, '10': { name: 'Fuego', bg: '#f97316', fg: '#fff' },
+      '11': { name: 'Agua', bg: '#0284c7', fg: '#fff' }, '12': { name: 'Planta', bg: '#22c55e', fg: '#090d16' },
+      '13': { name: 'Eléctrico', bg: '#facc15', fg: '#090d16' }, '14': { name: 'Psíquico', bg: '#ec4899', fg: '#fff' },
+      '15': { name: 'Hielo', bg: '#22d3ee', fg: '#090d16' }, '16': { name: 'Dragón', bg: '#4f46e5', fg: '#fff' },
+      '17': { name: 'Siniestro', bg: '#334155', fg: '#f8fafc' }, '18': { name: 'Hada', bg: '#f472b6', fg: '#090d16' }
+    };
+
+    const DMG_CLASS = { '1': '✨ Estado', '2': '💥 Físico', '3': '🌀 Especial' };
+    const normText = (str) => str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+    async function initSpanishPokedexData() {
+      if (dexCatalogLoaded) return;
+      try {
+        let cachedMoves = JSON.parse(localStorage.getItem('r01_rotom_moves_v3') || 'null');
+        let cachedAbilities = JSON.parse(localStorage.getItem('r01_rotom_abil_v2') || 'null');
+
+        if (!cachedMoves || !cachedAbilities) {
+          const [moveNamesCsv, movesDataCsv, abilNamesCsv] = await Promise.all([
+            fetch('https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/move_names.csv').then(r => r.text()),
+            fetch('https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/moves.csv').then(r => r.text()),
+            fetch('https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/ability_names.csv').then(r => r.text())
+          ]);
+
+          const moveStatsMap = {};
+          movesDataCsv.split('\n').slice(1).forEach(line => {
+            const c = line.split(',');
+            if (c[0]) moveStatsMap[c[0]] = { id: c[0], t: c[3] || '1', p: c[4] || '', pp: c[5] || '', a: c[6] || '', d: c[9] || '1' };
+          });
+
+          const movesMap = new Map();
+          moveNamesCsv.split('\n').forEach(line => {
+            const c = line.split(',');
+            if (c[1] === '7' && c[2]) {
+              const name = c[2].trim();
+              const st = moveStatsMap[c[0]] || { id: c[0], t: '1', p: '', pp: '', a: '', d: '1' };
+              movesMap.set(name, { id: st.id, n: name, t: st.t, p: st.p, pp: st.pp, a: st.a, d: st.d });
+            }
+          });
+
+          const abilMap = new Map();
+          abilNamesCsv.split('\n').forEach(line => {
+            const c = line.split(',');
+            if (c[1] === '7' && c[2]) {
+              const name = c[2].trim();
+              abilMap.set(name, { id: c[0], n: name });
+            }
+          });
+
+          cachedMoves = Array.from(movesMap.values()).sort((a, b) => a.n.localeCompare(b.n, 'es'));
+          cachedAbilities = Array.from(abilMap.values()).sort((a, b) => a.n.localeCompare(b.n, 'es'));
+
+          localStorage.setItem('r01_rotom_moves_v3', JSON.stringify(cachedMoves));
+          localStorage.setItem('r01_rotom_abil_v2', JSON.stringify(cachedAbilities));
+        }
+
+        dexMoves = cachedMoves;
+        dexAbilities = cachedAbilities;
+        dexCatalogLoaded = true;
+      } catch {}
+    }
+  </script>
 </body></html>
