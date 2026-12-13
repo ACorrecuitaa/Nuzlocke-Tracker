@@ -1133,7 +1133,7 @@
       </div>
       <div class="stat-box">
         <div class="stat-label">Medallas</div>
-        <div class="stat-value" id="statBadges">0 / 8</div>
+        <div class="stat-value" id="statBadges">0 / 4</div>
       </div>
       <div class="stat-box">
         <div class="stat-label">Bajas en Combate</div>
@@ -1374,15 +1374,15 @@
       </div>
 
       <div class="admin-tabs">
-        <button class="admin-tab active" onclick="switchAdminTab('tabAddPoke', this)">➕ Pokémon</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabAddPoke', this)">➕ Pokémon</button>
         <button class="admin-tab" onclick="switchAdminTab('tabManage', this); renderManageList()">📋 Lista</button>
         <button class="admin-tab" onclick="switchAdminTab('tabLog', this); renderLogManageList()">📖 Bitácora</button>
-        <button class="admin-tab" onclick="switchAdminTab('tabStats', this)">📊 Marcador</button>
+        <button class="admin-tab active" onclick="switchAdminTab('tabStats', this)">📊 Marcador</button>
         <button class="admin-tab" onclick="switchAdminTab('tabGithub', this)">⚙️ Auto-GitHub</button>
       </div>
 
       <!-- PESTAÑA 1: AÑADIR / EDITAR POKÉMON -->
-      <div id="tabAddPoke" class="admin-tab-content" style="display: block;">
+      <div id="tabAddPoke" class="admin-tab-content" style="display: none;">
         <div class="admin-field full">
           <label>🔍 Buscar Pokémon (en español, inglés o nº Pokédex)</label>
           <div style="display:flex; gap:6px;">
@@ -1549,7 +1549,7 @@
       </div>
 
       <!-- PESTAÑA 4: MARCADOR -->
-      <div id="tabStats" class="admin-tab-content" style="display: none;">
+      <div id="tabStats" class="admin-tab-content" style="display: block;">
         <div class="admin-grid">
           <div class="admin-field full">
             <label>Partida Activa</label>
@@ -1557,7 +1557,7 @@
           </div>
           <div class="admin-field">
             <label>Medallas</label>
-            <input type="text" id="editBadges" value="0 / 8">
+            <input type="text" id="editBadges" value="0 / 4">
           </div>
           <div class="admin-field">
             <label>Bajas en Combate</label>
