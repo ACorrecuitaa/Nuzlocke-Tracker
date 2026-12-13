@@ -1670,6 +1670,58 @@
         return 'No se pudo cargar la descripción.';
       }
     }
+    const abilDescCache = JSON.parse(localStorage.getItem('r01_abil_desc_es') || '{}');
+
+    async function fetchAbilityDescriptionEs(abilName) {
+      const clean = normText(abilName);
+      if (abilDescCache[clean]) return abilDescCache[clean];
+
+      const found = (typeof dexAbilities !== 'undefined')
+        ? dexAbilities.find(a => normText(a.n || a) === clean)
+        : null;
+      const abilId = found?.id;
+      if (!abilId) return 'No se encontró descripción oficial para esta habilidad.';
+
+      try {
+        const res = await fetch(`https://pokeapi.co/api/v2/ability/${abilId}/`);
+        const data = await res.json();
+        const esFlavors = data.flavor_text_entries.filter(f => f.language.name === 'es');
+        const text = esFlavors.length
+          ? esFlavors[esFlavors.length - 1].flavor_text.replace(/\s+/g, ' ').trim()
+          : 'Sin descripción en español disponible.';
+        abilDescCache[clean] = text;
+        localStorage.setItem('r01_abil_desc_es', JSON.stringify(abilDescCache));
+        return text;
+      } catch {
+        return 'No se pudo cargar la descripción de la habilidad.';
+      }
+    }
+
+    async function inspectModalAbility(abilName) {
+      let box = document.getElementById('m-ability-detail');
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'm-ability-detail';
+        box.className = 'move-inspector open';
+        box.style.marginTop = '0';
+        box.style.marginBottom = '0.85rem';
+        box.style.borderColor = '#facc15';
+        const grid = document.querySelector('.modal-grid');
+        if (grid) grid.insertAdjacentElement('afterend', box);
+      }
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:0.88rem; color:#facc15;">✨ Habilidad: ${abilName}</strong>
+        </div>
+        <div class="move-inspector-desc" style="margin-top:4px;">⏳ Cargando descripción oficial...</div>
+      `;
+      box.classList.add('open');
+
+      const desc = await fetchAbilityDescriptionEs(abilName);
+      if (box) {
+        box.querySelector('.move-inspector-desc').innerText = desc;
+      }
+    }
 
     async function inspectModalMove(pillEl) {
       document.querySelectorAll('.move-pill').forEach(p => p.classList.remove('selected'));
@@ -1748,7 +1800,29 @@
         document.getElementById('m-nature').innerText = rawNature;
       }
 
-      document.getElementById('m-ability').innerText = card.dataset.ability || 'Desconocida';
+      const rawAbil = (card.dataset.ability || 'Desconocida').trim();
+      const abilEl = document.getElementById('m-ability');
+      const abilStatBox = abilEl.closest('.modal-stat');
+
+      let oldAbilBox = document.getElementById('m-ability-detail');
+      if (oldAbilBox) oldAbilBox.remove();
+
+      if (rawAbil && rawAbil !== 'Desconocida') {
+        abilEl.innerHTML = `${rawAbil} <span style="font-size:0.72rem; color:var(--poke-blue); font-weight:600;">ℹ️</span>`;
+        if (abilStatBox) {
+          abilStatBox.style.cursor = 'pointer';
+          abilStatBox.title = 'Pulsa o pasa el ratón para ver qué hace';
+          abilStatBox.onmouseenter = () => inspectModalAbility(rawAbil);
+          abilStatBox.onclick = () => inspectModalAbility(rawAbil);
+        }
+      } else {
+        abilEl.innerText = rawAbil;
+        if (abilStatBox) {
+          abilStatBox.style.cursor = 'default';
+          abilStatBox.onmouseenter = null;
+          abilStatBox.onclick = null;
+        }
+      }
       document.getElementById('m-story').innerText = card.dataset.story || 'Un compañero fiel en esta aventura.';
 
       const modalBox = document.querySelector('.modal-box');
@@ -1917,14 +1991,17 @@
             }
           });
 
-          const abilSet = new Set();
+          const abilMap = new Map();
           abilNamesCsv.split('\n').forEach(line => {
             const c = line.split(',');
-            if (c[1] === '7' && c[2]) abilSet.add(c[2].trim());
+            if (c[1] === '7' && c[2]) {
+              const name = c[2].trim();
+              abilMap.set(name, { id: c[0], n: name });
+            }
           });
 
           cachedMoves = Array.from(movesMap.values()).sort((a, b) => a.n.localeCompare(b.n, 'es'));
-          cachedAbilities = Array.from(abilSet).sort((a, b) => a.localeCompare(b, 'es'));
+          cachedAbilities = Array.from(abilMap.values()).sort((a, b) => a.n.localeCompare(b.n, 'es'));
 
           localStorage.setItem('r01_rotom_moves_v3', JSON.stringify(cachedMoves));
           localStorage.setItem('r01_rotom_abil_v2', JSON.stringify(cachedAbilities));
