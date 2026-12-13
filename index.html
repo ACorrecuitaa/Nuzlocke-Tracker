@@ -1075,7 +1075,7 @@
       </div>
       <div class="stat-box">
         <div class="stat-label">Bajas en Combate</div>
-        <div class="stat-value" id="statDeaths">7 🕊️</div>
+        <div class="stat-value" id="statDeaths">13 🕊️</div>
       </div>
     </div>
 
@@ -1399,8 +1399,8 @@
 
       <div class="admin-tabs">
         <button class="admin-tab" onclick="switchAdminTab('tabAddPoke', this)">➕ Añadir</button>
-        <button class="admin-tab active" onclick="switchAdminTab('tabManage', this); renderManageList()">🗑️ Gestionar</button>
-        <button class="admin-tab" onclick="switchAdminTab('tabStats', this)">📊 Marcador</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabManage', this); renderManageList()">🗑️ Gestionar</button>
+        <button class="admin-tab active" onclick="switchAdminTab('tabStats', this)">📊 Marcador</button>
         <button class="admin-tab" onclick="switchAdminTab('tabGithub', this)">⚙️ Auto-GitHub</button>
       </div>
 
@@ -1508,7 +1508,7 @@
       </div>
 
       <!-- PESTAÑA 2: GESTIONAR / ELIMINAR / MOVER POKÉMON -->
-      <div id="tabManage" class="admin-tab-content" style="display: block;">
+      <div id="tabManage" class="admin-tab-content" style="display: none;">
         <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.8rem;">
           Elimina Pokémon o muévelos entre Equipo, PC y Cementerio. Al terminar, pulsa <strong>Guardar cambios en GitHub</strong>.
         </p>
@@ -1520,7 +1520,7 @@
       </div>
 
       <!-- PESTAÑA 3: MARCADOR -->
-      <div id="tabStats" class="admin-tab-content" style="display: none;">
+      <div id="tabStats" class="admin-tab-content" style="display: block;">
         <div class="admin-grid">
           <div class="admin-field full">
             <label>Partida Activa</label>
