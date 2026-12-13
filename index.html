@@ -2269,8 +2269,7 @@
           });
         });
       });
-    }
-    // 4. Sprite destacado en Bitácora (Todos los Entrenadores + Pokémon en español)
+       // 4. Sprite destacado en Bitácora (Todos los Entrenadores + Pokémon en español)
       attachRotomDropdown('logSpriteInput', 'menuLogSprite', (q) => {
         const nq = normText(q);
         if (!nq) return [];
@@ -2307,6 +2306,8 @@
 
         return [...trainers, ...pokes];
       });
+    }
+   
 
     function toggleAdminDrawer(show) {
    document.getElementById('adminDrawer').classList.toggle('open', show);
