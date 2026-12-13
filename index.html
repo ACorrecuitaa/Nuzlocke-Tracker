@@ -1048,7 +1048,7 @@
   <meta property="og:image" content="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/820.png">
   <meta property="og:url" content="https://ruta01.github.io">
   <meta name="twitter:card" content="summary_large_image">
-<style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style></head>
+<style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style></head>
 <body>
 
   <!-- INTRO POKÉDEX -->
@@ -1064,7 +1064,7 @@
   <!-- CABECERA -->
   <header>
     <div class="pokedex-lights">
-      <div class="lens-big" style="box-shadow: rgb(250, 204, 21) 0px 0px 18px;"></div>
+      <div class="lens-big" style="box-shadow: rgb(56, 189, 248) 0px 0px 18px;"></div>
       <div class="dot red"></div>
       <div class="dot yellow"></div>
       <div class="dot green"></div>
@@ -1098,8 +1098,8 @@
     </div>
 
     <!-- CONSOLA DE ESTADO DEL MÓDULO POKÉDEX -->
-    <div class="pokedex-status-bar" id="pokedexConsole" style="color: rgb(250, 204, 21); border-color: rgb(250, 204, 21);">
-      <div><span class="status-pulse" id="consoleLed" style="background: rgb(250, 204, 21); box-shadow: rgb(250, 204, 21) 0px 0px 8px;"></span><span id="consoleText">LOG // ARCHIVO: CRÓNICA DE CAPÍTULOS</span></div>
+    <div class="pokedex-status-bar" id="pokedexConsole" style="color: rgb(56, 189, 248); border-color: rgb(56, 189, 248);">
+      <div><span class="status-pulse" id="consoleLed" style="background: rgb(56, 189, 248); box-shadow: rgb(56, 189, 248) 0px 0px 8px;"></span><span id="consoleText">SYS // MÓDULO: EQUIPO TITULAR Y PC</span></div>
       <div style="opacity: 0.6;">DEX-OS v2.6</div>
     </div>
 
@@ -1113,7 +1113,7 @@
     </nav>
 
     <div class="screen-viewport">
-      <div class="scan-beam scanning" id="scanBeam" style="background: rgb(250, 204, 21); box-shadow: rgb(250, 204, 21) 0px 0px 15px 4px;"></div>
+      <div class="scan-beam scanning" id="scanBeam" style="background: rgb(56, 189, 248); box-shadow: rgb(56, 189, 248) 0px 0px 15px 4px;"></div>
 
       <!-- SECCIÓN 1: EQUIPO ACTUAL -->
       <section id="equipo" class="section active">
@@ -1126,13 +1126,13 @@
           
           
         
-          <div class="poke-card" data-nature="Dócil" data-ability="Menos" data-moves="Absorber, Ataque Arena, Niebla Clara, Finta" data-story="Capturado en Inicial. Mote propuesto por @planeteiro3.">
+          <div class="poke-card" data-nature="Dócil" data-ability="Títere Tóxico" data-moves="Ala Mortífera, Ataque Arena, Niebla Clara, Furia Candente" data-story="Capturado en Inicial. Mote propuesto por @planeteiro3.">
             <div class="sprite-box">
-              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Charmander">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/5.png" alt="Charmeleon">
             </div>
             <div class="poke-info">
               <h3>Planeteiro</h3>
-              <div class="poke-species">Charmander • Nv. 13</div>
+              <div class="poke-species">Charmeleon • Nv. 17</div>
               <div class="poke-meta">Inicial • Por @planeteiro3</div>
             </div>
           </div>
@@ -1159,7 +1159,18 @@
             <h3>ZED</h3>
             <div class="poke-species">Slowpoke-galar • Nv. 16</div>
             <div class="poke-meta">Ruta 2 • Por @CandelRush</div>
-          </div></div></div>
+          </div></div>
+          <div class="poke-card" data-nature="Desconocida" data-ability="Desconocida" data-moves="Placaje, Gruñido, -, -" data-story="Capturado en Ruta desconocida.">
+            <div class="sprite-box">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/5.png" alt="Pokémon">
+            </div>
+            <div class="poke-info">
+              <h3>Pokémon</h3>
+              <div class="poke-species">Pokémon</div>
+              <div class="poke-meta">Ruta desconocida</div>
+            </div>
+          </div>
+</div>
 
         <!-- CAJA DEL PC (RESERVAS) -->
         <div class="pc-header">
@@ -1445,15 +1456,15 @@
       </div>
 
       <div class="admin-tabs">
-        <button class="admin-tab" onclick="switchAdminTab('tabAddPoke', this)">➕ Añadir</button>
+        <button class="admin-tab active" onclick="switchAdminTab('tabAddPoke', this)">➕ Añadir</button>
         <button class="admin-tab" onclick="switchAdminTab('tabManage', this); renderManageList()">🗑️ Gestionar</button>
         <button class="admin-tab" onclick="switchAdminTab('tabLog', this); renderLogManageList()">📖 Bitácora</button>
-        <button class="admin-tab active" onclick="switchAdminTab('tabStats', this)">📊 Marcador</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabStats', this)">📊 Marcador</button>
         <button class="admin-tab" onclick="switchAdminTab('tabGithub', this)">⚙️ Auto-GitHub</button>
       </div>
 
       <!-- PESTAÑA 1: AÑADIR POKÉMON CON BUSCADOR ROTOMDEX -->
-      <div id="tabAddPoke" class="admin-tab-content" style="display: none;">
+      <div id="tabAddPoke" class="admin-tab-content" style="display: block;">
         <div class="admin-field full">
           <label>🔍 Buscar Pokémon en PokeAPI (ej: charizard, zoroark-hisui, sandslash-alola, toxtricity-low-key)</label>
           <div style="display:flex; gap:6px;">
@@ -1463,9 +1474,9 @@
         </div>
 
         <div class="sprite-preview-bar">
-          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10164.png" alt="Preview">
+          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/5.png" alt="Preview">
           <div style="flex:1; font-size:0.82rem;">
-            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">✅ Encontrado: Slowpoke-galar (ID: 10164)</div>
+            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">✅ Encontrado: Charmeleon (ID: 5)</div>
             <div id="dexCatalogStatus" style="font-size:0.72rem; color:#94a3b8; margin-top:2px;">⚡ RotomDex lista (920 ataques y 313 habilidades)</div>
             <label style="display:inline-flex; align-items:center; gap:6px; margin-top:4px; cursor:pointer; color:#facc15; font-weight:700;">
               <input type="checkbox" id="isShinyCheck" onchange="updatePreviewSprite()"> ✨ Versión Shiny
@@ -1514,7 +1525,7 @@
           <div class="admin-field">
             <label>✨ Habilidad (del Pokémon o catálogo)</label>
             <div class="dex-ac-wrap">
-              <input type="text" id="pokeAbility" autocomplete="off" placeholder="⭐ Gula / Ritmo Propio / Regeneración">
+              <input type="text" id="pokeAbility" autocomplete="off" placeholder="⭐ Mar Llamas / Poder Solar">
               <div class="dex-ac-menu" id="menuAbility"></div>
             </div>
           </div>
@@ -1626,7 +1637,7 @@
         </div>
       </div>
       <!-- PESTAÑA 3: MARCADOR -->
-      <div id="tabStats" class="admin-tab-content" style="display: block;">
+      <div id="tabStats" class="admin-tab-content" style="display: none;">
         <div class="admin-grid">
           <div class="admin-field full">
             <label>Partida Activa</label>
