@@ -1137,7 +1137,7 @@
       </div>
       <div class="stat-box">
         <div class="stat-label">Bajas en Combate</div>
-        <div class="stat-value" id="statDeaths">0 🕊️</div>
+        <div class="stat-value" id="statDeaths">2 🕊️</div>
       </div>
     </div>
 
@@ -1168,7 +1168,7 @@
           
 
           <div class="poke-card" data-nature="Cauta" data-ability="Transportarrocas" data-moves="Acróbata, Onda Vacío, Garra Metal, Rugido" data-story="Capturado en Ruta 2. Mote propuesto por @CandelRush."><div class="sprite-box"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10164.png" alt="Slowpoke-galar"></div><div class="poke-info"><h3>ZED</h3><div class="poke-species">Slowpoke-galar • Nv. 18</div><div class="poke-meta">Ruta 2 • Por @CandelRush</div></div></div>
-        </div>
+        <div class="poke-card" data-nature="Audaz" data-ability="Ventosas" data-moves="Impactrueno, Rodar, Excavar, Dragoaliento" data-story="Capturado en Cueva Sotobosque. Mote propuesto por @venuslmao0."><div class="sprite-box"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/633.png" alt="Deino"></div><div class="poke-info"><h3>Pirulín</h3><div class="poke-species">Deino • Nv. 18</div><div class="poke-meta">Cueva Sotobosque • Por @venuslmao0</div></div></div></div>
 
         <!-- CAJA DEL PC (RESERVAS) -->
         <div class="pc-header">
@@ -1333,26 +1333,66 @@
 
   <!-- VENTANA EMERGENTE DE FICHA POKÉMON -->
   <div id="pokeModal" class="modal-overlay" onclick="closeModal(event)">
-    <div class="modal-box">
+    <div class="modal-box" style="border-color: var(--poke-blue); box-shadow: rgba(0, 0, 0, 0.6) 0px 10px 30px;">
       <button class="modal-close" onclick="closeModal(event, true)">✕</button>
       <div class="modal-header">
-        <img id="m-img" src="" alt="Sprite">
+        <img id="m-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/5.png" alt="Sprite" style="filter: none;">
         <div>
-          <h3 id="m-name" style="font-size: 1.3rem;">Mote</h3>
-          <div id="m-species" style="color: var(--poke-blue); font-weight: 700; font-size: 0.9rem;">Especie</div>
-          <div id="m-meta" style="color: var(--text-muted); font-size: 0.8rem; margin-top: 2px;">Origen</div>
+          <h3 id="m-name" style="font-size: 1.3rem;">Planeteiro</h3>
+          <div id="m-species" style="color: var(--poke-blue); font-weight: 700; font-size: 0.9rem;">Charmeleon • Nv. 18</div>
+          <div id="m-meta" style="color: var(--text-muted); font-size: 0.8rem; margin-top: 2px;">Inicial • Por @planeteiro3</div>
         </div>
       </div>
 
       <div class="modal-grid">
-        <div class="modal-stat"><span>Naturaleza</span><strong id="m-nature">-</strong></div>
-        <div class="modal-stat"><span>Habilidad</span><strong id="m-ability">-</strong></div>
-      </div>
+        <div class="modal-stat"><span>Naturaleza</span><strong id="m-nature">Dócil <div class="stat-neu" style="margin-top:2px;">Neutra</div></strong></div>
+        <div class="modal-stat" style="cursor: pointer;"><span>Habilidad</span><strong id="m-ability">Títere Tóxico <span style="font-size:0.72rem; color:var(--poke-blue); font-weight:600;">ℹ️</span></strong></div>
+      </div><div id="m-ability-detail" class="move-inspector open" style="margin-top: 0px; margin-bottom: 0.85rem; border-color: rgb(250, 204, 21);"><strong style="font-size:0.88rem; color:#facc15;">✨ Habilidad: Títere Tóxico</strong><div class="move-inspector-desc" style="margin-top:4px;">Los rivales que Pecharunt envenene con sus movimientos también sufrirán confusión.</div></div>
 
       <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Movimientos</div>
-      <div class="moves-grid" id="m-moves"></div>
-      <div class="move-inspector" id="m-move-detail"></div>
-      <div class="modal-story" id="m-story">Sin notas adicionales.</div>
+      <div class="moves-grid" id="m-moves">
+            <div class="move-pill" style="border-color: #7dd3fc66;" data-mid="613" data-mname="Ala Mortífera" data-mtype="Volador" data-mbg="#7dd3fc" data-mfg="#090d16" data-mdmg="🌀 Especial" data-mpow="80" data-macc="100" data-mpp="10" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+              <div class="move-pill-top">Ala Mortífera</div>
+              <div class="move-pill-meta">
+                <span class="dex-tag" style="background:#7dd3fc; color:#090d16;">Volador</span>
+                <span>🌀 Especial • 80</span>
+              </div>
+            </div>
+            <div class="move-pill" style="border-color: #d9770666;" data-mid="28" data-mname="Ataque Arena" data-mtype="Tierra" data-mbg="#d97706" data-mfg="#fff" data-mdmg="✨ Estado" data-mpow="—" data-macc="100" data-mpp="15" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+              <div class="move-pill-top">Ataque Arena</div>
+              <div class="move-pill-meta">
+                <span class="dex-tag" style="background:#d97706; color:#fff;">Tierra</span>
+                <span>✨ Estado</span>
+              </div>
+            </div>
+            <div class="move-pill" style="border-color: #a855f766;" data-mid="499" data-mname="Niebla Clara" data-mtype="Veneno" data-mbg="#a855f7" data-mfg="#fff" data-mdmg="🌀 Especial" data-mpow="50" data-macc="" data-mpp="15" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+              <div class="move-pill-top">Niebla Clara</div>
+              <div class="move-pill-meta">
+                <span class="dex-tag" style="background:#a855f7; color:#fff;">Veneno</span>
+                <span>🌀 Especial • 50</span>
+              </div>
+            </div>
+            <div class="move-pill selected" style="border-color: #33415566;" data-mid="822" data-mname="Furia Candente" data-mtype="Siniestro" data-mbg="#334155" data-mfg="#f8fafc" data-mdmg="🌀 Especial" data-mpow="90" data-macc="100" data-mpp="10" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+              <div class="move-pill-top">Furia Candente</div>
+              <div class="move-pill-meta">
+                <span class="dex-tag" style="background:#334155; color:#f8fafc;">Siniestro</span>
+                <span>🌀 Especial • 90</span>
+              </div>
+            </div></div>
+      <div class="move-inspector open" id="m-move-detail" style="border-color: rgb(51, 65, 85);">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong style="font-size:0.92rem; color:#fff;">Furia Candente</strong>
+          <span class="dex-tag" style="background:#334155; color:#f8fafc;">Siniestro</span>
+        </div>
+        <div class="move-inspector-stats">
+          <span class="move-stat-chip">🌀 Especial</span>
+          <span class="move-stat-chip">⚔️ Potencia: 90</span>
+          <span class="move-stat-chip">🎯 Precisión: 100%</span>
+          <span class="move-stat-chip">🔋 PP: 10</span>
+        </div>
+        <div class="move-inspector-desc" id="m-move-desc-text">El usuario convierte su ira en un aura flamígera para lanzar su ataque. Puede amedrentar al objetivo.</div>
+      </div>
+      <div class="modal-story" id="m-story">Capturado en Inicial. Mote propuesto por @planeteiro3.</div>
     </div>
   </div>
 
@@ -1374,15 +1414,15 @@
       </div>
 
       <div class="admin-tabs">
-        <button class="admin-tab" onclick="switchAdminTab('tabAddPoke', this)">➕ Pokémon</button>
+        <button class="admin-tab active" onclick="switchAdminTab('tabAddPoke', this)">➕ Pokémon</button>
         <button class="admin-tab" onclick="switchAdminTab('tabManage', this); renderManageList()">📋 Lista</button>
         <button class="admin-tab" onclick="switchAdminTab('tabLog', this); renderLogManageList()">📖 Bitácora</button>
-        <button class="admin-tab active" onclick="switchAdminTab('tabStats', this)">📊 Marcador</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabStats', this)">📊 Marcador</button>
         <button class="admin-tab" onclick="switchAdminTab('tabGithub', this)">⚙️ Auto-GitHub</button>
       </div>
 
       <!-- PESTAÑA 1: AÑADIR / EDITAR POKÉMON -->
-      <div id="tabAddPoke" class="admin-tab-content" style="display: none;">
+      <div id="tabAddPoke" class="admin-tab-content" style="display: block;">
         <div class="admin-field full">
           <label>🔍 Buscar Pokémon (en español, inglés o nº Pokédex)</label>
           <div style="display:flex; gap:6px;">
@@ -1392,9 +1432,9 @@
         </div>
 
         <div class="sprite-preview-bar">
-          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10164.png" alt="Preview">
+          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/633.png" alt="Preview">
           <div style="flex:1; font-size:0.82rem;">
-            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">✏️ Editando: ZED (ID: 10164)</div>
+            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">✅ Encontrado: Deino (ID: 633)</div>
             <div id="dexCatalogStatus" style="font-size:0.72rem; color:#94a3b8; margin-top:2px;">⚡ RotomDex lista (920 ataques y 313 habilidades)</div>
             <label style="display:inline-flex; align-items:center; gap:6px; margin-top:4px; cursor:pointer; color:#facc15; font-weight:700;">
               <input type="checkbox" id="isShinyCheck" onchange="updatePreviewSprite()"> ✨ Versión Shiny
@@ -1549,7 +1589,7 @@
       </div>
 
       <!-- PESTAÑA 4: MARCADOR -->
-      <div id="tabStats" class="admin-tab-content" style="display: block;">
+      <div id="tabStats" class="admin-tab-content" style="display: none;">
         <div class="admin-grid">
           <div class="admin-field full">
             <label>Partida Activa</label>
@@ -1561,7 +1601,7 @@
           </div>
           <div class="admin-field">
             <label>Bajas en Combate</label>
-            <input type="text" id="editDeaths" value="0 🕊️">
+            <input type="text" id="editDeaths" value="2 🕊️">
           </div>
         </div>
         <div style="display:flex; gap:8px; margin-top:1rem;">
