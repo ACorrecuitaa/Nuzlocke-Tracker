@@ -1676,10 +1676,31 @@
       const clean = normText(abilName);
       if (abilDescCache[clean]) return abilDescCache[clean];
 
-      const found = (typeof dexAbilities !== 'undefined')
-        ? dexAbilities.find(a => normText(a.n || a) === clean)
+      let found = (typeof dexAbilities !== 'undefined')
+        ? dexAbilities.find(a => a && typeof a === 'object' && normText(a.n) === clean)
         : null;
-      const abilId = found?.id;
+      let abilId = found?.id;
+
+      // Si la caché antigua no tenía IDs, los descargamos y actualizamos automáticamente
+      if (!abilId) {
+        try {
+          const csv = await fetch('https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/ability_names.csv').then(r => r.text());
+          const abilMap = new Map();
+          csv.split('\n').forEach(line => {
+            const c = line.split(',');
+            if (c[1] === '7' && c[2]) {
+              const name = c[2].trim();
+              abilMap.set(name, { id: c[0], n: name });
+            }
+          });
+          dexAbilities = Array.from(abilMap.values()).sort((a, b) => a.n.localeCompare(b.n, 'es'));
+          localStorage.setItem('r01_rotom_abil_v2', JSON.stringify(dexAbilities));
+
+          found = dexAbilities.find(a => normText(a.n) === clean);
+          abilId = found?.id;
+        } catch {}
+      }
+
       if (!abilId) return 'No se encontró descripción oficial para esta habilidad.';
 
       try {
