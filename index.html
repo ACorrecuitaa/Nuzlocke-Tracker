@@ -679,13 +679,23 @@
       100% { transform: scale(1); filter: brightness(1); }
     }
 
-    .pokedex-intro.opened .flap-top {
-      transform: translateY(-115%);
-    }
+    .pokedex-intro.opened .flap-top,
+ .flap-top {
+   animation: openFlapTop 0.85s cubic-bezier(0.77, 0, 0.175, 1) 0.45s forwards;
+ }
 
-    .pokedex-intro.opened .flap-bottom {
-      transform: translateY(105%);
-    }
+ .pokedex-intro.opened .flap-bottom,
+ .flap-bottom {
+   animation: openFlapBottom 0.85s cubic-bezier(0.77, 0, 0.175, 1) 0.45s forwards;
+ }
+
+ @keyframes openFlapTop {
+   to { transform: translateY(-115%); }
+ }
+
+ @keyframes openFlapBottom {
+   to { transform: translateY(105%); }
+ }
 
     /* REGLAS */
     .rules-list {
