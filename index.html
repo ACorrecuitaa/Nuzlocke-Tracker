@@ -1036,7 +1036,7 @@
   <meta property="og:image" content="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/820.png">
   <meta property="og:url" content="https://ruta01.github.io">
   <meta name="twitter:card" content="summary_large_image">
-<style></style><style></style><style></style></head>
+<style></style><style></style><style></style><style></style></head>
 <body>
 
   <!-- INTRO POKÉDEX -->
@@ -1157,18 +1157,18 @@
             </div>
           </div>
 
-          <div class="poke-card" data-nature="Fuerte" data-ability="Fuerza Mental" data-moves="Chupavidas, Veneno X, Mordisco, Acróbata" data-story="Capturado en Cloacas Porcelana. Mote propuesto por @SoyKanito.">
+          
+
+        <div class="poke-card" data-nature="Amable" data-ability="Capa Tóxica" data-moves="Carga Tóxica, Tormenta de Arena, Barrera Espinosa, Joya de Luz" data-story="Capturado en Cueva Electrorroca. Mote propuesto por @GraziLisa_686.">
             <div class="sprite-box">
-              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/169.png" alt="Crobat">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/970.png" alt="Glimmora">
             </div>
             <div class="poke-info">
-              <h3>Kanito</h3>
-              <div class="poke-species">Crobat • Nv. 39</div>
-              <div class="poke-meta">Cloacas Porcelana • Por @SoyKanito</div>
+              <h3>Grazilisa</h3>
+              <div class="poke-species">Glimmora • Nv. 39</div>
+              <div class="poke-meta">Cueva Electrorroca • Por @GraziLisa_686</div>
             </div>
-          </div>
-
-        </div>
+          </div></div>
 
         <!-- CAJA DEL PC (RESERVAS) -->
         <div class="pc-header">
@@ -1227,13 +1227,12 @@
             <div class="poke-meta">Ciudad Fayenza (Evento)</div>
           </div>
 
-          <div class="pc-card" data-nature="Amable" data-ability="Capa Tóxica" data-moves="Carga Tóxica, Tormenta de Arena, Autodestrucción, Avalancha" data-story="Capturado en Cueva Electrorroca. Mote propuesto por @GraziLisa_686.">
-            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/969.png" alt="Glimmet">
-            <h3>Grazilisa</h3>
-            <div class="poke-species">Glimmet • Nv. 33</div>
-            <div class="poke-meta">Cueva Electrorroca</div>
-          </div>
-</div>
+          
+<div data-nature="Fuerte" data-ability="Fuerza Mental" data-moves="Chupavidas, Veneno X, Mordisco, Acróbata" data-story="Capturado en Cloacas Porcelana. Mote propuesto por @SoyKanito." data-orig-route="Cloacas Porcelana" class="pc-card">
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/169.png" alt="Crobat • Nv. 39">
+          <h3>Kanito</h3>
+          <div class="poke-species">Crobat • Nv. 39</div>
+          <div class="poke-meta">Cloacas Porcelana</div></div></div>
       </section>
 
       <!-- SECCIÓN 2: BITÁCORA DE CAPÍTULOS -->
@@ -1360,47 +1359,59 @@
 
   <!-- VENTANA EMERGENTE DE FICHA POKÉMON -->
   <div id="pokeModal" class="modal-overlay" onclick="closeModal(event)">
-    <div class="modal-box" style="border-color: var(--poke-blue); box-shadow: rgba(0, 0, 0, 0.6) 0px 10px 30px;">
+    <div class="modal-box" style="border-color: rgb(250, 204, 21); box-shadow: rgba(250, 204, 21, 0.45) 0px 0px 28px;">
       <button class="modal-close" onclick="closeModal(event, true)">✕</button>
       <div class="modal-header">
-        <img id="m-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/503.png" alt="Sprite" style="filter: grayscale(100%);">
+        <img id="m-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10239.png" alt="Sprite" style="filter: none;">
         <div>
-          <h3 id="m-name" style="font-size: 1.3rem;">LA Concha</h3>
-          <div id="m-species" style="color: var(--poke-blue); font-weight: 700; font-size: 0.9rem;">Samurott • Nv. 38</div>
-          <div id="m-meta" style="color: var(--text-muted); font-size: 0.8rem; margin-top: 2px;">Mega Excadrill de Yakon</div>
+          <h3 id="m-name" style="font-size: 1.3rem;">Turles ✨</h3>
+          <div id="m-species" style="color: var(--poke-blue); font-weight: 700; font-size: 0.9rem;">Zoroark (Hisui) • Nv. 40</div>
+          <div id="m-meta" style="color: var(--text-muted); font-size: 0.8rem; margin-top: 2px;">Ciudad Fayenza (Evento) • Por @MousekaBoom3</div>
         </div>
       </div>
 
       <div class="modal-grid">
-        <div class="modal-stat"><span>Naturaleza</span><strong id="m-nature">Pícara <div style="font-size:0.72rem; margin-top:2px;"><span class="stat-up">+Atq</span> / <span class="stat-down">-Def.Esp</span></div></strong></div>
-        <div class="modal-stat" title="Pulsa o pasa el ratón para ver qué hace" style="cursor: pointer;"><span>Habilidad</span><strong id="m-ability">Torrente <span style="font-size:0.72rem; color:var(--poke-blue); font-weight:600;">ℹ️</span></strong></div>
+        <div class="modal-stat"><span>Naturaleza</span><strong id="m-nature">Miedosa <div style="font-size:0.72rem; margin-top:2px;"><span class="stat-up">+Vel</span> / <span class="stat-down">-Atq</span></div></strong></div>
+        <div class="modal-stat" title="Pulsa o pasa el ratón para ver qué hace" style="cursor: pointer;"><span>Habilidad</span><strong id="m-ability">Ilusión <span style="font-size:0.72rem; color:var(--poke-blue); font-weight:600;">ℹ️</span></strong></div>
+      </div><div id="m-ability-detail" class="move-inspector open" style="margin-top: 0px; margin-bottom: 0.85rem; border-color: rgb(250, 204, 21);">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:0.88rem; color:#facc15;">✨ Habilidad: Ilusión</strong>
+        </div>
+        <div class="move-inspector-desc" style="margin-top:4px;">Adopta el aspecto del último Pokémon del equipo al entrar en combate para desconcertar al rival.</div>
       </div>
 
       <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Movimientos</div>
       <div class="moves-grid" id="m-moves">
-            <div class="move-pill" style="border-color: #94a3b866;" data-mid="163" data-mname="Cuchillada" data-mtype="Normal" data-mbg="#94a3b8" data-mfg="#090d16" data-mdmg="💥 Físico" data-mpow="70" data-macc="100" data-mpp="20" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
-              <div class="move-pill-top">Cuchillada</div>
+            <div class="move-pill" style="border-color: #84cc1666;" data-mid="369" data-mname="Ida y Vuelta" data-mtype="Bicho" data-mbg="#84cc16" data-mfg="#090d16" data-mdmg="💥 Físico" data-mpow="70" data-macc="100" data-mpp="20" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+              <div class="move-pill-top">Ida y Vuelta</div>
               <div class="move-pill-meta">
-                <span class="dex-tag" style="background:#94a3b8; color:#090d16;">Normal</span>
+                <span class="dex-tag" style="background:#84cc16; color:#090d16;">Bicho</span>
                 <span>💥 Físico • 70</span>
               </div>
-            </div><div class="move-pill"><div class="move-pill-top">Aqua Jet</div></div>
-            <div class="move-pill" style="border-color: #dc262666;" data-mid="279" data-mname="Desquite" data-mtype="Lucha" data-mbg="#dc2626" data-mfg="#fff" data-mdmg="💥 Físico" data-mpow="60" data-macc="100" data-mpp="10" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
-              <div class="move-pill-top">Desquite</div>
+            </div>
+            <div class="move-pill" style="border-color: #33415566;" data-mid="282" data-mname="Desarme" data-mtype="Siniestro" data-mbg="#334155" data-mfg="#f8fafc" data-mdmg="💥 Físico" data-mpow="65" data-macc="100" data-mpp="20" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+              <div class="move-pill-top">Desarme</div>
               <div class="move-pill-meta">
-                <span class="dex-tag" style="background:#dc2626; color:#fff;">Lucha</span>
-                <span>💥 Físico • 60</span>
+                <span class="dex-tag" style="background:#334155; color:#f8fafc;">Siniestro</span>
+                <span>💥 Físico • 65</span>
               </div>
             </div>
-            <div class="move-pill" style="border-color: #0284c766;" data-mid="401" data-mname="Acua Cola" data-mtype="Agua" data-mbg="#0284c7" data-mfg="#fff" data-mdmg="💥 Físico" data-mpow="90" data-macc="90" data-mpp="10" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
-              <div class="move-pill-top">Acua Cola</div>
+            <div class="move-pill" style="border-color: #6366f166;" data-mid="247" data-mname="Bola Sombra" data-mtype="Fantasma" data-mbg="#6366f1" data-mfg="#fff" data-mdmg="🌀 Especial" data-mpow="80" data-macc="100" data-mpp="15" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+              <div class="move-pill-top">Bola Sombra</div>
               <div class="move-pill-meta">
-                <span class="dex-tag" style="background:#0284c7; color:#fff;">Agua</span>
-                <span>💥 Físico • 90</span>
+                <span class="dex-tag" style="background:#6366f1; color:#fff;">Fantasma</span>
+                <span>🌀 Especial • 80</span>
+              </div>
+            </div>
+            <div class="move-pill" style="border-color: #ec489966;" data-mid="97" data-mname="Agilidad" data-mtype="Psíquico" data-mbg="#ec4899" data-mfg="#fff" data-mdmg="✨ Estado" data-mpow="—" data-macc="" data-mpp="30" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+              <div class="move-pill-top">Agilidad</div>
+              <div class="move-pill-meta">
+                <span class="dex-tag" style="background:#ec4899; color:#fff;">Psíquico</span>
+                <span>✨ Estado</span>
               </div>
             </div></div>
 <div class="move-inspector" id="m-move-detail" style="border-color: rgb(51, 65, 85);"></div>
-      <div class="modal-story" id="m-story">Caído en combate (Mega Excadrill de Yakon). Mote propuesto por @Ruta01_.</div>
+      <div class="modal-story" id="m-story">✨ ¡Zoroark de Hisui Shiny! Un espectro único en el equipo. Mote por @MousekaBoom3.</div>
     </div>
   </div>
 
@@ -1434,9 +1445,9 @@
         </div>
 
         <div class="sprite-preview-bar">
-          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/169.png" alt="Preview">
+          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/970.png" alt="Preview">
           <div style="flex:1; font-size:0.82rem;">
-            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">✏️ Editando: Kanito (ID: 169)</div>
+            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">✅ Encontrado: Glimmora (ID: 970)</div>
             <div id="dexCatalogStatus" style="font-size:0.72rem; color:#94a3b8; margin-top:2px;">⚡ RotomDex lista (920 ataques y 313 habilidades)</div>
             <label style="display:inline-flex; align-items:center; gap:6px; margin-top:4px; cursor:pointer; color:#facc15; font-weight:700;">
               <input type="checkbox" id="isShinyCheck" onchange="updatePreviewSprite()"> ✨ Versión Shiny
@@ -1485,7 +1496,7 @@
           <div class="admin-field">
             <label>✨ Habilidad (del Pokémon o catálogo)</label>
             <div class="dex-ac-wrap">
-              <input type="text" id="pokeAbility" autocomplete="off" placeholder="Pulsa o escribe...">
+              <input type="text" id="pokeAbility" autocomplete="off" placeholder="⭐ Capa Tóxica / Corrosión">
               <div class="dex-ac-menu" id="menuAbility"></div>
             </div>
           </div>
