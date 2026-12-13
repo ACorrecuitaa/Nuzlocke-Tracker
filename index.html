@@ -1107,7 +1107,7 @@
   <!-- CABECERA -->
   <header>
     <div class="pokedex-lights">
-      <div class="lens-big" style="box-shadow: rgb(250, 204, 21) 0px 0px 18px;"></div>
+      <div class="lens-big" style="box-shadow: rgb(56, 189, 248) 0px 0px 18px;"></div>
       <div class="dot red"></div>
       <div class="dot yellow"></div>
       <div class="dot green"></div>
@@ -1142,8 +1142,8 @@
     </div>
 
     <!-- CONSOLA DE ESTADO DEL MÓDULO POKÉDEX -->
-    <div class="pokedex-status-bar" id="pokedexConsole" style="color: rgb(250, 204, 21); border-color: rgb(250, 204, 21);">
-      <div><span class="status-pulse" id="consoleLed" style="background: rgb(250, 204, 21); box-shadow: rgb(250, 204, 21) 0px 0px 8px;"></span><span id="consoleText">LOG // ARCHIVO: CRÓNICA DE CAPÍTULOS</span></div>
+    <div class="pokedex-status-bar" id="pokedexConsole" style="color: rgb(56, 189, 248); border-color: rgb(56, 189, 248);">
+      <div><span class="status-pulse" id="consoleLed" style="background: rgb(56, 189, 248); box-shadow: rgb(56, 189, 248) 0px 0px 8px;"></span><span id="consoleText">SYS // MÓDULO: EQUIPO TITULAR Y PC</span></div>
       <div style="opacity: 0.6;">DEX-OS v2.6</div>
     </div>
 
@@ -1157,7 +1157,7 @@
     </nav>
 
     <div class="screen-viewport">
-      <div class="scan-beam scanning" id="scanBeam" style="background: rgb(250, 204, 21); box-shadow: rgb(250, 204, 21) 0px 0px 15px 4px;"></div>
+      <div class="scan-beam scanning" id="scanBeam" style="background: rgb(56, 189, 248); box-shadow: rgb(56, 189, 248) 0px 0px 15px 4px;"></div>
 
       <!-- SECCIÓN 1: EQUIPO ACTUAL -->
       <section id="equipo" class="section active">
@@ -1168,7 +1168,7 @@
           
 
           <div class="poke-card" data-nature="Cauta" data-ability="Transportarrocas" data-moves="Acróbata, Onda Vacío, Garra Metal, Rugido" data-story="Capturado en Ruta 2. Mote propuesto por @CandelRush."><div class="sprite-box"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10164.png" alt="Slowpoke-galar"></div><div class="poke-info"><h3>ZED</h3><div class="poke-species">Slowpoke-galar • Nv. 18</div><div class="poke-meta">Ruta 2 • Por @CandelRush</div></div></div>
-        <div class="poke-card" data-nature="Audaz" data-ability="Ventosas" data-moves="Impactrueno, Rodar, Excavar, Dragoaliento" data-story="Capturado en Cueva Sotobosque. Mote propuesto por @venuslmao0."><div class="sprite-box"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/633.png" alt="Deino"></div><div class="poke-info"><h3>Pirulín</h3><div class="poke-species">Deino • Nv. 18</div><div class="poke-meta">Cueva Sotobosque • Por @venuslmao0</div></div></div><div class="poke-card" data-nature="Firme" data-ability="Flaqueza" data-moves="Última Palabra, Tierra Viva, Espabila, Lariat Oscuro" data-story="Capturado en Ruta 3. Mote propuesto por @4530Roberto."><div class="sprite-box"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/126.png" alt="Magmar"></div><div class="poke-info"><h3>Belial</h3><div class="poke-species">Magmar • Nv. 18</div><div class="poke-meta">Ruta 3 • Por @4530Roberto</div></div></div></div>
+        <div class="poke-card" data-nature="Audaz" data-ability="Ventosas" data-moves="Impactrueno, Rodar, Excavar, Dragoaliento" data-story="Capturado en Cueva Sotobosque. Mote propuesto por @venuslmao0."><div class="sprite-box"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/633.png" alt="Deino"></div><div class="poke-info"><h3>Pirulín</h3><div class="poke-species">Deino • Nv. 18</div><div class="poke-meta">Cueva Sotobosque • Por @venuslmao0</div></div></div><div class="poke-card" data-nature="Firme" data-ability="Flaqueza" data-moves="Última Palabra, Tierra Viva, Espabila, Lariat Oscuro" data-story="Capturado en Ruta 3. Mote propuesto por @4530Roberto."><div class="sprite-box"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/126.png" alt="Magmar"></div><div class="poke-info"><h3>Belial</h3><div class="poke-species">Magmar • Nv. 18</div><div class="poke-meta">Ruta 3 • Por @4530Roberto</div></div></div><div class="poke-card" data-nature="Miedosa" data-ability="Paleosíntesis" data-moves="Sustituto, Cura Selvática, Tajo Metralla, Puntada Sombría" data-story="Capturado en Jardines de Melemele. Mote propuesto por @SoyKanito."><div class="sprite-box"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/27.png" alt="Sandshrew"></div><div class="poke-info"><h3>Kanito</h3><div class="poke-species">Sandshrew • Nv. 18</div><div class="poke-meta">Jardines de Melemele • Por @SoyKanito</div></div></div></div>
 
         <!-- CAJA DEL PC (RESERVAS) -->
         <div class="pc-header">
@@ -1486,15 +1486,15 @@
       </div>
 
       <div class="admin-tabs">
-        <button class="admin-tab" onclick="switchAdminTab('tabAddPoke', this)">➕ Pokémon</button>
+        <button class="admin-tab active" onclick="switchAdminTab('tabAddPoke', this)">➕ Pokémon</button>
         <button class="admin-tab" onclick="switchAdminTab('tabManage', this); renderManageList()">📋 Lista</button>
-        <button class="admin-tab active" onclick="switchAdminTab('tabLog', this); renderLogManageList()">📖 Bitácora</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabLog', this); renderLogManageList()">📖 Bitácora</button>
         <button class="admin-tab" onclick="switchAdminTab('tabStats', this)">📊 Marcador</button>
         <button class="admin-tab" onclick="switchAdminTab('tabGithub', this)">⚙️ Auto-GitHub</button>
       </div>
 
       <!-- PESTAÑA 1: AÑADIR / EDITAR POKÉMON -->
-      <div id="tabAddPoke" class="admin-tab-content" style="display: none;">
+      <div id="tabAddPoke" class="admin-tab-content" style="display: block;">
         <div class="admin-field full">
           <label>🔍 Buscar Pokémon (en español, inglés o nº Pokédex)</label>
           <div style="display:flex; gap:6px;">
@@ -1504,9 +1504,9 @@
         </div>
 
         <div class="sprite-preview-bar">
-          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/126.png" alt="Preview">
+          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/27.png" alt="Preview">
           <div style="flex:1; font-size:0.82rem;">
-            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">✅ Encontrado: Magmar (ID: 126)</div>
+            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">✅ Encontrado: Sandshrew (ID: 27)</div>
             <div id="dexCatalogStatus" style="font-size:0.72rem; color:#94a3b8; margin-top:2px;">⚡ RotomDex lista (920 ataques y 313 habilidades)</div>
             <label style="display:inline-flex; align-items:center; gap:6px; margin-top:4px; cursor:pointer; color:#facc15; font-weight:700;">
               <input type="checkbox" id="isShinyCheck" onchange="updatePreviewSprite()"> ✨ Versión Shiny
@@ -1555,7 +1555,7 @@
           <div class="admin-field">
             <label>✨ Habilidad</label>
             <div class="dex-ac-wrap">
-              <input type="text" id="pokeAbility" autocomplete="off" placeholder="⭐ Cuerpo Llama / Espíritu Vital">
+              <input type="text" id="pokeAbility" autocomplete="off" placeholder="⭐ Velo Arena / Ímpetu Arena">
               <div class="dex-ac-menu" id="menuAbility"></div>
             </div>
           </div>
@@ -1602,7 +1602,7 @@
       </div>
 
       <!-- PESTAÑA 3: BITÁCORA -->
-      <div id="tabLog" class="admin-tab-content" style="display: block;">
+      <div id="tabLog" class="admin-tab-content" style="display: none;">
         <div class="admin-grid">
           <div class="admin-field full">
             <label>Título del Capítulo</label>
