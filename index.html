@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
+<html lang="es"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ACorrecuita | Archivo Oficial de Nuzlockes</title>
@@ -1093,7 +1092,7 @@
   <meta property="og:url" content="https://ruta01.github.io">
   <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body class="">
 
   <!-- INTRO POKÉDEX -->
   <div id="pokedexIntro" class="pokedex-intro">
@@ -1164,16 +1163,7 @@
       <section id="equipo" class="section active">
         <h2 class="section-title">Equipo Titular (Máx. 6)</h2>
         <div class="team-grid" id="teamGrid">
-          <div class="poke-card" data-nature="Dócil" data-ability="Menos" data-moves="Absorber, Ataque Arena, Niebla Clara, Finta" data-story="Capturado en Inicial. Mote propuesto por @planeteiro3.">
-            <div class="sprite-box">
-              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Charmander">
-            </div>
-            <div class="poke-info">
-              <h3>Planeteiro</h3>
-              <div class="poke-species">Charmander • Nv. 13</div>
-              <div class="poke-meta">Inicial • Por @planeteiro3</div>
-            </div>
-          </div>
+          <div class="poke-card" data-nature="Dócil" data-ability="Títere Tóxico" data-moves="Ala Mortífera, Ataque Arena, Niebla Clara, Furia Candente" data-story="Capturado en Inicial. Mote propuesto por @planeteiro3."><div class="sprite-box"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/5.png" alt="Charmeleon"></div><div class="poke-info"><h3>Planeteiro</h3><div class="poke-species">Charmeleon • Nv. 18</div><div class="poke-meta">Inicial • Por @planeteiro3</div></div></div>
 
           <div class="poke-card" data-nature="Afable" data-ability="Multiescamas" data-moves="Ácido, Impresionar, Golpe Kárate, Relajo" data-story="Capturado en Escuela de Entrenadores. Mote propuesto por @Nany17535337149.">
             <div class="sprite-box">
@@ -1387,10 +1377,10 @@
   <!-- =======================================================
        BOTONES FLOTANTES Y PANEL DE ADMINISTRACIÓN (?admin=true)
        ======================================================= -->
-  <button id="floatingPublishBtn" class="global-publish-btn" onclick="publishToGithub()">🚀 Commit Changes</button>
+  <button id="floatingPublishBtn" class="global-publish-btn" onclick="publishToGithub()" style="display: none;">🚀 Commit Changes</button>
   <button id="adminFab" onclick="toggleAdminDrawer(true)" style="display: none;">➕ Añadir / Config</button>
 
-  <div id="adminDrawer" onclick="if(event.target.id==='adminDrawer') toggleAdminDrawer(false)">
+  <div id="adminDrawer" onclick="if(event.target.id==='adminDrawer') toggleAdminDrawer(false)" class="">
     <div class="admin-panel">
       <!-- BARRA SUPERIOR GLOBAL CON BOTÓN ÚNICO DE COMMIT CHANGES -->
       <div class="admin-top-bar">
@@ -1420,10 +1410,10 @@
         </div>
 
         <div class="sprite-preview-bar">
-          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Preview">
+          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/5.png" alt="Preview">
           <div style="flex:1; font-size:0.82rem;">
-            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">Busca un Pokémon arriba</div>
-            <div id="dexCatalogStatus" style="font-size:0.72rem; color:#94a3b8; margin-top:2px;">Cargando RotomDex...</div>
+            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">✅ Encontrado: Charmeleon (ID: 5)</div>
+            <div id="dexCatalogStatus" style="font-size:0.72rem; color:#94a3b8; margin-top:2px;">⚡ RotomDex lista (920 ataques y 313 habilidades)</div>
             <label style="display:inline-flex; align-items:center; gap:6px; margin-top:4px; cursor:pointer; color:#facc15; font-weight:700;">
               <input type="checkbox" id="isShinyCheck" onchange="updatePreviewSprite()"> ✨ Versión Shiny
             </label>
@@ -1471,7 +1461,7 @@
           <div class="admin-field">
             <label>✨ Habilidad</label>
             <div class="dex-ac-wrap">
-              <input type="text" id="pokeAbility" autocomplete="off" placeholder="Pulsa o escribe...">
+              <input type="text" id="pokeAbility" autocomplete="off" placeholder="⭐ Mar Llamas / Poder Solar">
               <div class="dex-ac-menu" id="menuAbility"></div>
             </div>
           </div>
@@ -1506,7 +1496,7 @@
 
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:1rem;">
           <button class="admin-btn gold" id="btnSavePoke" onclick="addPokemonLive()">✅ Aplicar en pantalla</button>
-          <button class="admin-btn" id="btnCancelEdit" style="display:none; background:#64748b; color:#fff;" onclick="cancelEditMode()">✖ Cancelar</button>
+          <button class="admin-btn" id="btnCancelEdit" style="display: none; background: rgb(100, 116, 139); color: rgb(255, 255, 255);" onclick="cancelEditMode()">✖ Cancelar</button>
         </div>
         <div id="adminMsg" style="margin-top:0.6rem; font-size:0.8rem; color:#4ade80;"></div>
       </div>
@@ -2844,5 +2834,6 @@
       }).join('');
     }
   </script>
-</body>
-</html>
+
+
+</body></html>
