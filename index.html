@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
+<html lang="es"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ACorrecuita | Archivo Oficial de Nuzlockes</title>
@@ -548,76 +547,11 @@
     .move-pill {
       background: #0f172a;
       border: 1px solid var(--border-color);
-      padding: 0.5rem 0.55rem;
+      padding: 0.4rem 0.6rem;
       border-radius: 6px;
       font-size: 0.82rem;
       font-weight: 600;
       text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      cursor: pointer;
-      transition: transform 0.15s, border-color 0.15s, background 0.15s;
-    }
-
-    .move-pill:hover, .move-pill.selected {
-      transform: translateY(-2px);
-      background: #1e293b;
-      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25);
-    }
-
-    .move-pill-top {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: #f8fafc;
-    }
-
-    .move-pill-meta {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.68rem;
-      color: #94a3b8;
-    }
-
-    .move-inspector {
-      display: none;
-      margin-top: 0.65rem;
-      background: #090d16;
-      border: 1.5px solid var(--poke-blue);
-      border-radius: 10px;
-      padding: 0.75rem 0.85rem;
-      font-size: 0.8rem;
-      animation: dexDropIn 0.15s ease-out;
-    }
-
-    .move-inspector.open {
-      display: block;
-    }
-
-    .move-inspector-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 0.45rem 0;
-    }
-
-    .move-stat-chip {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 6px;
-      padding: 0.2rem 0.5rem;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #e2e8f0;
-    }
-
-    .move-inspector-desc {
-      color: #cbd5e1;
-      font-size: 0.78rem;
-      line-height: 1.45;
     }
 
     .modal-story {
@@ -706,17 +640,15 @@
     }
 
     .flap-top {
-      border-bottom: 6px solid #090d16;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
-      z-index: 2;
-      animation: openFlapTop 0.85s cubic-bezier(0.77, 0, 0.175, 1) 0.45s forwards;
-    }
+   border-bottom: 6px solid #090d16;
+   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+   z-index: 2;
+ }
 
-    .flap-bottom {
-      border-top: 6px solid #090d16;
-      z-index: 1;
-      animation: openFlapBottom 0.85s cubic-bezier(0.77, 0, 0.175, 1) 0.45s forwards;
-    }
+ .flap-bottom {
+   border-top: 6px solid #090d16;
+   z-index: 1;
+ }
 
     .center-lock {
       position: absolute;
@@ -749,13 +681,23 @@
       100% { transform: scale(1); filter: brightness(1); }
     }
 
-    @keyframes openFlapTop {
-      to { transform: translateY(-115%); }
-    }
+    .pokedex-intro.opened .flap-top,
+ .flap-top {
+   animation: openFlapTop 0.85s cubic-bezier(0.77, 0, 0.175, 1) 0.45s forwards;
+ }
 
-    @keyframes openFlapBottom {
-      to { transform: translateY(105%); }
-    }
+ .pokedex-intro.opened .flap-bottom,
+ .flap-bottom {
+   animation: openFlapBottom 0.85s cubic-bezier(0.77, 0, 0.175, 1) 0.45s forwards;
+ }
+
+ @keyframes openFlapTop {
+   to { transform: translateY(-115%); }
+ }
+
+ @keyframes openFlapBottom {
+   to { transform: translateY(105%); }
+ }
 
     /* REGLAS */
     .rules-list {
@@ -776,76 +718,8 @@
     }
 
     /* =======================================================
-       MODO ADMINISTRADOR SECRETO Y BOTÓN GLOBAL DE COMMIT
+       MODO ADMINISTRADOR SECRETO (SOLO VISIBLE PARA TI)
        ======================================================= */
-    body.admin-mode .poke-card:not(.empty),
-    body.admin-mode .pc-card,
-    body.admin-mode .grave-card,
-    body.admin-mode .log-card {
-      position: relative;
-    }
-
-    .quick-admin-bar {
-      display: none;
-      position: absolute;
-      top: 6px;
-      left: 6px;
-      gap: 4px;
-      z-index: 25;
-      background: rgba(9, 13, 22, 0.92);
-      padding: 3px 5px;
-      border-radius: 8px;
-      border: 1px solid #facc15;
-    }
-
-    body.admin-mode .quick-admin-bar {
-      display: flex;
-    }
-
-    .q-btn {
-      border: none;
-      border-radius: 5px;
-      padding: 2px 6px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      cursor: pointer;
-      color: #fff;
-    }
-
-    .global-publish-btn {
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: #090d16;
-      border: 2px solid #090d16;
-      border-radius: 999px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 4px 16px rgba(34, 197, 94, 0.45);
-      transition: transform 0.15s;
-    }
-
-    .global-publish-btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .global-publish-btn.has-changes {
-      animation: pulseSave 1.4s infinite;
-    }
-
-    #floatingPublishBtn {
-      display: none;
-      position: fixed;
-      bottom: 20px;
-      right: 195px;
-      padding: 0.8rem 1.2rem;
-      font-size: 0.88rem;
-      z-index: 2000;
-    }
-
-    @keyframes pulseSave {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); box-shadow: 0 0 22px rgba(34, 197, 94, 0.85); }
-    }
-
     #adminFab {
       display: none;
       position: fixed;
@@ -882,7 +756,7 @@
       background: #1e293b;
       border: 2px solid #facc15;
       border-radius: 16px;
-      max-width: 580px;
+      max-width: 560px;
       width: 100%;
       max-height: 92vh;
       overflow-y: auto;
@@ -891,26 +765,12 @@
       box-shadow: 0 12px 40px rgba(0,0,0,0.75);
     }
 
-    .admin-top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      background: #090d16;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 0.65rem 0.85rem;
-      margin-bottom: 0.8rem;
-    }
-
     .admin-tabs {
       display: flex;
       gap: 6px;
-      margin: 0 0 1rem;
+      margin: 0.8rem 0 1rem;
       border-bottom: 1px solid var(--border-color);
       padding-bottom: 0.6rem;
-      flex-wrap: wrap;
     }
 
     .admin-tab {
@@ -986,7 +846,7 @@
     }
 
     .admin-btn.gold { background: #facc15; }
-
+    .admin-btn.green { background: #22c55e; }
     /* =======================================================
        BUSCADOR INTERACTIVO ESTILO ROTOMDEX (AUTOCOMPLETADO)
        ======================================================= */
@@ -1057,13 +917,109 @@
     .stat-up   { color: #4ade80; font-weight: 700; font-size: 0.72rem; }
     .stat-down { color: #f87171; font-weight: 700; font-size: 0.72rem; }
     .stat-neu  { color: #94a3b8; font-size: 0.72rem; }
+   
+    /* MEJORAS VISUALES DE LA FICHA POKÉMON (MODAL) */
+    .move-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 0.5rem 0.55rem;
+    }
 
-    /* BARRA DE DESLIZAMIENTO ESTILO POKÉDEX */
+    .move-pill-top {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .move-pill-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.68rem;
+      color: #94a3b8;
+    }
+    /* VISOR DETALLADO DE MOVIMIENTO AL PASAR EL RATÓN O PULSAR */
+    .move-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 0.5rem 0.55rem;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    }
+
+    .move-pill:hover, .move-pill.selected {
+      transform: translateY(-2px);
+      background: #1e293b;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25);
+    }
+
+    .move-pill-top {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .move-pill-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.68rem;
+      color: #94a3b8;
+    }
+
+    .move-inspector {
+      display: none;
+      margin-top: 0.65rem;
+      background: #090d16;
+      border: 1.5px solid var(--poke-blue);
+      border-radius: 10px;
+      padding: 0.75rem 0.85rem;
+      font-size: 0.8rem;
+      animation: dexDropIn 0.15s ease-out;
+    }
+
+    .move-inspector.open {
+      display: block;
+    }
+
+    .move-inspector-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0.45rem 0;
+    }
+
+    .move-stat-chip {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .move-inspector-desc {
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+    /* =======================================================
+       BARRA DE DESLIZAMIENTO PERSONALIZADA ESTILO POKÉDEX
+       ======================================================= */
+    /* Para Firefox */
     * {
       scrollbar-width: thin;
       scrollbar-color: #ef4444 #090d16;
     }
 
+    /* Para Chrome, Edge, Opera y Safari */
     ::-webkit-scrollbar {
       width: 10px;
       height: 8px;
@@ -1084,15 +1040,15 @@
       background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
       box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
     }
-  </style>
+   </style>
 
   <!-- Tarjeta de vista previa para X (Twitter) y Discord -->
   <meta property="og:title" content="Pokédex Oficial Nuzlocke • @Ruta01_">
-  <meta property="og:description" content="Sigue en tiempo real el equipo titular, el PC, el cementerio y los motes de la comunidad.">
+  <meta property="og:description" content="Sigue en tiempo real el equipo titular, el PC, el cementerio y los motes de la comunidad en Pokémon Boundless Black 2.">
   <meta property="og:image" content="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/820.png">
   <meta property="og:url" content="https://ruta01.github.io">
   <meta name="twitter:card" content="summary_large_image">
-</head>
+<style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style></head>
 <body>
 
   <!-- INTRO POKÉDEX -->
@@ -1120,12 +1076,11 @@
 
   <div class="container">
     <!-- ARCHIVO DE LOCKES (HISTORIAL) -->
-    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; margin: 1rem 0 2rem; padding: 0.6rem; background: #090d16; border: 1px solid var(--border-color); border-radius: 12px;">
-      <span style="font-size:0.75rem; font-weight:800; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; margin-right:4px;">📂 Archivo:</span>
-      <a href="index.html" style="background:var(--poke-yellow); color:#090d16; text-decoration:none; padding:0.35rem 0.85rem; border-radius:8px; font-size:0.82rem; font-weight:800;">🟢 Locke Actual</a>
-      <a href="black2.html" style="background:var(--bg-card); color:var(--text-main); border:1px solid var(--border-color); text-decoration:none; padding:0.35rem 0.85rem; border-radius:8px; font-size:0.82rem; font-weight:700;">🏆 Boundless Black 2</a>
-    </div>
-
+  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; margin: 1rem 0 2rem; padding: 0.6rem; background: #090d16; border: 1px solid var(--border-color); border-radius: 12px;">
+    <span style="font-size:0.75rem; font-weight:800; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; margin-right:4px;">📂 Archivo:</span>
+    <a href="index.html" style="background:var(--poke-yellow); color:#090d16; text-decoration:none; padding:0.35rem 0.85rem; border-radius:8px; font-size:0.82rem; font-weight:800;">🟢 Locke Actual</a>
+    <a href="black2.html" style="background:var(--bg-card); color:var(--text-main); border:1px solid var(--border-color); text-decoration:none; padding:0.35rem 0.85rem; border-radius:8px; font-size:0.82rem; font-weight:700;">🏆 Boundless Black 2</a>
+  </div>
     <!-- MARCADOR DE ESTADO ACTUAL -->
     <div class="status-bar">
       <div class="stat-box">
@@ -1138,7 +1093,7 @@
       </div>
       <div class="stat-box">
         <div class="stat-label">Bajas en Combate</div>
-        <div class="stat-value" id="statDeaths">0 🕊️</div>
+        <div class="stat-value" id="statDeaths">1 🕊️</div>
       </div>
     </div>
 
@@ -1164,39 +1119,49 @@
       <section id="equipo" class="section active">
         <h2 class="section-title">Equipo Titular (Máx. 6)</h2>
         <div class="team-grid" id="teamGrid">
-          <div class="poke-card" data-nature="Dócil" data-ability="Menos" data-moves="Absorber, Ataque Arena, Niebla Clara, Finta" data-story="Capturado en Inicial. Mote propuesto por @planeteiro3.">
+
+
+          
+          
+          
+          
+        
+          <div class="poke-card" data-nature="Dócil" data-ability="Títere Tóxico" data-moves="Ala Mortífera, Ataque Arena, Niebla Clara, Furia Candente" data-story="Capturado en Inicial. Mote propuesto por @planeteiro3.">
             <div class="sprite-box">
-              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Charmander">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/5.png" alt="Charmeleon">
             </div>
             <div class="poke-info">
               <h3>Planeteiro</h3>
-              <div class="poke-species">Charmander • Nv. 13</div>
+              <div class="poke-species">Charmeleon • Nv. 17</div>
               <div class="poke-meta">Inicial • Por @planeteiro3</div>
             </div>
           </div>
 
-          <div class="poke-card" data-nature="Afable" data-ability="Multiescamas" data-moves="Ácido, Impresionar, Golpe Kárate, Relajo" data-story="Capturado en Escuela de Entrenadores. Mote propuesto por @Nany17535337149.">
+          
+
+          
+
+          
+
+          <div class="poke-card" data-nature="Afable" data-ability="Multiescamas" data-moves="Danza Acuática, Impresionar, Golpe Kárate, Relajo" data-story="Capturado en Escuela de Entrenadores. Mote propuesto por @Nany17535337149.">
             <div class="sprite-box">
               <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/627.png" alt="Rufflet">
             </div>
             <div class="poke-info">
               <h3>DAMIAN 23</h3>
-              <div class="poke-species">Rufflet • Nv. 13</div>
+              <div class="poke-species">Rufflet • Nv. 17</div>
               <div class="poke-meta">Escuela de Entrenadores • Por @Nany17535337149</div>
             </div>
           </div>
-
-          <div class="poke-card" data-nature="Cauta" data-ability="Transportarrocas" data-moves="Arañazo, Onda Vacío, Picotazo Veneno, Rugido" data-story="Capturado en Ruta 2. Mote propuesto por @CandelRush.">
-            <div class="sprite-box">
-              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10164.png" alt="Slowpoke-galar">
-            </div>
-            <div class="poke-info">
-              <h3>ZED</h3>
-              <div class="poke-species">Slowpoke-galar • Nv. 16</div>
-              <div class="poke-meta">Ruta 2 • Por @CandelRush</div>
-            </div>
-          </div>
-        </div>
+<div data-nature="Cauta" data-ability="Transportarrocas" data-moves="Arañazo, Picotazo Veneno, Rugido, Onda Vacío" data-story="Capturado en Ruta 2. Mote propuesto por @CandelRush." data-orig-route="Ruta 2" class="poke-card">
+          <div class="sprite-box"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10164.png" alt="Slowpoke-galar • Nv. 16"></div>
+          <div class="poke-info">
+            <h3>ZED</h3>
+            <div class="poke-species">Slowpoke-galar • Nv. 16</div>
+            <div class="poke-meta">Ruta 2 • Por @CandelRush</div>
+          </div></div>
+          
+</div>
 
         <!-- CAJA DEL PC (RESERVAS) -->
         <div class="pc-header">
@@ -1204,9 +1169,29 @@
           <span style="font-size: 0.82rem; color: var(--text-muted);">Pulsa en cualquiera para ver su ficha</span>
         </div>
 
-        <div class="pc-grid" id="pcGrid"></div>
-      </section>
+        <div class="pc-grid" id="pcGrid">
 
+          
+
+          
+
+          
+
+          
+
+          
+
+          
+
+          
+
+          
+
+          
+
+          
+</div>
+      </section>
       <!-- SECCIÓN 2: BITÁCORA DE CAPÍTULOS -->
       <section id="bitacora" class="section">
         <h2 class="section-title">Crónica de la Aventura</h2>
@@ -1216,6 +1201,7 @@
               <div class="log-header">
                 <span class="log-title">Ciudad Hauoli (Zona Comercial)</span>
                 <div style="display:flex; align-items:center; gap:8px;">
+                  
                   <span class="log-date">13 DIC 2026</span>
                 </div>
               </div>
@@ -1225,12 +1211,12 @@
               <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/688.png" alt="Sprite capítulo" style="width:64px; height:64px; image-rendering:pixelated;">
             </div>
           </div>
-
           <div class="log-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
             <div style="flex:1; min-width:0;">
               <div class="log-header">
                 <span class="log-title">Ruta 1 Afueras de Hauoli</span>
                 <div style="display:flex; align-items:center; gap:8px;">
+                  
                   <span class="log-date">13 DIC 2026</span>
                 </div>
               </div>
@@ -1240,7 +1226,6 @@
               <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/133.png" alt="Sprite capítulo" style="width:64px; height:64px; image-rendering:pixelated;">
             </div>
           </div>
-
           <div class="log-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
             <div style="flex:1; min-width:0;">
               <div class="log-header">
@@ -1257,7 +1242,6 @@
               <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/946.png" alt="Sprite capítulo" style="width:64px; height:64px; image-rendering:pixelated;">
             </div>
           </div>
-
           <div class="log-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
             <div style="flex:1; min-width:0;">
               <div class="log-header">
@@ -1274,7 +1258,6 @@
               <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/627.png" alt="Sprite capítulo" style="width:64px; height:64px; image-rendering:pixelated;">
             </div>
           </div>
-
           <div class="log-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
             <div style="flex:1; min-width:0;">
               <div class="log-header">
@@ -1291,7 +1274,6 @@
               <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/946.png" alt="Sprite capítulo" style="width:64px; height:64px; image-rendering:pixelated;">
             </div>
           </div>
-
           <div class="log-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
             <div style="flex:1; min-width:0;">
               <div class="log-header">
@@ -1308,6 +1290,10 @@
               <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Sprite capítulo" style="width:64px; height:64px; image-rendering:pixelated;">
             </div>
           </div>
+          
+          
+          
+          
         </div>
       </section>
 
@@ -1315,13 +1301,44 @@
       <section id="cementerio" class="section">
         <h2 class="section-title">Caídos en Combate 🕊️</h2>
         <div class="team-grid" id="graveGrid">
-          <div data-nature="Huraña" data-ability="Entusiasmo" data-moves="Golpe Kárate, Meteorobola, Pistola Agua, Gas Corrosivo" data-story="Caído en combate (Dragonair de la Directora de la Escuela de Entrenadores). Mote propuesto por @ShalvDraws_." data-orig-route="Ruta 1" class="grave-card">
-            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/946.png" alt="Bramblin • Nv. 6">
-            <h3>Shalv</h3>
-            <div class="poke-species">Bramblin • Nv. 6</div>
-            <div class="poke-meta">Dragonair de la Directora de la Escuela de Entrenadores</div>
-          </div>
-        </div>
+
+          
+
+        
+          
+
+          
+
+          
+
+          
+
+          
+
+          
+
+          
+
+          
+
+          
+
+          
+
+          
+
+          
+
+          
+
+          
+
+          
+<div data-nature="Huraña" data-ability="Entusiasmo" data-moves="Golpe Kárate, Meteorobola, Pistola Agua, Gas Corrosivo" data-story="Caído en combate (Dragonair de la Directora de la Escuela de Entrenadores). Mote propuesto por @ShalvDraws_." data-orig-route="Ruta 1" class="grave-card">
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/946.png" alt="Bramblin • Nv. 6">
+          <h3>Shalv</h3>
+          <div class="poke-species">Bramblin • Nv. 6</div>
+          <div class="poke-meta">Dragonair de la Directora de la Escuela de Entrenadores</div></div></div>
       </section>
 
       <!-- SECCIÓN 4: REGLAS -->
@@ -1361,69 +1378,97 @@
 
   <!-- VENTANA EMERGENTE DE FICHA POKÉMON -->
   <div id="pokeModal" class="modal-overlay" onclick="closeModal(event)">
-    <div class="modal-box">
+    <div class="modal-box" style="border-color: var(--poke-blue); box-shadow: rgba(0, 0, 0, 0.6) 0px 10px 30px;">
       <button class="modal-close" onclick="closeModal(event, true)">✕</button>
       <div class="modal-header">
-        <img id="m-img" src="" alt="Sprite">
+        <img id="m-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/946.png" alt="Sprite" style="filter: grayscale(100%);">
         <div>
-          <h3 id="m-name" style="font-size: 1.3rem;">Mote</h3>
-          <div id="m-species" style="color: var(--poke-blue); font-weight: 700; font-size: 0.9rem;">Especie</div>
-          <div id="m-meta" style="color: var(--text-muted); font-size: 0.8rem; margin-top: 2px;">Origen</div>
+          <h3 id="m-name" style="font-size: 1.3rem;">Shalv</h3>
+          <div id="m-species" style="color: var(--poke-blue); font-weight: 700; font-size: 0.9rem;">Bramblin • Nv. 6</div>
+          <div id="m-meta" style="color: var(--text-muted); font-size: 0.8rem; margin-top: 2px;">Dragonair de la Directora de la Escuela de Entrenadores</div>
         </div>
       </div>
 
       <div class="modal-grid">
-        <div class="modal-stat"><span>Naturaleza</span><strong id="m-nature">-</strong></div>
-        <div class="modal-stat"><span>Habilidad</span><strong id="m-ability">-</strong></div>
+        <div class="modal-stat"><span>Naturaleza</span><strong id="m-nature">Huraña <div style="font-size:0.72rem; margin-top:2px;"><span class="stat-up">+Atq</span> / <span class="stat-down">-Def</span></div></strong></div>
+        <div class="modal-stat" title="Pulsa o pasa el ratón para ver qué hace" style="cursor: pointer;"><span>Habilidad</span><strong id="m-ability">Entusiasmo <span style="font-size:0.72rem; color:var(--poke-blue); font-weight:600;">ℹ️</span></strong></div>
+      </div><div id="m-ability-detail" class="move-inspector open" style="margin-top: 0px; margin-bottom: 0.85rem; border-color: rgb(250, 204, 21);">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:0.88rem; color:#facc15;">✨ Habilidad: Entusiasmo</strong>
+        </div>
+        <div class="move-inspector-desc" style="margin-top:4px;">Aumenta su Ataque, pero reduce su Precisión.</div>
       </div>
 
       <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Movimientos</div>
-      <div class="moves-grid" id="m-moves"></div>
-      <div class="move-inspector" id="m-move-detail"></div>
-      <div class="modal-story" id="m-story">Sin notas adicionales.</div>
+      <div class="moves-grid" id="m-moves">
+            <div class="move-pill" style="border-color: #dc262666;" data-mid="2" data-mname="Golpe Kárate" data-mtype="Lucha" data-mbg="#dc2626" data-mfg="#fff" data-mdmg="💥 Físico" data-mpow="50" data-macc="100" data-mpp="25" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+              <div class="move-pill-top">Golpe Kárate</div>
+              <div class="move-pill-meta">
+                <span class="dex-tag" style="background:#dc2626; color:#fff;">Lucha</span>
+                <span>💥 Físico • 50</span>
+              </div>
+            </div>
+            <div class="move-pill" style="border-color: #94a3b866;" data-mid="311" data-mname="Meteorobola" data-mtype="Normal" data-mbg="#94a3b8" data-mfg="#090d16" data-mdmg="🌀 Especial" data-mpow="50" data-macc="100" data-mpp="10" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+              <div class="move-pill-top">Meteorobola</div>
+              <div class="move-pill-meta">
+                <span class="dex-tag" style="background:#94a3b8; color:#090d16;">Normal</span>
+                <span>🌀 Especial • 50</span>
+              </div>
+            </div>
+            <div class="move-pill" style="border-color: #0284c766;" data-mid="55" data-mname="Pistola Agua" data-mtype="Agua" data-mbg="#0284c7" data-mfg="#fff" data-mdmg="🌀 Especial" data-mpow="40" data-macc="100" data-mpp="25" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+              <div class="move-pill-top">Pistola Agua</div>
+              <div class="move-pill-meta">
+                <span class="dex-tag" style="background:#0284c7; color:#fff;">Agua</span>
+                <span>🌀 Especial • 40</span>
+              </div>
+            </div>
+            <div class="move-pill" style="border-color: #a855f766;" data-mid="810" data-mname="Gas Corrosivo" data-mtype="Veneno" data-mbg="#a855f7" data-mfg="#fff" data-mdmg="✨ Estado" data-mpow="—" data-macc="100" data-mpp="40" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+              <div class="move-pill-top">Gas Corrosivo</div>
+              <div class="move-pill-meta">
+                <span class="dex-tag" style="background:#a855f7; color:#fff;">Veneno</span>
+                <span>✨ Estado</span>
+              </div>
+            </div></div>
+<div class="move-inspector" id="m-move-detail" style="border-color: rgb(148, 163, 184);"></div>
+      <div class="modal-story" id="m-story">Caído en combate (Dragonair de la Directora de la Escuela de Entrenadores). Mote propuesto por @ShalvDraws_.</div>
     </div>
   </div>
 
   <!-- =======================================================
-       BOTONES FLOTANTES Y PANEL DE ADMINISTRACIÓN (?admin=true)
+       BOTÓN Y PANEL SECRETO DE ADMINISTRACIÓN (?admin=true)
        ======================================================= -->
-  <button id="floatingPublishBtn" class="global-publish-btn" onclick="publishToGithub()">🚀 Commit Changes</button>
-  <button id="adminFab" onclick="toggleAdminDrawer(true)" style="display: none;">➕ Añadir / Config</button>
+  <button id="adminFab" onclick="toggleAdminDrawer(true)" style="display: none;">🛠️ Panel Pokédex</button>
 
-  <div id="adminDrawer" onclick="if(event.target.id==='adminDrawer') toggleAdminDrawer(false)">
+<div id="adminDrawer" onclick="if(event.target.id==='adminDrawer') toggleAdminDrawer(false)" class="">
     <div class="admin-panel">
-      <!-- BARRA SUPERIOR GLOBAL CON BOTÓN ÚNICO DE COMMIT CHANGES -->
-      <div class="admin-top-bar">
-        <h3 style="color:#facc15; font-size:1.05rem;">🛠️ Gestor @Ruta01_</h3>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <button id="drawerPublishBtn" class="global-publish-btn" style="padding:0.45rem 0.95rem; font-size:0.82rem;" onclick="publishToGithub()">🚀 Commit Changes</button>
-          <button onclick="toggleAdminDrawer(false)" style="background:none; border:none; color:#94a3b8; font-size:1.3rem; cursor:pointer;">✕</button>
-        </div>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="color:#facc15;">🛠️ Gestor Privado @Ruta01_</h3>
+        <button onclick="toggleAdminDrawer(false)" style="background:none; border:none; color:#94a3b8; font-size:1.3rem; cursor:pointer;">✕</button>
       </div>
 
       <div class="admin-tabs">
-        <button class="admin-tab active" onclick="switchAdminTab('tabAddPoke', this)">➕ Pokémon</button>
-        <button class="admin-tab" onclick="switchAdminTab('tabManage', this); renderManageList()">📋 Lista</button>
+        <button class="admin-tab active" onclick="switchAdminTab('tabAddPoke', this)">➕ Añadir</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabManage', this); renderManageList()">🗑️ Gestionar</button>
         <button class="admin-tab" onclick="switchAdminTab('tabLog', this); renderLogManageList()">📖 Bitácora</button>
         <button class="admin-tab" onclick="switchAdminTab('tabStats', this)">📊 Marcador</button>
         <button class="admin-tab" onclick="switchAdminTab('tabGithub', this)">⚙️ Auto-GitHub</button>
       </div>
 
-      <!-- PESTAÑA 1: AÑADIR / EDITAR POKÉMON -->
+      <!-- PESTAÑA 1: AÑADIR POKÉMON CON BUSCADOR ROTOMDEX -->
       <div id="tabAddPoke" class="admin-tab-content" style="display: block;">
         <div class="admin-field full">
-          <label>🔍 Buscar Pokémon (en español, inglés o nº Pokédex)</label>
+          <label>🔍 Buscar Pokémon en PokeAPI (ej: charizard, zoroark-hisui, sandslash-alola, toxtricity-low-key)</label>
           <div style="display:flex; gap:6px;">
-            <input type="text" id="pokeSearchInput" placeholder="Ej: Charizard, Garchomp, zoroark-hisui, 445..." style="flex:1;" onkeydown="if(event.key==='Enter') searchPokeApi()">
+            <input type="text" id="pokeSearchInput" placeholder="Escribe nombre en inglés o nº Pokédex..." style="flex:1;" onkeydown="if(event.key==='Enter') searchPokeApi()">
             <button class="admin-btn" onclick="searchPokeApi()">Buscar</button>
           </div>
         </div>
 
         <div class="sprite-preview-bar">
-          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Preview">
+          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/627.png" alt="Preview">
           <div style="flex:1; font-size:0.82rem;">
-            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">Busca un Pokémon arriba</div>
-            <div id="dexCatalogStatus" style="font-size:0.72rem; color:#94a3b8; margin-top:2px;">Cargando RotomDex...</div>
+            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">✏️ Editando: DAMIAN 23 (ID: 627)</div>
+            <div id="dexCatalogStatus" style="font-size:0.72rem; color:#94a3b8; margin-top:2px;">⚡ RotomDex lista (920 ataques y 313 habilidades)</div>
             <label style="display:inline-flex; align-items:center; gap:6px; margin-top:4px; cursor:pointer; color:#facc15; font-weight:700;">
               <input type="checkbox" id="isShinyCheck" onchange="updatePreviewSprite()"> ✨ Versión Shiny
             </label>
@@ -1434,13 +1479,13 @@
           <div class="admin-field">
             <label>Destino</label>
             <select id="pokeDest">
-              <option value="teamGrid">⚡ Equipo Titular</option>
               <option value="pcGrid">💻 Caja del PC (Reservas)</option>
+              <option value="teamGrid">⚡ Equipo Titular</option>
               <option value="graveGrid">🕊️ Cementerio (Caído)</option>
             </select>
           </div>
           <div class="admin-field">
-            <label>Especie visible</label>
+            <label>Nombre visible de la especie</label>
             <input type="text" id="pokeSpeciesLabel" placeholder="Ej: Zoroark (Hisui)">
           </div>
           <div class="admin-field">
@@ -1452,16 +1497,16 @@
             <input type="number" id="pokeLevel" placeholder="35">
           </div>
           <div class="admin-field">
-            <label>Ruta o causa de muerte</label>
+            <label>Ruta o causa de muerte (Cementerio)</label>
             <input type="text" id="pokeRoute" placeholder="Ej: Ruta 6">
           </div>
           <div class="admin-field">
-            <label>Usuario de X</label>
+            <label>Usuario de X (sin o con @)</label>
             <input type="text" id="pokeUser" placeholder="@usuario">
           </div>
 
           <div class="admin-field">
-            <label>🧬 Naturaleza</label>
+            <label>🧬 Naturaleza (con +Stat / -Stat)</label>
             <div class="dex-ac-wrap">
               <input type="text" id="pokeNature" autocomplete="off" placeholder="Pulsa o escribe...">
               <div class="dex-ac-menu" id="menuNature"></div>
@@ -1469,15 +1514,15 @@
           </div>
 
           <div class="admin-field">
-            <label>✨ Habilidad</label>
+            <label>✨ Habilidad (del Pokémon o catálogo)</label>
             <div class="dex-ac-wrap">
-              <input type="text" id="pokeAbility" autocomplete="off" placeholder="Pulsa o escribe...">
+              <input type="text" id="pokeAbility" autocomplete="off" placeholder="⭐ Mar Llamas / Poder Solar">
               <div class="dex-ac-menu" id="menuAbility"></div>
             </div>
           </div>
 
           <div class="admin-field full">
-            <label>⚔️ 4 Movimientos</label>
+            <label>⚔️ 4 Movimientos (Tipo, Categoría y Potencia en vivo)</label>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
               <div class="dex-ac-wrap">
                 <input type="text" id="pokeMove1" autocomplete="off" placeholder="Movimiento 1">
@@ -1505,24 +1550,30 @@
         </div>
 
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:1rem;">
-          <button class="admin-btn gold" id="btnSavePoke" onclick="addPokemonLive()">✅ Aplicar en pantalla</button>
-          <button class="admin-btn" id="btnCancelEdit" style="display:none; background:#64748b; color:#fff;" onclick="cancelEditMode()">✖ Cancelar</button>
+          <button class="admin-btn gold" id="btnSavePoke" onclick="addPokemonLive(true)">📋 Añadir y Copiar HTML</button>
+          <button class="admin-btn green" onclick="publishToGithub()">🚀 Publicar directo en GitHub</button>
+          <button class="admin-btn" id="btnCancelEdit" style="display: none; background: rgb(100, 116, 139); color: rgb(255, 255, 255);" onclick="cancelEditMode()">✖ Cancelar edición</button>
         </div>
         <div id="adminMsg" style="margin-top:0.6rem; font-size:0.8rem; color:#4ade80;"></div>
       </div>
 
-      <!-- PESTAÑA 2: LISTA RÁPIDA -->
+      <!-- PESTAÑA 2: GESTIONAR / ELIMINAR / MOVER POKÉMON -->
       <div id="tabManage" class="admin-tab-content" style="display: none;">
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.8rem;">
+          Elimina Pokémon o muévelos entre Equipo, PC y Cementerio. Al terminar, pulsa <strong>Guardar cambios en GitHub</strong>.
+        </p>
         <div id="manageListContainer" style="display:flex; flex-direction:column; gap:8px; max-height:46vh; overflow-y:auto; padding-right:4px;"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:1rem;">
+          <button class="admin-btn green" onclick="publishToGithub()">🚀 Guardar cambios en GitHub</button>
+        </div>
         <div id="manageMsg" style="margin-top:0.6rem; font-size:0.8rem; color:#4ade80;"></div>
       </div>
-
-      <!-- PESTAÑA 3: BITÁCORA -->
+<!-- PESTAÑA BITÁCORA -->
       <div id="tabLog" class="admin-tab-content" style="display: none;">
         <div class="admin-grid">
           <div class="admin-field full">
             <label>Título del Capítulo</label>
-            <input type="text" id="logTitleInput" placeholder="Ej: Capítulo 1: El inicio de la aventura">
+            <input type="text" id="logTitleInput" placeholder="Ej: Capítulo 1: El inicio en Ciudad Engobe">
           </div>
           <div class="admin-field">
             <label>Fecha</label>
@@ -1565,7 +1616,8 @@
         </div>
 
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:0.8rem;">
-          <button class="admin-btn gold" id="btnSaveLog" onclick="saveLogEntry()">✅ Aplicar en pantalla</button>
+          <button class="admin-btn gold" id="btnSaveLog" onclick="saveLogEntry()">➕ Añadir capítulo</button>
+          <button class="admin-btn green" onclick="publishToGithub()">🚀 Publicar en GitHub</button>
           <button class="admin-btn" id="btnCancelLogEdit" style="display:none; background:#64748b; color:#fff;" onclick="cancelLogEdit()">✖ Cancelar</button>
         </div>
         <div id="logMsg" style="margin-top:0.5rem; font-size:0.8rem; color:#4ade80;"></div>
@@ -1575,8 +1627,7 @@
           <div id="logManageList" style="display:flex; flex-direction:column; gap:6px; max-height:24vh; overflow-y:auto;"></div>
         </div>
       </div>
-
-      <!-- PESTAÑA 4: MARCADOR -->
+      <!-- PESTAÑA 3: MARCADOR -->
       <div id="tabStats" class="admin-tab-content" style="display: none;">
         <div class="admin-grid">
           <div class="admin-field full">
@@ -1589,18 +1640,19 @@
           </div>
           <div class="admin-field">
             <label>Bajas en Combate</label>
-            <input type="text" id="editDeaths" value="0 🕊️">
+            <input type="text" id="editDeaths" value="1 🕊️">
           </div>
         </div>
         <div style="display:flex; gap:8px; margin-top:1rem;">
-          <button class="admin-btn gold" onclick="applyStatsLive()">✅ Aplicar en pantalla</button>
+          <button class="admin-btn gold" onclick="applyStatsLive()">Aplicar en vista</button>
+          <button class="admin-btn green" onclick="publishToGithub()">🚀 Guardar en GitHub</button>
         </div>
       </div>
 
-      <!-- PESTAÑA 5: CONFIGURACIÓN GITHUB -->
+      <!-- PESTAÑA 4: CONFIGURACIÓN GITHUB -->
       <div id="tabGithub" class="admin-tab-content" style="display: none;">
         <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.7rem;">
-          Configura tu Token de GitHub (solo se guarda en este navegador) para que el botón global <strong>🚀 Commit Changes</strong> publique todos tus cambios de golpe.
+          Si configuras tu Token de GitHub (solo se guarda en este navegador), podrás guardar cambios con 1 clic sin abrir GitHub.
         </p>
         <div class="admin-grid">
           <div class="admin-field">
@@ -1622,35 +1674,6 @@
   </div>
 
   <script>
-    let isAdminMode = false;
-    let hasUnsavedChanges = false;
-
-    function markUnsavedChanges(state = true) {
-      hasUnsavedChanges = state;
-      const btns = [
-        document.getElementById('floatingPublishBtn'),
-        document.getElementById('drawerPublishBtn')
-      ].filter(Boolean);
-
-      btns.forEach(btn => {
-        if (state) {
-          btn.classList.add('has-changes');
-          btn.innerText = '🚀 Commit Changes (●)';
-        } else {
-          btn.classList.remove('has-changes');
-          btn.innerText = '🚀 Commit Changes';
-        }
-      });
-    }
-
-    function enableAdminMode() {
-      isAdminMode = true;
-      document.body.classList.add('admin-mode');
-      document.getElementById('adminFab').style.display = 'block';
-      document.getElementById('floatingPublishBtn').style.display = 'block';
-      injectQuickAdminControls();
-    }
-
     window.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => {
         const intro = document.getElementById('pokedexIntro');
@@ -1658,70 +1681,18 @@
       }, 450);
 
       if (new URLSearchParams(window.location.search).get('admin') === 'true') {
-        enableAdminMode();
+        document.getElementById('adminFab').style.display = 'block';
       }
       loadGhConfig();
       setupRotomAutocomplete();
-      if (typeof initSpanishPokedexData === 'function') {
-        initSpanishPokedexData();
-      }
     });
 
     document.addEventListener('keydown', (e) => {
       if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'e') {
-        enableAdminMode();
+        document.getElementById('adminFab').style.display = 'block';
         toggleAdminDrawer(true);
       }
     });
-
-    function injectQuickAdminControls() {
-      if (!isAdminMode) return;
-      document.querySelectorAll('.quick-admin-bar').forEach(el => el.remove());
-
-      ['teamGrid', 'pcGrid', 'graveGrid'].forEach(gridId => {
-        const grid = document.getElementById(gridId);
-        if (!grid) return;
-        Array.from(grid.children).forEach((card, idx) => {
-          if (card.classList.contains('empty')) return;
-          const bar = document.createElement('div');
-          bar.className = 'quick-admin-bar';
-          bar.innerHTML = `
-            <button class="q-btn" style="background:#a855f7;" title="Editar ficha" onclick="event.stopPropagation(); openEditPokemonModal('${gridId}', ${idx})">✏️</button>
-            ${gridId !== 'teamGrid' ? `<button class="q-btn" style="background:#0284c7;" title="Al Equipo" onclick="event.stopPropagation(); movePokemonCard('${gridId}', ${idx}, 'teamGrid')">⚡</button>` : ''}
-            ${gridId !== 'pcGrid' ? `<button class="q-btn" style="background:#eab308; color:#090d16;" title="Al PC" onclick="event.stopPropagation(); movePokemonCard('${gridId}', ${idx}, 'pcGrid')">💻</button>` : ''}
-            ${gridId !== 'graveGrid' ? `<button class="q-btn" style="background:#475569;" title="Al Cementerio" onclick="event.stopPropagation(); movePokemonCard('${gridId}', ${idx}, 'graveGrid')">🕊️</button>` : ''}
-            <button class="q-btn" style="background:#dc2626;" title="Borrar" onclick="event.stopPropagation(); deletePokemonCard('${gridId}', ${idx})">🗑️</button>
-          `;
-          card.appendChild(bar);
-        });
-      });
-
-      const logList = document.getElementById('logList');
-      if (logList) {
-        Array.from(logList.children).forEach((card, idx) => {
-          const bar = document.createElement('div');
-          bar.className = 'quick-admin-bar';
-          bar.innerHTML = `
-            <button class="q-btn" style="background:#a855f7;" title="Editar capítulo" onclick="event.stopPropagation(); openEditLogModal(${idx})">✏️</button>
-            <button class="q-btn" style="background:#dc2626;" title="Borrar capítulo" onclick="event.stopPropagation(); deleteLogEntry(${idx})">🗑️</button>
-          `;
-          card.appendChild(bar);
-        });
-      }
-    }
-
-    function openEditPokemonModal(gridId, idx) {
-      toggleAdminDrawer(true);
-      editPokemonCard(gridId, idx);
-    }
-
-    function openEditLogModal(idx) {
-      toggleAdminDrawer(true);
-      const logTabBtn = document.querySelectorAll('.admin-tab')[2];
-      switchAdminTab('tabLog', logTabBtn);
-      renderLogManageList();
-      editLogEntry(idx);
-    }
 
     function openTab(tabId, btn) {
       document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
@@ -1756,11 +1727,44 @@
       }
     }
 
-    /* =======================================================
-       MODAL DE FICHA POKÉMON (LECTURA)
-       ======================================================= */
+   // Cargar diccionario en segundo plano también para visitantes normales
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof initSpanishPokedexData === 'function') {
+        initSpanishPokedexData();
+      }
+    });
+
+    // Abrir ficha enriquecida al pulsar cualquier Pokémon
+    // Crear la ventana emergente de ficha Pokémon automáticamente si no existe en el HTML
+    function ensurePokeModalExists() {
+      if (document.getElementById('pokeModal')) return;
+      const modalHtml = `
+        <div id="pokeModal" class="modal-overlay" onclick="closeModal(event)">
+          <div class="modal-box">
+            <button class="modal-close" onclick="closeModal(event, true)">✕</button>
+            <div class="modal-header">
+              <img id="m-img" src="" alt="Sprite">
+              <div>
+                <h3 id="m-name" style="font-size: 1.3rem;">Mote</h3>
+                <div id="m-species" style="color: var(--poke-blue); font-weight: 700; font-size: 0.9rem;">Especie</div>
+                <div id="m-meta" style="color: var(--text-muted); font-size: 0.8rem; margin-top: 2px;">Origen</div>
+              </div>
+            </div>
+            <div class="modal-grid">
+              <div class="modal-stat"><span>Naturaleza</span><strong id="m-nature">-</strong></div>
+              <div class="modal-stat"><span>Habilidad</span><strong id="m-ability">-</strong></div>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Movimientos (pasa el ratón o pulsa)</div>
+            <div class="moves-grid" id="m-moves"></div>
+            <div class="move-inspector" id="m-move-detail"></div>
+            <div class="modal-story" id="m-story">Sin notas adicionales.</div>
+          </div>
+        </div>
+      `;
+      document.body.insertAdjacentHTML('beforeend', modalHtml);
+    }
+
     const moveDescCache = JSON.parse(localStorage.getItem('r01_move_desc_es') || '{}');
-    const abilDescCache = JSON.parse(localStorage.getItem('r01_abil_desc_es') || '{}');
 
     async function fetchMoveDescriptionEs(moveId) {
       if (!moveId) return 'Sin descripción disponible.';
@@ -1779,13 +1783,39 @@
         return 'No se pudo cargar la descripción.';
       }
     }
+    const abilDescCache = JSON.parse(localStorage.getItem('r01_abil_desc_es') || '{}');
 
     async function fetchAbilityDescriptionEs(abilName) {
       const clean = normText(abilName);
       if (abilDescCache[clean]) return abilDescCache[clean];
-      let found = dexAbilities.find(a => a && typeof a === 'object' && normText(a.n) === clean);
+
+      let found = (typeof dexAbilities !== 'undefined')
+        ? dexAbilities.find(a => a && typeof a === 'object' && normText(a.n) === clean)
+        : null;
       let abilId = found?.id;
-      if (!abilId) return 'Sin descripción disponible.';
+
+      // Si la caché antigua no tenía IDs, los descargamos y actualizamos automáticamente
+      if (!abilId) {
+        try {
+          const csv = await fetch('https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/ability_names.csv').then(r => r.text());
+          const abilMap = new Map();
+          csv.split('\n').forEach(line => {
+            const c = line.split(',');
+            if (c[1] === '7' && c[2]) {
+              const name = c[2].trim();
+              abilMap.set(name, { id: c[0], n: name });
+            }
+          });
+          dexAbilities = Array.from(abilMap.values()).sort((a, b) => a.n.localeCompare(b.n, 'es'));
+          localStorage.setItem('r01_rotom_abil_v2', JSON.stringify(dexAbilities));
+
+          found = dexAbilities.find(a => normText(a.n) === clean);
+          abilId = found?.id;
+        } catch {}
+      }
+
+      if (!abilId) return 'No se encontró descripción oficial para esta habilidad.';
+
       try {
         const res = await fetch(`https://pokeapi.co/api/v2/ability/${abilId}/`);
         const data = await res.json();
@@ -1797,7 +1827,7 @@
         localStorage.setItem('r01_abil_desc_es', JSON.stringify(abilDescCache));
         return text;
       } catch {
-        return 'No se pudo cargar la descripción.';
+        return 'No se pudo cargar la descripción de la habilidad.';
       }
     }
 
@@ -1813,15 +1843,24 @@
         const grid = document.querySelector('.modal-grid');
         if (grid) grid.insertAdjacentElement('afterend', box);
       }
-      box.innerHTML = `<strong style="font-size:0.88rem; color:#facc15;">✨ Habilidad: ${abilName}</strong><div class="move-inspector-desc" style="margin-top:4px;">⏳ Cargando...</div>`;
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:0.88rem; color:#facc15;">✨ Habilidad: ${abilName}</strong>
+        </div>
+        <div class="move-inspector-desc" style="margin-top:4px;">⏳ Cargando descripción oficial...</div>
+      `;
       box.classList.add('open');
+
       const desc = await fetchAbilityDescriptionEs(abilName);
-      if (box) box.querySelector('.move-inspector-desc').innerText = desc;
+      if (box) {
+        box.querySelector('.move-inspector-desc').innerText = desc;
+      }
     }
 
     async function inspectModalMove(pillEl) {
       document.querySelectorAll('.move-pill').forEach(p => p.classList.remove('selected'));
       pillEl.classList.add('selected');
+
       const box = document.getElementById('m-move-detail');
       if (!box) return;
 
@@ -1847,24 +1886,29 @@
           <span class="move-stat-chip">🎯 Precisión: ${acc}</span>
           <span class="move-stat-chip">🔋 PP: ${pp}</span>
         </div>
-        <div class="move-inspector-desc" id="m-move-desc-text">⏳ Cargando...</div>
+        <div class="move-inspector-desc" id="m-move-desc-text">⏳ Cargando descripción oficial...</div>
       `;
       box.classList.add('open');
+
       const desc = await fetchMoveDescriptionEs(id);
       const descEl = document.getElementById('m-move-desc-text');
       if (descEl) descEl.innerText = desc;
     }
 
+    // Abrir ficha enriquecida al pulsar cualquier Pokémon
     document.addEventListener('click', async function(e) {
       if (!e.target.closest('.dex-ac-wrap')) {
         document.querySelectorAll('.dex-ac-menu').forEach(m => m.classList.remove('open'));
       }
-      if (e.target.closest('.quick-admin-bar')) return;
 
       const card = e.target.closest('.poke-card:not(.empty), .grave-card, .pc-card');
       if (!card) return;
 
-      if (!dexCatalogLoaded) await initSpanishPokedexData();
+      ensurePokeModalExists();
+
+      if (typeof initSpanishPokedexData === 'function' && !dexCatalogLoaded) {
+        await initSpanishPokedexData();
+      }
 
       const img = card.querySelector('img')?.src || '';
       const name = card.querySelector('h3')?.innerText || '';
@@ -1878,30 +1922,41 @@
       document.getElementById('m-meta').innerText = meta;
 
       const rawNature = (card.dataset.nature || 'Desconocida').trim();
-      const natObj = ROTOM_NATURES.find(n => normText(n.name) === normText(rawNature));
-      document.getElementById('m-nature').innerHTML = natObj
-        ? (natObj.up
+      const natObj = (typeof ROTOM_NATURES !== 'undefined')
+        ? ROTOM_NATURES.find(n => normText(n.name) === normText(rawNature))
+        : null;
+
+      if (natObj) {
+        document.getElementById('m-nature').innerHTML = natObj.up
           ? `${natObj.name} <div style="font-size:0.72rem; margin-top:2px;"><span class="stat-up">${natObj.up}</span> / <span class="stat-down">${natObj.down}</span></div>`
-          : `${natObj.name} <div class="stat-neu" style="margin-top:2px;">Neutra</div>`)
-        : rawNature;
+          : `${natObj.name} <div class="stat-neu" style="margin-top:2px;">Neutra</div>`;
+      } else {
+        document.getElementById('m-nature').innerText = rawNature;
+      }
 
       const rawAbil = (card.dataset.ability || 'Desconocida').trim();
       const abilEl = document.getElementById('m-ability');
       const abilStatBox = abilEl.closest('.modal-stat');
-      const oldAbilBox = document.getElementById('m-ability-detail');
+
+      let oldAbilBox = document.getElementById('m-ability-detail');
       if (oldAbilBox) oldAbilBox.remove();
 
       if (rawAbil && rawAbil !== 'Desconocida') {
         abilEl.innerHTML = `${rawAbil} <span style="font-size:0.72rem; color:var(--poke-blue); font-weight:600;">ℹ️</span>`;
         if (abilStatBox) {
           abilStatBox.style.cursor = 'pointer';
+          abilStatBox.title = 'Pulsa o pasa el ratón para ver qué hace';
           abilStatBox.onmouseenter = () => inspectModalAbility(rawAbil);
           abilStatBox.onclick = () => inspectModalAbility(rawAbil);
         }
       } else {
         abilEl.innerText = rawAbil;
+        if (abilStatBox) {
+          abilStatBox.style.cursor = 'default';
+          abilStatBox.onmouseenter = null;
+          abilStatBox.onclick = null;
+        }
       }
-
       document.getElementById('m-story').innerText = card.dataset.story || 'Un compañero fiel en esta aventura.';
 
       const modalBox = document.querySelector('.modal-box');
@@ -1917,19 +1972,33 @@
       const moves = (card.dataset.moves || 'Placaje, Gruñido, -, -').split(',');
       document.getElementById('m-moves').innerHTML = moves.map(rawMove => {
         const mName = rawMove.trim();
-        if (!mName || mName === '-') return `<div class="move-pill"><span class="move-pill-top" style="color:#64748b;">—</span></div>`;
+        if (!mName || mName === '-') {
+          return `<div class="move-pill"><span class="move-pill-top" style="color:#64748b;">—</span></div>`;
+        }
+
         const cleanSearch = normText(mName.replace(/\.$/, ''));
-        const moveInfo = dexMoves.find(dm => normText(dm.n) === cleanSearch || normText(dm.n).startsWith(cleanSearch));
-        if (moveInfo) {
+        const moveInfo = (typeof dexMoves !== 'undefined')
+          ? dexMoves.find(dm => normText(dm.n) === cleanSearch || normText(dm.n).startsWith(cleanSearch))
+          : null;
+
+        if (moveInfo && typeof TYPE_META !== 'undefined') {
           const tp = TYPE_META[moveInfo.t] || TYPE_META['1'];
-          const dmg = DMG_CLASS[moveInfo.d] || '';
+          const dmg = (typeof DMG_CLASS !== 'undefined' && DMG_CLASS[moveInfo.d]) ? DMG_CLASS[moveInfo.d] : '';
           const pow = moveInfo.p ? ` • ${moveInfo.p}` : '';
           return `
-            <div class="move-pill" style="border-color: ${tp.bg}66;"
-                 data-mid="${moveInfo.id || ''}" data-mname="${mName}" data-mtype="${tp.name}"
-                 data-mbg="${tp.bg}" data-mfg="${tp.fg}" data-mdmg="${dmg}"
-                 data-mpow="${moveInfo.p || '—'}" data-macc="${moveInfo.a || ''}" data-mpp="${moveInfo.pp || '—'}"
-                 onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+            <div class="move-pill"
+                 style="border-color: ${tp.bg}66;"
+                 data-mid="${moveInfo.id || ''}"
+                 data-mname="${mName}"
+                 data-mtype="${tp.name}"
+                 data-mbg="${tp.bg}"
+                 data-mfg="${tp.fg}"
+                 data-mdmg="${dmg}"
+                 data-mpow="${moveInfo.p || '—'}"
+                 data-macc="${moveInfo.a || ''}"
+                 data-mpp="${moveInfo.pp || '—'}"
+                 onmouseenter="inspectModalMove(this)"
+                 onclick="inspectModalMove(this)">
               <div class="move-pill-top">${mName}</div>
               <div class="move-pill-meta">
                 <span class="dex-tag" style="background:${tp.bg}; color:${tp.fg};">${tp.name}</span>
@@ -1937,6 +2006,7 @@
               </div>
             </div>`;
         }
+
         return `<div class="move-pill"><div class="move-pill-top">${mName}</div></div>`;
       }).join('');
 
@@ -1950,7 +2020,7 @@
     }
 
     /* =======================================================
-       ROTOMDEX ENGINE: CATÁLOGOS Y AUTOCOMPLETADO
+       ROTOMDEX ENGINE: NATURALEZAS, HABILIDADES Y MOVIMIENTOS
        ======================================================= */
     let currentSpriteId = 25;
     let dexMoves = [];
@@ -1958,110 +2028,136 @@
     let featuredAbilities = [];
     let dexCatalogLoaded = false;
     let dexPokemon = [];
-    let dexTrainers = [];
+ let dexTrainers = [];
 
-    const TRAINER_ES_DICT = {
-      'red': 'Rojo', 'blue': 'Azul', 'green': 'Verde', 'leaf': 'Hoja', 'oak': 'Prof. Oak',
-      'brock': 'Brock', 'misty': 'Misty', 'ltsurge': 'Lt. Surge', 'erika': 'Erika', 'koga': 'Koga',
-      'sabrina': 'Sabrina', 'blaine': 'Blaine', 'giovanni': 'Giovanni', 'lorelei': 'Lorelei',
-      'bruno': 'Bruno (Alto Mando)', 'agatha': 'Agatha', 'lance': 'Lance', 'ethan': 'Eco',
-      'lyra': 'Lira', 'kris': 'Cristal', 'silver': 'Plata', 'falkner': 'Pegaso', 'bugsy': 'Antón',
-      'whitney': 'Blanca', 'morty': 'Morti', 'chuck': 'Aníbal', 'jasmine': 'Yasmina',
-      'pryce': 'Fredo', 'clair': 'Débora', 'will': 'Mento', 'karen': 'Karen', 'eusine': 'Eusine',
-      'brendan': 'Bruno', 'may': 'Aura', 'wally': 'Blasco', 'roxanne': 'Petra', 'brawly': 'Marcial',
-      'wattson': 'Erico', 'flannery': 'Candela', 'norman': 'Norman', 'winona': 'Alana',
-      'tate': 'Vito', 'liza': 'Leti', 'wallace': 'Plubio', 'juan': 'Galano', 'sidney': 'Sixto',
-      'phoebe': 'Fátima', 'glacia': 'Nívea', 'drake': 'Dracón', 'steven': 'Máximo',
-      'archie': 'Aquiles', 'maxie': 'Magno', 'zinnia': 'Tristana',
-      'lucas': 'León', 'dawn': 'Maya', 'barry': 'Israel', 'roark': 'Roco', 'gardenia': 'Gardenia',
-      'maylene': 'Brega', 'crasherwake': 'Mananti', 'fantina': 'Fantina', 'byron': 'Acerón',
-      'candice': 'Inverna', 'volkner': 'Lectro', 'aaron': 'Alecrán', 'bertha': 'Gaia',
-      'flint': 'Fausto', 'lucian': 'Delos', 'cynthia': 'Cintia', 'cyrus': 'Helio', 'looker': 'Handsome',
-      'volo': 'Volus', 'akari': 'Akari', 'rei': 'Rei', 'irida': 'Nákara', 'adaman': 'Adamas',
-      'hilbert': 'Lucho', 'hilda': 'Liza', 'nate': 'Rizzo', 'rosa': 'Nanci', 'hugh': 'Matís',
-      'cheren': 'Cheren', 'bianca': 'Bel', 'cilan': 'Millo', 'chili': 'Zeo', 'cress': 'Maíz',
-      'lenora': 'Aloe', 'burgh': 'Camus', 'elesa': 'Camila', 'clay': 'Yakón', 'skyla': 'Gerania',
-      'brycen': 'Junco', 'drayden': 'Lirio', 'iris': 'Iris', 'roxie': 'Hiedra', 'marlon': 'Ciprián',
-      'shauntal': 'Anís', 'marshal': 'Lotto', 'grimsley': 'Aza', 'caitlin': 'Catleya',
-      'alder': 'Mirto', 'n': 'N', 'ghetsis': 'Ghechis', 'colress': 'Acromo', 'benga': 'Guayo',
-      'calem': 'Kalm', 'serena': 'Serena', 'shauna': 'Xana', 'tierno': 'Benigno', 'trevor': 'Trovato',
-      'viola': 'Violeta', 'grant': 'Lino', 'korrina': 'Corelia', 'ramos': 'Amaro', 'clemont': 'Lem',
-      'valerie': 'Valeria', 'olympia': 'Ástrid', 'wulfric': 'Édel', 'diantha': 'Dianta', 'lysandre': 'Lysson',
-      'guzma': 'Guzmán', 'lusamine': 'Samina', 'lillie': 'Lylia', 'gladion': 'Gladio', 'hau': 'Tilo',
-      'kukui': 'Prof. Kukui', 'leon': 'Lionel', 'marnie': 'Roxy', 'hop': 'Paul', 'bede': 'Berto',
-      'raihan': 'Roy', 'piers': 'Nerio', 'nessa': 'Cathy', 'bea': 'Judith', 'allister': 'Alistair',
-      'nemona': 'Mencia', 'arven': 'Damián', 'penny': 'Noa', 'iono': 'e-Nigma', 'larry': 'Laureano',
-      'grusha': 'Grusha', 'rika': 'Cayena', 'poppy': 'Pola', 'hassel': 'Hesperio', 'geeta': 'Ságita',
-      'youngster': 'Joven', 'lass': 'Chica', 'acetrainer': 'Entrenador Guay', 'nurse': 'Enfermera Joy',
-      'rocket': 'Recluta Rocket', 'plasma': 'Recluta Plasma', 'galactic': 'Recluta Galaxia',
-      'hiker': 'Montañero', 'swimmer': 'Nadador', 'psychic': 'Médium', 'scientist': 'Científico'
-    };
+ const TRAINER_ES_DICT = {
+   'red': 'Rojo', 'blue': 'Azul', 'green': 'Verde', 'leaf': 'Hoja', 'oak': 'Prof. Oak',
+   'brock': 'Brock', 'misty': 'Misty', 'ltsurge': 'Lt. Surge', 'erika': 'Erika', 'koga': 'Koga',
+   'sabrina': 'Sabrina', 'blaine': 'Blaine', 'giovanni': 'Giovanni', 'lorelei': 'Lorelei',
+   'bruno': 'Bruno (Alto Mando)', 'agatha': 'Agatha', 'lance': 'Lance', 'ethan': 'Eco',
+   'lyra': 'Lira', 'kris': 'Cristal', 'silver': 'Plata', 'falkner': 'Pegaso', 'bugsy': 'Antón',
+   'whitney': 'Blanca', 'morty': 'Morti', 'chuck': 'Aníbal', 'jasmine': 'Yasmina',
+   'pryce': 'Fredo', 'clair': 'Débora', 'will': 'Mento', 'karen': 'Karen', 'eusine': 'Eusine',
+   'brendan': 'Bruno', 'may': 'Aura', 'wally': 'Blasco', 'roxanne': 'Petra', 'brawly': 'Marcial',
+   'wattson': 'Erico', 'flannery': 'Candela', 'norman': 'Norman', 'winona': 'Alana',
+   'tate': 'Vito', 'liza': 'Leti', 'wallace': 'Plubio', 'juan': 'Galano', 'sidney': 'Sixto',
+   'phoebe': 'Fátima', 'glacia': 'Nívea', 'drake': 'Dracón', 'steven': 'Máximo',
+   'archie': 'Aquiles', 'maxie': 'Magno', 'zinnia': 'Tristana',
+   'lucas': 'León', 'dawn': 'Maya', 'barry': 'Israel', 'roark': 'Roco', 'gardenia': 'Gardenia',
+   'maylene': 'Brega', 'crasherwake': 'Mananti', 'fantina': 'Fantina', 'byron': 'Acerón',
+   'candice': 'Inverna', 'volkner': 'Lectro', 'aaron': 'Alecrán', 'bertha': 'Gaia',
+   'flint': 'Fausto', 'lucian': 'Delos', 'cynthia': 'Cintia', 'cyrus': 'Helio', 'looker': 'Handsome',
+   'volo': 'Volus', 'akari': 'Akari', 'rei': 'Rei', 'irida': 'Nákara', 'adaman': 'Adamas',
+   'hilbert': 'Lucho', 'hilda': 'Liza', 'nate': 'Rizzo', 'rosa': 'Nanci', 'hugh': 'Matís',
+   'cheren': 'Cheren', 'bianca': 'Bel', 'cilan': 'Millo', 'chili': 'Zeo', 'cress': 'Maíz',
+   'lenora': 'Aloe', 'burgh': 'Camus', 'elesa': 'Camila', 'clay': 'Yakón', 'skyla': 'Gerania',
+   'brycen': 'Junco', 'drayden': 'Lirio', 'iris': 'Iris', 'roxie': 'Hiedra', 'marlon': 'Ciprián',
+   'shauntal': 'Anís', 'marshal': 'Lotto', 'grimsley': 'Aza', 'caitlin': 'Catleya',
+   'alder': 'Mirto', 'n': 'N', 'ghetsis': 'Ghechis', 'colress': 'Acromo', 'benga': 'Guayo',
+   'calem': 'Kalm', 'serena': 'Serena', 'shauna': 'Xana', 'tierno': 'Benigno', 'trevor': 'Trovato',
+   'viola': 'Violeta', 'grant': 'Lino', 'korrina': 'Corelia', 'ramos': 'Amaro', 'clemont': 'Lem',
+   'valerie': 'Valeria', 'olympia': 'Ástrid', 'wulfric': 'Édel', 'diantha': 'Dianta', 'lysandre': 'Lysson',
+   'guzma': 'Guzmán', 'lusamine': 'Samina', 'lillie': 'Lylia', 'gladion': 'Gladio', 'hau': 'Tilo',
+   'kukui': 'Prof. Kukui', 'leon': 'Lionel', 'marnie': 'Roxy', 'hop': 'Paul', 'bede': 'Berto',
+   'raihan': 'Roy', 'piers': 'Nerio', 'nessa': 'Cathy', 'bea': 'Judith', 'allister': 'Alistair',
+   'nemona': 'Mencia', 'arven': 'Damián', 'penny': 'Noa', 'iono': 'e-Nigma', 'larry': 'Laureano',
+   'grusha': 'Grusha', 'rika': 'Cayena', 'poppy': 'Pola', 'hassel': 'Hesperio', 'geeta': 'Ságita',
+   'youngster': 'Joven', 'lass': 'Chica', 'acetrainer': 'Entrenador Guay', 'nurse': 'Enfermera Joy',
+   'rocket': 'Recluta Rocket', 'plasma': 'Recluta Plasma', 'galactic': 'Recluta Galaxia',
+   'hiker': 'Montañero', 'swimmer': 'Nadador', 'psychic': 'Médium', 'scientist': 'Científico'
+ };
 
-    const TRAINER_VARIANTS = {
-      'red': ['red', 'red-gen5bw2', 'red-gen3', 'red-masters'],
-      'blue': ['blue', 'blue-gen5bw2', 'blue-gen3', 'blue-masters'],
-      'green': ['green', 'leaf'],
-      'cheren': ['cheren-gen5bw2', 'cheren'],
-      'elesa': ['elesa-gen5bw2', 'elesa'],
-      'iris': ['iris-gen5bw2', 'iris', 'iris-masters'],
-      'ghetsis': ['ghetsis-gen5bw', 'ghetsis'],
-      'cynthia': ['cynthia-gen4', 'cynthia', 'cynthia-masters'],
-      'skyla': ['skyla', 'skyla-masters'],
-      'drayden': ['drayden'],
-      'colress': ['colress'],
-      'n': ['n', 'n-masters'],
-      'steven': ['steven', 'steven-masters'],
-      'lance': ['lance', 'lance-masters'],
-      'leon': ['leon', 'leon-masters'],
-      'marnie': ['marnie', 'marnie-masters'],
-      'volo': ['volo']
-    };
+ const TRAINER_VARIANTS = {
+   'red': ['red', 'red-gen5bw2', 'red-gen3', 'red-masters'],
+   'blue': ['blue', 'blue-gen5bw2', 'blue-gen3', 'blue-masters'],
+   'green': ['green', 'leaf'],
+   'cheren': ['cheren-gen5bw2', 'cheren'],
+   'elesa': ['elesa-gen5bw2', 'elesa'],
+   'iris': ['iris-gen5bw2', 'iris', 'iris-masters'],
+   'ghetsis': ['ghetsis-gen5bw', 'ghetsis'],
+   'cynthia': ['cynthia-gen4', 'cynthia', 'cynthia-masters'],
+   'skyla': ['skyla', 'skyla-masters'],
+   'drayden': ['drayden'],
+   'colress': ['colress'],
+   'n': ['n', 'n-masters'],
+   'steven': ['steven', 'steven-masters'],
+   'lance': ['lance', 'lance-masters'],
+   'leon': ['leon', 'leon-masters'],
+   'marnie': ['marnie', 'marnie-masters'],
+   'volo': ['volo']
+ };
 
-    function buildAllTrainersList() {
-      const list = [];
-      Object.entries(TRAINER_ES_DICT).forEach(([slug, esName]) => {
-        const variants = TRAINER_VARIANTS[slug] || [slug];
-        variants.forEach(v => {
-          const extra = v === slug ? '' : ` (${v.replace(slug + '-', '')})`;
-          list.push({
-            n: esName + extra,
-            raw: v,
-            url: `https://play.pokemonshowdown.com/sprites/trainers/${v}.png`
-          });
-        });
-      });
-      return list;
-    }
+ function buildAllTrainersList() {
+   const list = [];
+   Object.entries(TRAINER_ES_DICT).forEach(([slug, esName]) => {
+     const variants = TRAINER_VARIANTS[slug] || [slug];
+     variants.forEach(v => {
+       const extra = v === slug ? '' : ` (${v.replace(slug + '-', '')})`;
+       list.push({
+         n: esName + extra,
+         raw: v,
+         url: `https://play.pokemonshowdown.com/sprites/trainers/${v}.png`
+       });
+     });
+   });
+   return list;
+ }
 
     const ROTOM_NATURES = [
-      { name: 'Activa', up: '+Vel', down: '-Def' }, { name: 'Afable', up: '+At.Esp', down: '-Def' },
-      { name: 'Agitada', up: '+Def', down: '-At.Esp' }, { name: 'Alegre', up: '+Vel', down: '-At.Esp' },
-      { name: 'Alocada', up: '+At.Esp', down: '-Def.Esp' }, { name: 'Amable', up: '+Def.Esp', down: '-Def' },
-      { name: 'Audaz', up: '+Atq', down: '-Vel' }, { name: 'Cauta', up: '+Def.Esp', down: '-At.Esp' },
-      { name: 'Dócil', up: '', down: '' }, { name: 'Firme', up: '+Atq', down: '-At.Esp' },
-      { name: 'Floja', up: '+Def', down: '-Def.Esp' }, { name: 'Fuerte', up: '', down: '' },
-      { name: 'Grosera', up: '+Def.Esp', down: '-Vel' }, { name: 'Huraña', up: '+Atq', down: '-Def' },
-      { name: 'Ingenua', up: '+Vel', down: '-Def.Esp' }, { name: 'Mansa', up: '+At.Esp', down: '-Vel' },
-      { name: 'Miedosa', up: '+Vel', down: '-Atq' }, { name: 'Modesta', up: '+At.Esp', down: '-Atq' },
-      { name: 'Osada', up: '+Def', down: '-Atq' }, { name: 'Pícara', up: '+Atq', down: '-Def.Esp' },
-      { name: 'Plácida', up: '+Def', down: '-Vel' }, { name: 'Rara', up: '', down: '' },
-      { name: 'Serena', up: '+Def.Esp', down: '-Atq' }, { name: 'Seria', up: '', down: '' },
-      { name: 'Tímida', up: '', down: '' }
+      { name: 'Activa',   up: '+Vel',    down: '-Def' },
+      { name: 'Afable',   up: '+At.Esp', down: '-Def' },
+      { name: 'Agitada',  up: '+Def',    down: '-At.Esp' },
+      { name: 'Alegre',   up: '+Vel',    down: '-At.Esp' },
+      { name: 'Alocada',  up: '+At.Esp', down: '-Def.Esp' },
+      { name: 'Amable',   up: '+Def.Esp',down: '-Def' },
+      { name: 'Audaz',    up: '+Atq',    down: '-Vel' },
+      { name: 'Cauta',    up: '+Def.Esp',down: '-At.Esp' },
+      { name: 'Dócil',    up: '',        down: '' },
+      { name: 'Firme',    up: '+Atq',    down: '-At.Esp' },
+      { name: 'Floja',    up: '+Def',    down: '-Def.Esp' },
+      { name: 'Fuerte',   up: '',        down: '' },
+      { name: 'Grosera',  up: '+Def.Esp',down: '-Vel' },
+      { name: 'Huraña',   up: '+Atq',    down: '-Def' },
+      { name: 'Ingenua',  up: '+Vel',    down: '-Def.Esp' },
+      { name: 'Mansa',    up: '+At.Esp', down: '-Vel' },
+      { name: 'Miedosa',  up: '+Vel',    down: '-Atq' },
+      { name: 'Modesta',  up: '+At.Esp', down: '-Atq' },
+      { name: 'Osada',    up: '+Def',    down: '-Atq' },
+      { name: 'Pícara',   up: '+Atq',    down: '-Def.Esp' },
+      { name: 'Plácida',  up: '+Def',    down: '-Vel' },
+      { name: 'Rara',     up: '',        down: '' },
+      { name: 'Serena',   up: '+Def.Esp',down: '-Atq' },
+      { name: 'Seria',    up: '',        down: '' },
+      { name: 'Tímida',   up: '',        down: '' }
     ];
 
     const TYPE_META = {
-      '1': { name: 'Normal', bg: '#94a3b8', fg: '#090d16' }, '2': { name: 'Lucha', bg: '#dc2626', fg: '#fff' },
-      '3': { name: 'Volador', bg: '#7dd3fc', fg: '#090d16' }, '4': { name: 'Veneno', bg: '#a855f7', fg: '#fff' },
-      '5': { name: 'Tierra', bg: '#d97706', fg: '#fff' }, '6': { name: 'Roca', bg: '#a16207', fg: '#fff' },
-      '7': { name: 'Bicho', bg: '#84cc16', fg: '#090d16' }, '8': { name: 'Fantasma', bg: '#6366f1', fg: '#fff' },
-      '9': { name: 'Acero', bg: '#64748b', fg: '#fff' }, '10': { name: 'Fuego', bg: '#f97316', fg: '#fff' },
-      '11': { name: 'Agua', bg: '#0284c7', fg: '#fff' }, '12': { name: 'Planta', bg: '#22c55e', fg: '#090d16' },
-      '13': { name: 'Eléctrico', bg: '#facc15', fg: '#090d16' }, '14': { name: 'Psíquico', bg: '#ec4899', fg: '#fff' },
-      '15': { name: 'Hielo', bg: '#22d3ee', fg: '#090d16' }, '16': { name: 'Dragón', bg: '#4f46e5', fg: '#fff' },
-      '17': { name: 'Siniestro', bg: '#334155', fg: '#f8fafc' }, '18': { name: 'Hada', bg: '#f472b6', fg: '#090d16' }
+      '1':  { name: 'Normal',    bg: '#94a3b8', fg: '#090d16' },
+      '2':  { name: 'Lucha',     bg: '#dc2626', fg: '#fff' },
+      '3':  { name: 'Volador',   bg: '#7dd3fc', fg: '#090d16' },
+      '4':  { name: 'Veneno',    bg: '#a855f7', fg: '#fff' },
+      '5':  { name: 'Tierra',    bg: '#d97706', fg: '#fff' },
+      '6':  { name: 'Roca',      bg: '#a16207', fg: '#fff' },
+      '7':  { name: 'Bicho',     bg: '#84cc16', fg: '#090d16' },
+      '8':  { name: 'Fantasma',  bg: '#6366f1', fg: '#fff' },
+      '9':  { name: 'Acero',     bg: '#64748b', fg: '#fff' },
+      '10': { name: 'Fuego',     bg: '#f97316', fg: '#fff' },
+      '11': { name: 'Agua',      bg: '#0284c7', fg: '#fff' },
+      '12': { name: 'Planta',    bg: '#22c55e', fg: '#090d16' },
+      '13': { name: 'Eléctrico', bg: '#facc15', fg: '#090d16' },
+      '14': { name: 'Psíquico',  bg: '#ec4899', fg: '#fff' },
+      '15': { name: 'Hielo',     bg: '#22d3ee', fg: '#090d16' },
+      '16': { name: 'Dragón',    bg: '#4f46e5', fg: '#fff' },
+      '17': { name: 'Siniestro', bg: '#334155', fg: '#f8fafc' },
+      '18': { name: 'Hada',      bg: '#f472b6', fg: '#090d16' }
     };
 
-    const DMG_CLASS = { '1': '✨ Estado', '2': '💥 Físico', '3': '🌀 Especial' };
+    const DMG_CLASS = {
+      '1': '✨ Estado',
+      '2': '💥 Físico',
+      '3': '🌀 Especial'
+    };
+
     const normText = (str) => str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
     async function initSpanishPokedexData() {
@@ -2072,7 +2168,7 @@
         let cachedAbilities = JSON.parse(localStorage.getItem('r01_rotom_abil_v2') || 'null');
 
         if (!cachedMoves || !cachedAbilities) {
-          if (statusEl) statusEl.innerText = '⏳ Descargando catálogo RotomDex...';
+          if (statusEl) statusEl.innerText = '⏳ Descargando ataques con tipos, potencias, precisión y PP...';
           const [moveNamesCsv, movesDataCsv, abilNamesCsv] = await Promise.all([
             fetch('https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/move_names.csv').then(r => r.text()),
             fetch('https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/moves.csv').then(r => r.text()),
@@ -2082,7 +2178,16 @@
           const moveStatsMap = {};
           movesDataCsv.split('\n').slice(1).forEach(line => {
             const c = line.split(',');
-            if (c[0]) moveStatsMap[c[0]] = { id: c[0], t: c[3] || '1', p: c[4] || '', pp: c[5] || '', a: c[6] || '', d: c[9] || '1' };
+            if (c[0]) {
+              moveStatsMap[c[0]] = {
+                id: c[0],
+                t: c[3] || '1',
+                p: c[4] || '',
+                pp: c[5] || '',
+                a: c[6] || '',
+                d: c[9] || '1'
+              };
+            }
           });
 
           const movesMap = new Map();
@@ -2098,35 +2203,41 @@
           const abilMap = new Map();
           abilNamesCsv.split('\n').forEach(line => {
             const c = line.split(',');
-            if (c[1] === '7' && c[2]) abilMap.set(c[2].trim(), { id: c[0], n: c[2].trim() });
+            if (c[1] === '7' && c[2]) {
+              const name = c[2].trim();
+              abilMap.set(name, { id: c[0], n: name });
+            }
           });
 
           cachedMoves = Array.from(movesMap.values()).sort((a, b) => a.n.localeCompare(b.n, 'es'));
           cachedAbilities = Array.from(abilMap.values()).sort((a, b) => a.n.localeCompare(b.n, 'es'));
+
           localStorage.setItem('r01_rotom_moves_v3', JSON.stringify(cachedMoves));
           localStorage.setItem('r01_rotom_abil_v2', JSON.stringify(cachedAbilities));
         }
 
         dexMoves = cachedMoves;
         dexAbilities = cachedAbilities;
-
         let cachedPoke = JSON.parse(localStorage.getItem('r01_rotom_poke_v1') || 'null');
-        if (!cachedPoke) {
-          const spCsv = await fetch('https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species_names.csv').then(r => r.text());
-          const spList = [];
-          spCsv.split('\n').forEach(line => {
-            const c = line.split(',');
-            if (c[1] === '7' && c[2]) spList.push({ id: c[0], n: c[2].trim() });
-          });
-          cachedPoke = spList;
-          localStorage.setItem('r01_rotom_poke_v1', JSON.stringify(cachedPoke));
-        }
-        dexPokemon = cachedPoke;
-        dexTrainers = buildAllTrainersList();
+     if (!cachedPoke) {
+       const spCsv = await fetch('https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species_names.csv').then(r => r.text());
+       const spList = [];
+       spCsv.split('\n').forEach(line => {
+         const c = line.split(',');
+         if (c[1] === '7' && c[2]) {
+           spList.push({ id: c[0], n: c[2].trim() });
+         }
+       });
+       cachedPoke = spList;
+       localStorage.setItem('r01_rotom_poke_v1', JSON.stringify(cachedPoke));
+     }
+     dexPokemon = cachedPoke;
+
+    dexTrainers = buildAllTrainersList();
         dexCatalogLoaded = true;
         if (statusEl) statusEl.innerText = `⚡ RotomDex lista (${dexMoves.length} ataques y ${dexAbilities.length} habilidades)`;
-      } catch {
-        if (statusEl) statusEl.innerText = '⚠️ Modo sin conexión';
+      } catch (e) {
+        if (statusEl) statusEl.innerText = '⚠️ Modo sin conexión (puedes escribir manual)';
       }
     }
 
@@ -2168,21 +2279,30 @@
       input.addEventListener('keydown', (e) => {
         const rows = menu.querySelectorAll('.dex-ac-item');
         if (!menu.classList.contains('open') || !rows.length) return;
-        if (e.key === 'ArrowDown') { e.preventDefault(); activeIdx = (activeIdx + 1) % rows.length; }
-        else if (e.key === 'ArrowUp') { e.preventDefault(); activeIdx = (activeIdx - 1 + rows.length) % rows.length; }
-        else if (e.key === 'Enter' && activeIdx >= 0) {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          activeIdx = (activeIdx + 1) % rows.length;
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          activeIdx = (activeIdx - 1 + rows.length) % rows.length;
+        } else if (e.key === 'Enter' && activeIdx >= 0) {
           e.preventDefault();
           input.value = rows[activeIdx].dataset.val;
           menu.classList.remove('open');
           return;
-        } else if (e.key === 'Escape') { menu.classList.remove('open'); return; }
-        else return;
+        } else if (e.key === 'Escape') {
+          menu.classList.remove('open');
+          return;
+        } else {
+          return;
+        }
         rows.forEach((r, idx) => r.classList.toggle('active', idx === activeIdx));
         rows[activeIdx].scrollIntoView({ block: 'nearest' });
       });
     }
 
     function setupRotomAutocomplete() {
+      // 1. Naturalezas con +Stat / -Stat
       attachRotomDropdown('pokeNature', 'menuNature', (q) => {
         const nq = normText(q);
         return ROTOM_NATURES
@@ -2195,23 +2315,33 @@
           }));
       });
 
+     // 2. Habilidades (destacando las propias del Pokémon buscado)
       attachRotomDropdown('pokeAbility', 'menuAbility', (q) => {
         const nq = normText(q);
         const feat = featuredAbilities
           .filter(a => !nq || normText(a).includes(nq))
-          .map(a => ({ value: a, featured: true, html: `<strong>⭐ ${a}</strong><span class="dex-tag" style="background:#facc15; color:#090d16;">Propia</span>` }));
+          .map(a => ({
+            value: a,
+            featured: true,
+            html: `<strong>⭐ ${a}</strong><span class="dex-tag" style="background:#facc15; color:#090d16;">Propia</span>`
+          }));
         const rest = dexAbilities
           .map(a => (a && typeof a === 'object') ? a.n : a)
           .filter(a => a && !featuredAbilities.includes(a) && (!nq || normText(a).includes(nq)))
-          .map(a => ({ value: a, html: `<span>${a}</span>` }));
+          .map(a => ({
+            value: a,
+            html: `<span>${a}</span>`
+          }));
         return [...feat, ...rest];
       });
 
+      // 3. Movimientos (con Tipo, Categoría y Potencia)
       ['1', '2', '3', '4'].forEach(num => {
         attachRotomDropdown(`pokeMove${num}`, `menuMove${num}`, (q) => {
           const nq = normText(q);
           if (!nq) return [];
-          const starts = [], contains = [];
+          const starts = [];
+          const contains = [];
           for (const m of dexMoves) {
             const nm = normText(m.n);
             if (nm.startsWith(nq)) starts.push(m);
@@ -2233,38 +2363,55 @@
           });
         });
       });
-
+       // 4. Sprite destacado en Bitácora (Todos los Entrenadores + Pokémon en español)
       attachRotomDropdown('logSpriteInput', 'menuLogSprite', (q) => {
         const nq = normText(q);
         if (!nq) return [];
+
         const trainers = dexTrainers
           .filter(t => normText(t.n).includes(nq) || normText(t.raw).includes(nq))
           .slice(0, 25)
           .map(t => ({
             value: t.url,
             featured: true,
-            html: `<div style="display:flex; align-items:center; gap:8px;"><img src="${t.url}" style="width:32px; height:32px; image-rendering:pixelated;"><strong>${t.n}</strong></div><span class="dex-tag" style="background:#facc15; color:#090d16;">Entrenador</span>`
+            html: `
+              <div style="display:flex; align-items:center; gap:8px;">
+                <img src="${t.url}" style="width:32px; height:32px; image-rendering:pixelated;">
+                <strong>${t.n}</strong>
+              </div>
+              <span class="dex-tag" style="background:#facc15; color:#090d16;">Entrenador</span>`
           }));
+
         const pokes = dexPokemon
           .filter(p => normText(p.n).includes(nq))
           .slice(0, 20)
-          .map(p => ({
-            value: p.id,
-            html: `<div style="display:flex; align-items:center; gap:8px;"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${p.id}.png" style="width:34px; height:34px; image-rendering:pixelated;"><strong>${p.n}</strong></div><span class="dex-tag" style="background:#38bdf8; color:#090d16;">#${String(p.id).padStart(3, '0')}</span>`
-          }));
+          .map(p => {
+            const imgUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${p.id}.png`;
+            return {
+              value: p.id,
+              html: `
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <img src="${imgUrl}" style="width:34px; height:34px; image-rendering:pixelated;">
+                  <strong>${p.n}</strong>
+                </div>
+                <span class="dex-tag" style="background:#38bdf8; color:#090d16;">#${String(p.id).padStart(3, '0')}</span>`
+            };
+          });
+
         return [...trainers, ...pokes];
       });
     }
+   
 
     function toggleAdminDrawer(show) {
-      document.getElementById('adminDrawer').classList.toggle('open', show);
-      if (show) {
-        initSpanishPokedexData();
-        document.getElementById('editGame').value = document.getElementById('statGame').innerText.trim();
-        document.getElementById('editBadges').value = document.getElementById('statBadges').innerText.trim();
-        document.getElementById('editDeaths').value = document.getElementById('statDeaths').innerText.trim();
-      }
-    }
+   document.getElementById('adminDrawer').classList.toggle('open', show);
+   if (show) {
+     initSpanishPokedexData();
+     document.getElementById('editGame').value = document.getElementById('statGame').innerText.trim();
+     document.getElementById('editBadges').value = document.getElementById('statBadges').innerText.trim();
+     document.getElementById('editDeaths').value = document.getElementById('statDeaths').innerText.trim();
+   }
+ }
 
     function switchAdminTab(tabId, btn) {
       document.querySelectorAll('.admin-tab-content').forEach(el => el.style.display = 'none');
@@ -2274,21 +2421,16 @@
     }
 
     async function searchPokeApi() {
-      const raw = document.getElementById('pokeSearchInput').value.trim();
-      if (!raw) return;
+      const q = document.getElementById('pokeSearchInput').value.trim().toLowerCase().replace(/\s+/g, '-');
+      if (!q) return;
       const status = document.getElementById('previewStatus');
       status.innerText = 'Buscando en PokeAPI...';
-
-      let q = raw.toLowerCase().replace(/\s+/g, '-');
-      const esMatch = dexPokemon.find(p => normText(p.n) === normText(raw));
-      if (esMatch) q = esMatch.id;
-
       try {
         const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${q}`);
         if (!res.ok) throw new Error('No encontrado');
         const data = await res.json();
         currentSpriteId = data.id;
-        const cleanName = esMatch ? esMatch.n : (data.name.charAt(0).toUpperCase() + data.name.slice(1));
+        const cleanName = data.name.charAt(0).toUpperCase() + data.name.slice(1);
         status.innerText = `✅ Encontrado: ${cleanName} (ID: ${data.id})`;
         document.getElementById('pokeSpeciesLabel').value = cleanName;
         updatePreviewSprite();
@@ -2312,7 +2454,7 @@
           document.getElementById('pokeAbility').value = '';
           document.getElementById('pokeAbility').placeholder = `⭐ ${featuredAbilities.join(' / ')}`;
         }
-      } catch {
+      } catch (err) {
         status.innerText = '❌ No encontrado. Prueba en inglés (ej: zoroark-hisui, sandslash-alola)';
       }
     }
@@ -2335,7 +2477,11 @@
       const nature = document.getElementById('pokeNature').value.trim() || 'Desconocida';
       const ability = document.getElementById('pokeAbility').value.trim() || 'Desconocida';
 
-      const movesArray = ['1', '2', '3', '4'].map(n => document.getElementById(`pokeMove${n}`).value.trim()).filter(Boolean);
+      const m1 = document.getElementById('pokeMove1').value.trim();
+      const m2 = document.getElementById('pokeMove2').value.trim();
+      const m3 = document.getElementById('pokeMove3').value.trim();
+      const m4 = document.getElementById('pokeMove4').value.trim();
+      const movesArray = [m1, m2, m3, m4].filter(Boolean);
       const moves = movesArray.length ? movesArray.join(', ') : 'Placaje, Gruñido, -, -';
 
       const customStory = document.getElementById('pokeStory').value.trim();
@@ -2352,29 +2498,37 @@
 
       if (dest === 'teamGrid') {
         const metaText = user ? `${route} • Por ${user}` : route;
-        return `<div class="${cardClass}${shinyClass}" data-nature="${nature}" data-ability="${ability}" data-moves="${moves}" data-story="${storyText}"><div class="sprite-box"><img src="${spriteUrl}" alt="${species}"></div><div class="poke-info"><h3>${displayNick}</h3><div class="poke-species">${displaySpecies}</div><div class="poke-meta">${metaText}</div></div></div>`;
+        return `\n          <div class="${cardClass}${shinyClass}"\n               data-nature="${nature}"\n               data-ability="${ability}"\n               data-moves="${moves}"\n               data-story="${storyText}">\n            <div class="sprite-box">\n              <img src="${spriteUrl}" alt="${species}">\n            </div>\n            <div class="poke-info">\n              <h3>${displayNick}</h3>\n              <div class="poke-species">${displaySpecies}</div>\n              <div class="poke-meta">${metaText}</div>\n            </div>\n          </div>\n`;
       } else {
-        return `<div class="${cardClass}${shinyClass}" data-nature="${nature}" data-ability="${ability}" data-moves="${moves}" data-story="${storyText}"><img src="${spriteUrl}" alt="${species}"><h3>${displayNick}</h3><div class="poke-species">${displaySpecies}</div><div class="poke-meta">${route}</div></div>`;
+        return `\n          <div class="${cardClass}${shinyClass}"\n               data-nature="${nature}"\n               data-ability="${ability}"\n               data-moves="${moves}"\n               data-story="${storyText}">\n            <img src="${spriteUrl}" alt="${species}">\n            <h3>${displayNick}</h3>\n            <div class="poke-species">${displaySpecies}</div>\n            <div class="poke-meta">${route}</div>\n          </div>\n`;
       }
     }
 
-    let editingTarget = null;
+    let editingTarget = null; // Guarda { gridId, index } cuando estamos editando
 
     function cancelEditMode() {
       editingTarget = null;
-      document.getElementById('btnSavePoke').innerText = '✅ Aplicar en pantalla';
+      document.getElementById('btnSavePoke').innerText = '📋 Añadir y Copiar HTML';
       document.getElementById('btnCancelEdit').style.display = 'none';
-      ['pokeNick', 'pokeSpeciesLabel', 'pokeLevel', 'pokeRoute', 'pokeUser', 'pokeNature', 'pokeAbility', 'pokeMove1', 'pokeMove2', 'pokeMove3', 'pokeMove4', 'pokeStory'].forEach(id => {
-        document.getElementById(id).value = '';
-      });
+      document.getElementById('pokeNick').value = '';
+      document.getElementById('pokeSpeciesLabel').value = '';
+      document.getElementById('pokeLevel').value = '';
+      document.getElementById('pokeRoute').value = '';
+      document.getElementById('pokeUser').value = '';
+      document.getElementById('pokeNature').value = '';
+      document.getElementById('pokeAbility').value = '';
+      document.getElementById('pokeMove1').value = '';
+      document.getElementById('pokeMove2').value = '';
+      document.getElementById('pokeMove3').value = '';
+      document.getElementById('pokeMove4').value = '';
+      document.getElementById('pokeStory').value = '';
       document.getElementById('isShinyCheck').checked = false;
       document.getElementById('adminMsg').innerText = '';
     }
 
-    function addPokemonLive() {
+    function addPokemonLive(copyToClipboard) {
       const dest = document.getElementById('pokeDest').value;
       const html = buildCardHtml();
-      const savedName = document.getElementById('pokeNick').value.trim() || document.getElementById('pokeSpeciesLabel').value.trim() || 'Pokémon';
 
       if (editingTarget) {
         const oldGrid = document.getElementById(editingTarget.gridId);
@@ -2387,30 +2541,32 @@
             document.getElementById(dest).insertAdjacentHTML('beforeend', html);
           }
         }
-      } else {
-        document.getElementById(dest).insertAdjacentHTML('beforeend', html);
+        const editedName = document.getElementById('pokeNick').value.trim() || 'Pokémon';
+        cancelEditMode();
+        renderManageList();
+        document.getElementById('adminMsg').innerText = `✏️ ¡${editedName} actualizado! Pulsa "Publicar directo en GitHub" para guardar en la web.`;
+        return;
       }
 
-      cancelEditMode();
-      injectQuickAdminControls();
-      renderManageList();
-      markUnsavedChanges(true);
-      document.getElementById('adminMsg').innerText = `✅ ${savedName} actualizado en pantalla. Pulsa "🚀 Commit Changes" arriba cuando termines.`;
+      document.getElementById(dest).insertAdjacentHTML('beforeend', html);
+      if (copyToClipboard) {
+        navigator.clipboard.writeText(html.trim());
+        document.getElementById('adminMsg').innerText = '✅ ¡Añadido a la pantalla y código HTML copiado al portapapeles!';
+      }
     }
 
     function applyStatsLive() {
-      const g = document.getElementById('editGame').value;
-      const b = document.getElementById('editBadges').value;
-      const d = document.getElementById('editDeaths').value;
-      document.getElementById('statGame').innerText = g;
-      document.getElementById('statBadges').innerText = b;
-      document.getElementById('statDeaths').innerText = d;
-      document.getElementById('editGame').setAttribute('value', g);
-      document.getElementById('editBadges').setAttribute('value', b);
-      document.getElementById('editDeaths').setAttribute('value', d);
-      markUnsavedChanges(true);
-      toggleAdminDrawer(false);
-    }
+   const g = document.getElementById('editGame').value;
+   const b = document.getElementById('editBadges').value;
+   const d = document.getElementById('editDeaths').value;
+   document.getElementById('statGame').innerText = g;
+   document.getElementById('statBadges').innerText = b;
+   document.getElementById('statDeaths').innerText = d;
+   document.getElementById('editGame').setAttribute('value', g);
+   document.getElementById('editBadges').setAttribute('value', b);
+   document.getElementById('editDeaths').setAttribute('value', d);
+ }
+    
 
     function saveGhConfig() {
       localStorage.setItem('r01_gh_owner', document.getElementById('ghOwner').value.trim());
@@ -2429,36 +2585,24 @@
       const owner = localStorage.getItem('r01_gh_owner');
       const repo = localStorage.getItem('r01_gh_repo');
       const token = localStorage.getItem('r01_gh_token');
-      const btns = [
-        document.getElementById('floatingPublishBtn'),
-        document.getElementById('drawerPublishBtn')
-      ].filter(Boolean);
+      const msg = document.getElementById('adminMsg');
 
       if (!owner || !repo || !token) {
-        toggleAdminDrawer(true);
-        switchAdminTab('tabGithub', document.querySelectorAll('.admin-tab')[4]);
-        alert('Primero configura tu usuario, repositorio y token de GitHub.');
+        msg.innerText = '⚠️ Primero configura tu usuario, repo y token en la pestaña "⚙️ Auto-GitHub".';
         return;
       }
 
-      btns.forEach(b => b.innerText = '⏳ Subiendo...');
+      if (document.getElementById('pokeNick').value.trim()) {
+        addPokemonLive(false);
+        cancelEditMode();
+      }
+      applyStatsLive();
 
       const clone = document.documentElement.cloneNode(true);
-      clone.querySelector('body').classList.remove('admin-mode');
-      clone.querySelectorAll('.quick-admin-bar').forEach(el => el.remove());
-      clone.querySelectorAll('head style').forEach((s, idx) => { if (idx > 0 && !s.innerHTML.trim()) s.remove(); });
       clone.querySelector('#adminDrawer').classList.remove('open');
       clone.querySelector('#adminFab').style.display = 'none';
-      if (clone.querySelector('#floatingPublishBtn')) {
-        clone.querySelector('#floatingPublishBtn').style.display = 'none';
-        clone.querySelector('#floatingPublishBtn').classList.remove('has-changes');
-        clone.querySelector('#floatingPublishBtn').innerText = '🚀 Commit Changes';
-      }
-      if (clone.querySelector('#drawerPublishBtn')) {
-        clone.querySelector('#drawerPublishBtn').classList.remove('has-changes');
-        clone.querySelector('#drawerPublishBtn').innerText = '🚀 Commit Changes';
-      }
       clone.querySelector('#pokedexIntro').classList.remove('opened');
+      // Forzar que la web pública siempre arranque en la primera pestaña (Equipo)
       clone.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
       clone.querySelectorAll('.section').forEach((s, i) => s.classList.toggle('active', i === 0));
       clone.querySelectorAll('.dex-ac-menu').forEach(m => { m.innerHTML = ''; m.classList.remove('open'); });
@@ -2470,6 +2614,9 @@
 
       const fullHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
 
+      msg.innerText = '⏳ Subiendo cambios a GitHub...';
+      if (document.getElementById('manageMsg')) document.getElementById('manageMsg').innerText = msg.innerText;
+
       try {
         const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/index.html`;
         const getRes = await fetch(apiUrl, { headers: { Authorization: `token ${token}` } });
@@ -2478,7 +2625,10 @@
         const encoded = btoa(unescape(encodeURIComponent(fullHtml)));
         const putRes = await fetch(apiUrl, {
           method: 'PUT',
-          headers: { Authorization: `token ${token}`, 'Content-Type': 'application/json' },
+          headers: {
+            Authorization: `token ${token}`,
+            'Content-Type': 'application/json'
+          },
           body: JSON.stringify({
             message: 'Actualización Pokédex desde Panel Admin',
             content: encoded,
@@ -2487,17 +2637,15 @@
         });
 
         if (!putRes.ok) throw new Error('Error al guardar en GitHub');
-        markUnsavedChanges(false);
-        btns.forEach(b => b.innerText = '✅ ¡Publicado!');
-        setTimeout(() => { if (!hasUnsavedChanges) btns.forEach(b => b.innerText = '🚀 Commit Changes'); }, 3500);
-      } catch {
-        btns.forEach(b => b.innerText = '❌ Error al subir');
-        alert('Error al conectar con GitHub. Revisa tu Token y nombre de repo.');
+        msg.innerText = '🚀 ¡Publicado en GitHub! Tardará ~30 segundos en verse en vivo.';
+        if (document.getElementById('manageMsg')) document.getElementById('manageMsg').innerText = msg.innerText;
+      } catch (e) {
+        msg.innerText = '❌ Error al conectar con GitHub. Revisa tu Token y nombre de repo.';
       }
     }
 
     /* =======================================================
-       GESTIÓN DE POKÉMON EXISTENTES
+       GESTIÓN: EDITAR, ELIMINAR Y MOVER POKÉMON EXISTENTES
        ======================================================= */
     function editPokemonCard(gridId, index) {
       const grid = document.getElementById(gridId);
@@ -2537,14 +2685,16 @@
       document.getElementById('pokeNature').value = card.dataset.nature || '';
       document.getElementById('pokeAbility').value = card.dataset.ability || '';
       const moves = (card.dataset.moves || '').split(',').map(m => m.trim());
-      ['1', '2', '3', '4'].forEach((n, i) => {
-        document.getElementById(`pokeMove${n}`).value = (moves[i] && moves[i] !== '-') ? moves[i] : '';
-      });
+      document.getElementById('pokeMove1').value = (moves[0] && moves[0] !== '-') ? moves[0] : '';
+      document.getElementById('pokeMove2').value = (moves[1] && moves[1] !== '-') ? moves[1] : '';
+      document.getElementById('pokeMove3').value = (moves[2] && moves[2] !== '-') ? moves[2] : '';
+      document.getElementById('pokeMove4').value = (moves[3] && moves[3] !== '-') ? moves[3] : '';
 
       const firstTabBtn = document.querySelector('.admin-tab');
       switchAdminTab('tabAddPoke', firstTabBtn);
-      document.getElementById('btnSavePoke').innerText = '💾 Aplicar cambios';
+      document.getElementById('btnSavePoke').innerText = '💾 Guardar cambios del Pokémon';
       document.getElementById('btnCancelEdit').style.display = 'inline-block';
+      document.getElementById('adminMsg').innerText = `✏️ Editando a ${rawNick}. Modifica los campos y pulsa "Guardar cambios del Pokémon".`;
     }
 
     function renderManageList() {
@@ -2561,11 +2711,10 @@
       sections.forEach(sec => {
         const grid = document.getElementById(sec.id);
         if (!grid) return;
-        const cards = Array.from(grid.children).filter(c => !c.classList.contains('empty'));
+        const cards = Array.from(grid.children);
         html += `<div style="font-size:0.78rem; font-weight:800; color:#facc15; margin-top:6px;">${sec.title} (${cards.length})</div>`;
 
-        Array.from(grid.children).forEach((card, idx) => {
-          if (card.classList.contains('empty')) return;
+        cards.forEach((card, idx) => {
           const img = card.querySelector('img')?.src || '';
           const nick = card.querySelector('h3')?.innerText || 'Sin mote';
           const species = card.querySelector('.poke-species')?.innerText || '';
@@ -2580,16 +2729,17 @@
                 </div>
               </div>
               <div style="display:flex; gap:4px; flex-shrink:0;">
-                <button onclick="editPokemonCard('${sec.id}', ${idx})" style="background:#a855f7; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">✏️</button>
-                ${sec.id !== 'teamGrid' ? `<button onclick="movePokemonCard('${sec.id}', ${idx}, 'teamGrid')" style="background:#38bdf8; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">⚡</button>` : ''}
-                ${sec.id !== 'pcGrid' ? `<button onclick="movePokemonCard('${sec.id}', ${idx}, 'pcGrid')" style="background:#facc15; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">💻</button>` : ''}
-                ${sec.id !== 'graveGrid' ? `<button onclick="movePokemonCard('${sec.id}', ${idx}, 'graveGrid')" style="background:#64748b; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">🕊️</button>` : ''}
-                <button onclick="deletePokemonCard('${sec.id}', ${idx})" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
+                <button title="Editar datos de este Pokémon" onclick="editPokemonCard('${sec.id}', ${idx})" style="background:#a855f7; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">✏️</button>
+                ${sec.id !== 'teamGrid' ? `<button title="Mover al Equipo" onclick="movePokemonCard('${sec.id}', ${idx}, 'teamGrid')" style="background:#38bdf8; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">⚡</button>` : ''}
+                ${sec.id !== 'pcGrid' ? `<button title="Mover al PC" onclick="movePokemonCard('${sec.id}', ${idx}, 'pcGrid')" style="background:#facc15; color:#090d16; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">💻</button>` : ''}
+                ${sec.id !== 'graveGrid' ? `<button title="Mandar al Cementerio" onclick="movePokemonCard('${sec.id}', ${idx}, 'graveGrid')" style="background:#64748b; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">🕊️</button>` : ''}
+                <button title="Eliminar definitivamente" onclick="deletePokemonCard('${sec.id}', ${idx})" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
               </div>
             </div>
           `;
         });
       });
+
       container.innerHTML = html;
     }
 
@@ -2598,11 +2748,11 @@
       const card = grid?.children[index];
       if (!card) return;
       const nick = card.querySelector('h3')?.innerText || 'este Pokémon';
-      if (!confirm(`¿Eliminar a ${nick}?`)) return;
+      if (!confirm(`¿Seguro que quieres eliminar a ${nick}?`)) return;
       card.remove();
-      injectQuickAdminControls();
       renderManageList();
-      markUnsavedChanges(true);
+      const m = document.getElementById('manageMsg');
+      if (m) m.innerText = `🗑️ ${nick} eliminado. Pulsa "Guardar cambios en GitHub".`;
     }
 
     function movePokemonCard(fromGridId, index, toGridId) {
@@ -2651,24 +2801,40 @@
 
       if (toGridId === 'teamGrid') {
         newCard.className = 'poke-card' + (isShiny ? ' shiny' : '');
-        newCard.innerHTML = `<div class="sprite-box"><img src="${spriteUrl}" alt="${species}"></div><div class="poke-info"><h3>${nick}</h3><div class="poke-species">${species}</div><div class="poke-meta">${meta}</div></div>`;
+        newCard.innerHTML = `
+          <div class="sprite-box"><img src="${spriteUrl}" alt="${species}"></div>
+          <div class="poke-info">
+            <h3>${nick}</h3>
+            <div class="poke-species">${species}</div>
+            <div class="poke-meta">${meta}</div>
+          </div>`;
       } else {
         newCard.className = (toGridId === 'pcGrid' ? 'pc-card' : 'grave-card') + (isShiny ? ' shiny' : '');
-        newCard.innerHTML = `<img src="${spriteUrl}" alt="${species}"><h3>${nick}</h3><div class="poke-species">${species}</div><div class="poke-meta">${meta}</div>`;
+        newCard.innerHTML = `
+          <img src="${spriteUrl}" alt="${species}">
+          <h3>${nick}</h3>
+          <div class="poke-species">${species}</div>
+          <div class="poke-meta">${meta}</div>`;
       }
 
       toGrid.appendChild(newCard);
       card.remove();
-      injectQuickAdminControls();
       renderManageList();
-      markUnsavedChanges(true);
+      const m = document.getElementById('manageMsg');
+      if (m) m.innerText = `✅ ${nick} movido y actualizado. Pulsa "Guardar cambios en GitHub".`;
     }
 
     /* =======================================================
-       GESTIÓN DE BITÁCORA
+       GESTIÓN DE BITÁCORA (AÑADIR, EDITAR Y BORRAR CAPÍTULOS)
        ======================================================= */
     let editingLogIndex = null;
-    const BADGE_LABELS = { catch: 'Captura', gym: 'Gimnasio', safe: 'Superado', death: 'Baja' };
+
+    const BADGE_LABELS = {
+      catch: 'Captura',
+      gym: 'Gimnasio',
+      safe: 'Superado',
+      death: 'Baja'
+    };
 
     function getTodayEs() {
       const months = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
@@ -2678,7 +2844,7 @@
 
     function cancelLogEdit() {
       editingLogIndex = null;
-      document.getElementById('btnSaveLog').innerText = '✅ Aplicar en pantalla';
+      document.getElementById('btnSaveLog').innerText = '➕ Añadir capítulo';
       document.getElementById('btnCancelLogEdit').style.display = 'none';
       document.getElementById('logTitleInput').value = '';
       document.getElementById('logDateInput').value = getTodayEs();
@@ -2692,26 +2858,14 @@
     }
 
     async function resolveLogSpriteUrl(rawQuery, isShiny) {
-      const raw = rawQuery.trim();
-      if (!raw) return '';
-      if (raw.startsWith('http')) return raw;
-
+      const q = rawQuery.trim().toLowerCase().replace(/\s+/g, '-');
+      if (!q) return '';
+      if (q.startsWith('http')) return q;
       const shinyPath = isShiny ? 'shiny/' : '';
-      if (/^\d+$/.test(raw)) {
-        return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${shinyPath}${raw}.png`;
+      if (/^\d+$/.test(q)) {
+        return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${shinyPath}${q}.png`;
       }
-
-      const nq = normText(raw);
-      const trMatch = dexTrainers.find(t => normText(t.n) === nq || normText(t.raw) === nq);
-      if (trMatch) return trMatch.url;
-
-      const pkMatch = dexPokemon.find(p => normText(p.n) === nq);
-      if (pkMatch) {
-        return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${shinyPath}${pkMatch.id}.png`;
-      }
-
       try {
-        const q = raw.toLowerCase().replace(/\s+/g, '-');
         const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${q}`);
         if (!res.ok) return '';
         const data = await res.json();
@@ -2739,37 +2893,44 @@
         return;
       }
 
-      document.getElementById('logMsg').innerText = '⏳ Aplicando...';
+      document.getElementById('logMsg').innerText = '⏳ Guardando capítulo...';
       const spriteUrl = await resolveLogSpriteUrl(spriteRaw, spriteShiny);
 
-      const badgeHtml = badgeType ? `<span class="badge ${badgeType}" data-btype="${badgeType}">${BADGE_LABELS[badgeType]}</span>` : '';
-      const btnHtml = (btnText && btnUrl) ? `<a href="${btnUrl}" target="_blank" class="vote-cta">${btnText}</a>` : '';
+      const badgeHtml = badgeType
+        ? `<span class="badge ${badgeType}" data-btype="${badgeType}">${BADGE_LABELS[badgeType]}</span>`
+        : '';
+      const btnHtml = (btnText && btnUrl)
+        ? `\n              <a href="${btnUrl}" target="_blank" class="vote-cta">${btnText}</a>`
+        : '';
       const spriteHtml = spriteUrl
-        ? `<div class="sprite-box" data-raw-sprite="${spriteRaw}" style="width:68px; height:68px; border:1px solid ${spriteShiny ? '#facc15' : 'var(--border-color)'};"><img src="${spriteUrl}" alt="Sprite capítulo" style="width:64px; height:64px; image-rendering:pixelated;"></div>`
+        ? `\n            <div class="sprite-box" data-raw-sprite="${spriteRaw}" style="width:68px; height:68px; border:1px solid ${spriteShiny ? '#facc15' : 'var(--border-color)'};">\n              <img src="${spriteUrl}" alt="Sprite capítulo" style="width:64px; height:64px; image-rendering:pixelated;">\n            </div>`
         : '';
 
       const cardHtml = `
-        <div class="log-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
-          <div style="flex:1; min-width:0;">
-            <div class="log-header">
-              <span class="log-title">${title}</span>
-              <div style="display:flex; align-items:center; gap:8px;">${badgeHtml}<span class="log-date">${date}</span></div>
-            </div>
-            <p>${body.replace(/\n/g, '<br>')}</p>${btnHtml}
-          </div>${spriteHtml}
-        </div>`;
+          <div class="log-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+            <div style="flex:1; min-width:0;">
+              <div class="log-header">
+                <span class="log-title">${title}</span>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  ${badgeHtml}
+                  <span class="log-date">${date}</span>
+                </div>
+              </div>
+              <p>${body.replace(/\n/g, '<br>')}</p>${btnHtml}
+            </div>${spriteHtml}
+          </div>`;
 
       if (editingLogIndex !== null && list.children[editingLogIndex]) {
         list.children[editingLogIndex].outerHTML = cardHtml.trim();
+        cancelLogEdit();
+        document.getElementById('logMsg').innerText = '✏️ Capítulo actualizado. Pulsa "Publicar en GitHub" para guardar.';
       } else {
         list.insertAdjacentHTML('afterbegin', cardHtml);
+        cancelLogEdit();
+        document.getElementById('logMsg').innerText = '✅ Capítulo añadido arriba de la Bitácora. Pulsa "Publicar en GitHub".';
       }
 
-      cancelLogEdit();
-      injectQuickAdminControls();
       renderLogManageList();
-      markUnsavedChanges(true);
-      document.getElementById('logMsg').innerText = '✅ Capítulo aplicado en pantalla. Pulsa "🚀 Commit Changes" arriba para publicar.';
     }
 
     function editLogEntry(index) {
@@ -2783,7 +2944,9 @@
 
       const badgeEl = card.querySelector('.badge');
       let bType = badgeEl?.dataset.btype || '';
-      if (!bType && badgeEl) ['catch', 'gym', 'safe', 'death'].forEach(t => { if (badgeEl.classList.contains(t)) bType = t; });
+      if (!bType && badgeEl) {
+        ['catch', 'gym', 'safe', 'death'].forEach(t => { if (badgeEl.classList.contains(t)) bType = t; });
+      }
       document.getElementById('logBadgeInput').value = bType;
 
       const pEl = card.querySelector('p');
@@ -2798,8 +2961,9 @@
       document.getElementById('logSpriteInput').value = spBox?.dataset.rawSprite || (spImg ? spImg.src : '');
       document.getElementById('logSpriteShiny').checked = spImg ? spImg.src.includes('/shiny/') : false;
 
-      document.getElementById('btnSaveLog').innerText = '💾 Aplicar cambios';
+      document.getElementById('btnSaveLog').innerText = '💾 Guardar cambios';
       document.getElementById('btnCancelLogEdit').style.display = 'inline-block';
+      document.getElementById('logMsg').innerText = '✏️ Editando capítulo...';
     }
 
     function deleteLogEntry(index) {
@@ -2807,18 +2971,20 @@
       const card = list?.children[index];
       if (!card) return;
       const title = card.querySelector('.log-title')?.innerText || 'este capítulo';
-      if (!confirm(`¿Borrar "${title}"?`)) return;
+      if (!confirm(`¿Seguro que quieres borrar "${title}"?`)) return;
       card.remove();
-      injectQuickAdminControls();
       renderLogManageList();
-      markUnsavedChanges(true);
+      document.getElementById('logMsg').innerText = '🗑️ Capítulo eliminado. Pulsa "Publicar en GitHub".';
     }
 
     function renderLogManageList() {
       const container = document.getElementById('logManageList');
       const list = document.getElementById('logList');
       if (!container || !list) return;
-      if (!document.getElementById('logDateInput').value) document.getElementById('logDateInput').value = getTodayEs();
+
+      if (!document.getElementById('logDateInput').value) {
+        document.getElementById('logDateInput').value = getTodayEs();
+      }
 
       const cards = Array.from(list.children);
       if (!cards.length) {
@@ -2836,13 +3002,21 @@
               <div style="font-size:0.7rem; color:#94a3b8;">${date}</div>
             </div>
             <div style="display:flex; gap:4px; flex-shrink:0;">
-              <button onclick="editLogEntry(${idx})" style="background:#a855f7; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">✏️</button>
-              <button onclick="deleteLogEntry(${idx})" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
+              <button title="Editar capítulo" onclick="editLogEntry(${idx})" style="background:#a855f7; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">✏️</button>
+              <button title="Borrar capítulo" onclick="deleteLogEntry(${idx})" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
             </div>
           </div>
         `;
       }).join('');
     }
   </script>
-</body>
-</html>
+
+
+
+
+
+
+
+
+
+</body></html>
