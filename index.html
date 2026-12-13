@@ -1048,7 +1048,7 @@
   <meta property="og:image" content="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/820.png">
   <meta property="og:url" content="https://ruta01.github.io">
   <meta name="twitter:card" content="summary_large_image">
-<style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style></head>
+<style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style></head>
 <body>
 
   <!-- INTRO POKÉDEX -->
@@ -1138,6 +1138,28 @@
           </div>
 
           
+
+          <div class="poke-card" data-nature="Huraña" data-ability="Entusiasmo" data-moves="Golpe Kárate, Meteorobola, Pistola Agua, Gas Corrosivo" data-story="Capturado en Ruta 1. Mote propuesto por @ShalvDraws_.">
+            <div class="sprite-box">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/946.png" alt="Bramblin">
+            </div>
+            <div class="poke-info">
+              <h3>Shalv</h3>
+              <div class="poke-species">Bramblin • Nv. 5</div>
+              <div class="poke-meta">Ruta 1 • Por @ShalvDraws_</div>
+            </div>
+          </div>
+
+          <div class="poke-card" data-nature="Huraña" data-ability="Entusiasmo" data-moves="Golpe Kárate, Meteorobola, Pistola Agua, Gas Corrosivo" data-story="Capturado en Ruta 1. Mote propuesto por @ShalvDraws_.">
+            <div class="sprite-box">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/946.png" alt="Bramblin">
+            </div>
+            <div class="poke-info">
+              <h3>Shalv</h3>
+              <div class="poke-species">Bramblin • Nv. 5</div>
+              <div class="poke-meta">Ruta 1 • Por @ShalvDraws_</div>
+            </div>
+          </div>
 </div>
 
         <!-- CAJA DEL PC (RESERVAS) -->
@@ -1188,14 +1210,7 @@
           
           
           
-          <div class="log-card">
-            <div class="log-header">
-              <span class="log-title">Capítulo 0: PRÓXIMAMENTE...</span>
-              <span class="log-date">12 DIC 2026</span>
-            </div>
-            <p>🏗️🚧En construcción...🚧🏗️</p>
-            <a href="https://x.com/Ruta01_" target="_blank" class="vote-cta">Mi perfil de X →</a>
-          </div>
+          
         </div>
       </section>
 
@@ -1338,15 +1353,15 @@
       </div>
 
       <div class="admin-tabs">
-        <button class="admin-tab" onclick="switchAdminTab('tabAddPoke', this)">➕ Añadir</button>
+        <button class="admin-tab active" onclick="switchAdminTab('tabAddPoke', this)">➕ Añadir</button>
         <button class="admin-tab" onclick="switchAdminTab('tabManage', this); renderManageList()">🗑️ Gestionar</button>
-        <button class="admin-tab active" onclick="switchAdminTab('tabLog', this); renderLogManageList()">📖 Bitácora</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabLog', this); renderLogManageList()">📖 Bitácora</button>
         <button class="admin-tab" onclick="switchAdminTab('tabStats', this)">📊 Marcador</button>
         <button class="admin-tab" onclick="switchAdminTab('tabGithub', this)">⚙️ Auto-GitHub</button>
       </div>
 
       <!-- PESTAÑA 1: AÑADIR POKÉMON CON BUSCADOR ROTOMDEX -->
-      <div id="tabAddPoke" class="admin-tab-content" style="display: none;">
+      <div id="tabAddPoke" class="admin-tab-content" style="display: block;">
         <div class="admin-field full">
           <label>🔍 Buscar Pokémon en PokeAPI (ej: charizard, zoroark-hisui, sandslash-alola, toxtricity-low-key)</label>
           <div style="display:flex; gap:6px;">
@@ -1356,9 +1371,9 @@
         </div>
 
         <div class="sprite-preview-bar">
-          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Preview">
+          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/946.png" alt="Preview">
           <div style="flex:1; font-size:0.82rem;">
-            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">✅ Encontrado: Charmander (ID: 4)</div>
+            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">✅ Encontrado: Bramblin (ID: 946)</div>
             <div id="dexCatalogStatus" style="font-size:0.72rem; color:#94a3b8; margin-top:2px;">⚡ RotomDex lista (920 ataques y 313 habilidades)</div>
             <label style="display:inline-flex; align-items:center; gap:6px; margin-top:4px; cursor:pointer; color:#facc15; font-weight:700;">
               <input type="checkbox" id="isShinyCheck" onchange="updatePreviewSprite()"> ✨ Versión Shiny
@@ -1407,7 +1422,7 @@
           <div class="admin-field">
             <label>✨ Habilidad (del Pokémon o catálogo)</label>
             <div class="dex-ac-wrap">
-              <input type="text" id="pokeAbility" autocomplete="off" placeholder="⭐ Mar Llamas / Poder Solar">
+              <input type="text" id="pokeAbility" autocomplete="off" placeholder="⭐ Surcavientos / Allanamiento">
               <div class="dex-ac-menu" id="menuAbility"></div>
             </div>
           </div>
@@ -1460,7 +1475,7 @@
         <div id="manageMsg" style="margin-top:0.6rem; font-size:0.8rem; color:#4ade80;"></div>
       </div>
 <!-- PESTAÑA BITÁCORA -->
-      <div id="tabLog" class="admin-tab-content" style="display: block;">
+      <div id="tabLog" class="admin-tab-content" style="display: none;">
         <div class="admin-grid">
           <div class="admin-field full">
             <label>Título del Capítulo</label>
