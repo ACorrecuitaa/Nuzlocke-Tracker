@@ -1194,17 +1194,18 @@
           
 </div>
       </section>
-
       <!-- SECCIÓN 2: BITÁCORA DE CAPÍTULOS -->
       <section id="bitacora" class="section">
         <h2 class="section-title">Crónica de la Aventura</h2>
-        <div class="log-card">
-          <div class="log-header">
-            <span class="log-title">Capítulo 0: PRÓXIMAMENTE...</span>
-            <span class="log-date">12 DIC 2026</span>
+        <div id="logList">
+          <div class="log-card">
+            <div class="log-header">
+              <span class="log-title">Capítulo 0: PRÓXIMAMENTE...</span>
+              <span class="log-date">12 DIC 2026</span>
+            </div>
+            <p>🏗️🚧En construcción...🚧🏗️</p>
+            <a href="https://x.com/Ruta01_" target="_blank" class="vote-cta">Mi perfil de X →</a>
           </div>
-          <p>🏗️🚧En construcción...🚧🏗️</p>
-          <a href="https://x.com/Ruta01_" target="_blank" class="vote-cta">Mi perfil de X →</a>
         </div>
       </section>
 
@@ -1354,9 +1355,10 @@
       </div>
 
       <div class="admin-tabs">
-        <button class="admin-tab" onclick="switchAdminTab('tabAddPoke', this)">➕ Añadir</button>
+        <button class="admin-tab active" onclick="switchAdminTab('tabAddPoke', this)">➕ Añadir</button>
         <button class="admin-tab" onclick="switchAdminTab('tabManage', this); renderManageList()">🗑️ Gestionar</button>
-        <button class="admin-tab active" onclick="switchAdminTab('tabStats', this)">📊 Marcador</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabLog', this); renderLogManageList()">📖 Bitácora</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabStats', this)">📊 Marcador</button>
         <button class="admin-tab" onclick="switchAdminTab('tabGithub', this)">⚙️ Auto-GitHub</button>
       </div>
 
@@ -1474,7 +1476,53 @@
         </div>
         <div id="manageMsg" style="margin-top:0.6rem; font-size:0.8rem; color:#4ade80;"></div>
       </div>
+<!-- PESTAÑA BITÁCORA -->
+      <div id="tabLog" class="admin-tab-content" style="display: none;">
+        <div class="admin-grid">
+          <div class="admin-field full">
+            <label>Título del Capítulo</label>
+            <input type="text" id="logTitleInput" placeholder="Ej: Capítulo 1: El inicio en Ciudad Engobe">
+          </div>
+          <div class="admin-field">
+            <label>Fecha</label>
+            <input type="text" id="logDateInput" placeholder="Ej: 13 DIC 2026">
+          </div>
+          <div class="admin-field">
+            <label>Etiqueta del evento</label>
+            <select id="logBadgeInput">
+              <option value="">Sin etiqueta</option>
+              <option value="catch">🔵 Captura clave</option>
+              <option value="gym">🟡 Combate de Gimnasio</option>
+              <option value="safe">🟢 Objetivo superado</option>
+              <option value="death">🔴 Baja en combate</option>
+            </select>
+          </div>
+          <div class="admin-field full">
+            <label>Crónica / Resumen del capítulo</label>
+            <textarea id="logBodyInput" rows="3" placeholder="Cuenta qué pasó en este tramo de la aventura..."></textarea>
+          </div>
+          <div class="admin-field">
+            <label>Texto del botón (opcional)</label>
+            <input type="text" id="logBtnTextInput" placeholder="Ej: Ver hilo en X →">
+          </div>
+          <div class="admin-field">
+            <label>Enlace del botón (opcional)</label>
+            <input type="text" id="logBtnUrlInput" placeholder="https://x.com/Ruta01_">
+          </div>
+        </div>
 
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:0.8rem;">
+          <button class="admin-btn gold" id="btnSaveLog" onclick="saveLogEntry()">➕ Añadir capítulo</button>
+          <button class="admin-btn green" onclick="publishToGithub()">🚀 Publicar en GitHub</button>
+          <button class="admin-btn" id="btnCancelLogEdit" style="display:none; background:#64748b; color:#fff;" onclick="cancelLogEdit()">✖ Cancelar</button>
+        </div>
+        <div id="logMsg" style="margin-top:0.5rem; font-size:0.8rem; color:#4ade80;"></div>
+
+        <div style="margin-top:1rem; border-top:1px solid var(--border-color); padding-top:0.8rem;">
+          <div style="font-size:0.78rem; font-weight:800; color:#facc15; margin-bottom:6px;">Capítulos publicados (el primero sale arriba):</div>
+          <div id="logManageList" style="display:flex; flex-direction:column; gap:6px; max-height:24vh; overflow-y:auto;"></div>
+        </div>
+      </div>
       <!-- PESTAÑA 3: MARCADOR -->
       <div id="tabStats" class="admin-tab-content" style="display: block;">
         <div class="admin-grid">
@@ -2316,6 +2364,8 @@
       if (clone.querySelector('#manageListContainer')) clone.querySelector('#manageListContainer').innerHTML = '';
       if (clone.querySelector('#adminMsg')) clone.querySelector('#adminMsg').innerText = '';
       if (clone.querySelector('#manageMsg')) clone.querySelector('#manageMsg').innerText = '';
+      if (clone.querySelector('#logManageList')) clone.querySelector('#logManageList').innerHTML = '';
+      if (clone.querySelector('#logMsg')) clone.querySelector('#logMsg').innerText = '';
 
       const fullHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
 
@@ -2527,6 +2577,157 @@
       renderManageList();
       const m = document.getElementById('manageMsg');
       if (m) m.innerText = `✅ ${nick} movido y actualizado. Pulsa "Guardar cambios en GitHub".`;
+    }
+    /* =======================================================
+       GESTIÓN DE BITÁCORA (AÑADIR, EDITAR Y BORRAR CAPÍTULOS)
+       ======================================================= */
+    let editingLogIndex = null;
+
+    const BADGE_LABELS = {
+      catch: 'Captura',
+      gym: 'Gimnasio',
+      safe: 'Superado',
+      death: 'Baja'
+    };
+
+    function getTodayEs() {
+      const months = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+      const d = new Date();
+      return `${String(d.getDate()).padStart(2, '0')} ${months[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function cancelLogEdit() {
+      editingLogIndex = null;
+      document.getElementById('btnSaveLog').innerText = '➕ Añadir capítulo';
+      document.getElementById('btnCancelLogEdit').style.display = 'none';
+      document.getElementById('logTitleInput').value = '';
+      document.getElementById('logDateInput').value = getTodayEs();
+      document.getElementById('logBadgeInput').value = '';
+      document.getElementById('logBodyInput').value = '';
+      document.getElementById('logBtnTextInput').value = '';
+      document.getElementById('logBtnUrlInput').value = '';
+      document.getElementById('logMsg').innerText = '';
+    }
+
+    function saveLogEntry() {
+      const list = document.getElementById('logList');
+      if (!list) return;
+
+      const title = document.getElementById('logTitleInput').value.trim();
+      const date = document.getElementById('logDateInput').value.trim() || getTodayEs();
+      const badgeType = document.getElementById('logBadgeInput').value;
+      const body = document.getElementById('logBodyInput').value.trim();
+      const btnText = document.getElementById('logBtnTextInput').value.trim();
+      const btnUrl = document.getElementById('logBtnUrlInput').value.trim();
+
+      if (!title || !body) {
+        document.getElementById('logMsg').innerText = '⚠️ Escribe al menos el título y el resumen del capítulo.';
+        return;
+      }
+
+      const badgeHtml = badgeType
+        ? `<span class="badge ${badgeType}" data-btype="${badgeType}">${BADGE_LABELS[badgeType]}</span>`
+        : '';
+      const btnHtml = (btnText && btnUrl)
+        ? `\n            <a href="${btnUrl}" target="_blank" class="vote-cta">${btnText}</a>`
+        : '';
+
+      const cardHtml = `
+          <div class="log-card">
+            <div class="log-header">
+              <span class="log-title">${title}</span>
+              <div style="display:flex; align-items:center; gap:8px;">
+                ${badgeHtml}
+                <span class="log-date">${date}</span>
+              </div>
+            </div>
+            <p>${body.replace(/\n/g, '<br>')}</p>${btnHtml}
+          </div>`;
+
+      if (editingLogIndex !== null && list.children[editingLogIndex]) {
+        list.children[editingLogIndex].outerHTML = cardHtml.trim();
+        cancelLogEdit();
+        document.getElementById('logMsg').innerText = '✏️ Capítulo actualizado. Pulsa "Publicar en GitHub" para guardar.';
+      } else {
+        // Insertar arriba del todo para que el capítulo más reciente salga primero
+        list.insertAdjacentHTML('afterbegin', cardHtml);
+        cancelLogEdit();
+        document.getElementById('logMsg').innerText = '✅ Capítulo añadido arriba de la Bitácora. Pulsa "Publicar en GitHub".';
+      }
+
+      renderLogManageList();
+    }
+
+    function editLogEntry(index) {
+      const list = document.getElementById('logList');
+      const card = list?.children[index];
+      if (!card) return;
+
+      editingLogIndex = index;
+      document.getElementById('logTitleInput').value = card.querySelector('.log-title')?.innerText || '';
+      document.getElementById('logDateInput').value = card.querySelector('.log-date')?.innerText || getTodayEs();
+
+      const badgeEl = card.querySelector('.badge');
+      let bType = badgeEl?.dataset.btype || '';
+      if (!bType && badgeEl) {
+        ['catch', 'gym', 'safe', 'death'].forEach(t => { if (badgeEl.classList.contains(t)) bType = t; });
+      }
+      document.getElementById('logBadgeInput').value = bType;
+
+      const pEl = card.querySelector('p');
+      document.getElementById('logBodyInput').value = pEl ? pEl.innerHTML.replace(/<br\s*\/?>/gi, '\n') : '';
+
+      const linkEl = card.querySelector('.vote-cta');
+      document.getElementById('logBtnTextInput').value = linkEl ? linkEl.innerText : '';
+      document.getElementById('logBtnUrlInput').value = linkEl ? linkEl.getAttribute('href') : '';
+
+      document.getElementById('btnSaveLog').innerText = '💾 Guardar cambios';
+      document.getElementById('btnCancelLogEdit').style.display = 'inline-block';
+      document.getElementById('logMsg').innerText = '✏️ Editando capítulo...';
+    }
+
+    function deleteLogEntry(index) {
+      const list = document.getElementById('logList');
+      const card = list?.children[index];
+      if (!card) return;
+      const title = card.querySelector('.log-title')?.innerText || 'este capítulo';
+      if (!confirm(`¿Seguro que quieres borrar "${title}"?`)) return;
+      card.remove();
+      renderLogManageList();
+      document.getElementById('logMsg').innerText = '🗑️ Capítulo eliminado. Pulsa "Publicar en GitHub".';
+    }
+
+    function renderLogManageList() {
+      const container = document.getElementById('logManageList');
+      const list = document.getElementById('logList');
+      if (!container || !list) return;
+
+      if (!document.getElementById('logDateInput').value) {
+        document.getElementById('logDateInput').value = getTodayEs();
+      }
+
+      const cards = Array.from(list.children);
+      if (!cards.length) {
+        container.innerHTML = '<div style="font-size:0.78rem; color:#94a3b8;">Aún no hay capítulos publicados.</div>';
+        return;
+      }
+
+      container.innerHTML = cards.map((card, idx) => {
+        const title = card.querySelector('.log-title')?.innerText || 'Sin título';
+        const date = card.querySelector('.log-date')?.innerText || '';
+        return `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0f172a; border:1px solid #334155; border-radius:8px; padding:6px 10px;">
+            <div style="overflow:hidden;">
+              <div style="font-size:0.84rem; font-weight:700; color:#facc15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${title}</div>
+              <div style="font-size:0.7rem; color:#94a3b8;">${date}</div>
+            </div>
+            <div style="display:flex; gap:4px; flex-shrink:0;">
+              <button title="Editar capítulo" onclick="editLogEntry(${idx})" style="background:#a855f7; color:#fff; border:none; border-radius:6px; padding:4px 7px; font-weight:800; font-size:0.75rem; cursor:pointer;">✏️</button>
+              <button title="Borrar capítulo" onclick="deleteLogEntry(${idx})" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-weight:800; font-size:0.75rem; cursor:pointer;">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
   </script>
 
