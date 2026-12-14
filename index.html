@@ -1455,9 +1455,9 @@
       <section id="chat" class="section">
         <h2 class="section-title">💬 Rotom-Chat de la Comunidad</h2>
 
-        <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden;">
+        <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; overflow: visible;">
           <!-- Cabecera del chat -->
-          <div style="background: #090d16; padding: 0.7rem 1rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem;">
+          <div style="background: #090d16; padding: 0.7rem 1rem; border-bottom: 1px solid var(--border-color); border-radius: 14px 14px 0 0; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem;">
             <span style="color: var(--poke-blue); font-weight: 700;">📡 Sala en directo • Opina sobre el equipo, rutas y combates</span>
             <span id="chatOnlineStatus" style="color: #4ade80; font-weight: 700;">● Conectado</span>
           </div>
@@ -1468,25 +1468,21 @@
           </div>
 
           <!-- Barra para escribir -->
-          <div style="padding: 0.85rem; background: #090d16; border-top: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 0.5rem;">
-            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-              <select id="chatAvatarSelect" style="background: #1e293b; color: #fff; border: 1px solid var(--border-color); border-radius: 8px; padding: 0.45rem; font-size: 0.85rem;">
-                <option value="25">⚡ Pikachu</option>
-                <option value="5">🔥 Charmeleon</option>
-                <option value="10164">🌀 Slowpoke Galar</option>
-                <option value="126">🌋 Magmar</option>
-                <option value="28">🏜️ Sandslash</option>
-                <option value="67">💪 Machoke</option>
-                <option value="177">🔮 Natu</option>
-                <option value="636">🦋 Larvesta</option>
-                <option value="633">🐉 Deino</option>
-                <option value="479">📱 Rotom</option>
-              </select>
-              <input type="text" id="chatNickInput" maxlength="20" placeholder="Tu nombre o @usuario..." style="flex: 1; min-width: 140px; background: #1e293b; border: 1px solid var(--border-color); color: #fff; padding: 0.45rem 0.75rem; border-radius: 8px; font-size: 0.88rem;">
+          <div style="padding: 0.85rem; background: #090d16; border-top: 1px solid var(--border-color); border-radius: 0 0 14px 14px; display: flex; flex-direction: column; gap: 0.55rem;">
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+              <img id="chatAvatarPreview" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Avatar" style="width: 40px; height: 40px; image-rendering: pixelated; background: #1e293b; border: 1px solid var(--border-color); border-radius: 8px; flex-shrink: 0;">
+              
+              <div class="dex-ac-wrap" style="flex: 1; min-width: 155px;">
+                <input type="text" id="chatPokeInput" autocomplete="off" placeholder="Tu Pokémon (ej: Gengar)..." style="width: 100%; background: #1e293b; border: 1px solid var(--border-color); color: #fff; padding: 0.45rem 0.75rem; border-radius: 8px; font-size: 0.88rem;">
+                <div class="dex-ac-menu" id="menuChatPoke"></div>
+              </div>
+
+              <input type="text" id="chatNickInput" maxlength="20" placeholder="Tu nombre o @usuario..." style="flex: 1; min-width: 145px; background: #1e293b; border: 1px solid var(--border-color); color: #fff; padding: 0.45rem 0.75rem; border-radius: 8px; font-size: 0.88rem;">
             </div>
+
             <div style="display: flex; gap: 0.5rem;">
               <input type="text" id="chatMsgInput" maxlength="240" placeholder="Escribe tu mensaje para la comunidad..." onkeydown="if(event.key==='Enter') sendCommunityMessage()" style="flex: 1; background: #1e293b; border: 1px solid var(--border-color); color: #fff; padding: 0.55rem 0.8rem; border-radius: 8px; font-size: 0.9rem;">
-              <button onclick="sendCommunityMessage()" style="background: var(--poke-blue); color: #090d16; border: none; border-radius: 8px; padding: 0 1.1rem; font-weight: 800; cursor: pointer;">Enviar ➤</button>
+              <button id="chatSendBtn" onclick="sendCommunityMessage()" style="background: var(--poke-blue); color: #090d16; border: none; border-radius: 8px; padding: 0 1.1rem; font-weight: 800; cursor: pointer;">Enviar ➤</button>
             </div>
           </div>
         </div>
@@ -3028,10 +3024,86 @@
       }).join('');
     }
     /* =======================================================
-       ROTOM-CHAT EN TIEMPO REAL (SIN REGISTRO)
+       ROTOM-CHAT EN TIEMPO REAL (CON BUSCADOR POKÉMON)
        ======================================================= */
-    const FIREBASE_CHAT_URL = "https://pokedex-chat-51781-default-rtdb.firebaseio.com";
+    const FIREBASE_CHAT_URL = "https://pokedex-chat-51781-default-rtdb.firebaseio.com"; // <-- Si tu URL en Datos acaba en .firebasedatabase.app, pégala aquí
     let lastChatHash = "";
+    let selectedChatAvatarId = "25";
+
+    function setChatAvatar(id, label) {
+      selectedChatAvatarId = String(id || "25");
+      const prev = document.getElementById("chatAvatarPreview");
+      if (prev) prev.src = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${selectedChatAvatarId}.png`;
+      if (label && document.getElementById("chatPokeInput")) {
+        document.getElementById("chatPokeInput").value = label;
+      }
+      localStorage.setItem("r01_chat_avatar", selectedChatAvatarId);
+      if (label) localStorage.setItem("r01_chat_poke_name", label);
+    }
+
+    async function resolveChatAvatarId() {
+      const input = document.getElementById("chatPokeInput");
+      if (!input) return selectedChatAvatarId;
+      const raw = input.value.trim();
+      if (!raw) return selectedChatAvatarId;
+      if (/^\d+$/.test(raw)) {
+        setChatAvatar(raw, raw);
+        return raw;
+      }
+      const nq = normText(raw);
+      const pkMatch = dexPokemon.find(p => normText(p.n) === nq);
+      if (pkMatch) {
+        setChatAvatar(pkMatch.id, pkMatch.n);
+        return String(pkMatch.id);
+      }
+      try {
+        const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${raw.toLowerCase().replace(/\s+/g, '-')}`);
+        if (res.ok) {
+          const data = await res.json();
+          setChatAvatar(data.id, raw);
+          return String(data.id);
+        }
+      } catch {}
+      return selectedChatAvatarId;
+    }
+
+    function setupChatPokeAutocomplete() {
+      const input = document.getElementById("chatPokeInput");
+      const menu = document.getElementById("menuChatPoke");
+      if (!input || !menu) return;
+
+      input.addEventListener("focus", async () => {
+        if (!dexCatalogLoaded) await initSpanishPokedexData();
+      });
+
+      input.addEventListener("input", async () => {
+        if (!dexCatalogLoaded) await initSpanishPokedexData();
+        const nq = normText(input.value.trim());
+        if (!nq) { menu.classList.remove("open"); return; }
+
+        const matches = dexPokemon.filter(p => normText(p.n).includes(nq)).slice(0, 20);
+        if (!matches.length) { menu.classList.remove("open"); return; }
+
+        menu.innerHTML = matches.map(p => `
+          <div class="dex-ac-item" data-id="${p.id}" data-name="${p.n}">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${p.id}.png" style="width:32px; height:32px; image-rendering:pixelated;">
+              <strong>${p.n}</strong>
+            </div>
+            <span class="dex-tag" style="background:#38bdf8; color:#090d16;">#${String(p.id).padStart(3, '0')}</span>
+          </div>
+        `).join("");
+        menu.classList.add("open");
+
+        menu.querySelectorAll(".dex-ac-item").forEach(el => {
+          el.addEventListener("mousedown", (e) => {
+            e.preventDefault();
+            setChatAvatar(el.dataset.id, el.dataset.name);
+            menu.classList.remove("open");
+          });
+        });
+      });
+    }
 
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
@@ -3040,6 +3112,7 @@
     async function loadCommunityChat() {
       try {
         const res = await fetch(`${FIREBASE_CHAT_URL}/messages.json?orderBy="$key"&limitToLast=50`);
+        if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
         const box = document.getElementById("chatMessagesBox");
         const st = document.getElementById("chatOnlineStatus");
@@ -3077,16 +3150,16 @@
         }).join("");
 
         box.scrollTop = box.scrollHeight;
-      } catch {
+      } catch (err) {
         const st = document.getElementById("chatOnlineStatus");
-        if (st) { st.innerText = "● Reconectando..."; st.style.color = "#facc15"; }
+        if (st) { st.innerText = "● Error conexión"; st.style.color = "#ef4444"; }
       }
     }
 
     async function sendCommunityMessage() {
       const nickInput = document.getElementById("chatNickInput");
       const msgInput = document.getElementById("chatMsgInput");
-      const avatar = document.getElementById("chatAvatarSelect").value;
+      const sendBtn = document.getElementById("chatSendBtn");
 
       const nick = nickInput.value.trim();
       const text = msgInput.value.trim();
@@ -3094,27 +3167,37 @@
       if (!nick) { nickInput.focus(); alert("Pon tu nombre primero para hablar en el chat."); return; }
       if (!text) return;
 
+      sendBtn.disabled = true;
+      sendBtn.innerText = "⏳";
+
+      const avatarId = await resolveChatAvatarId();
       localStorage.setItem("r01_chat_nick", nick);
-      localStorage.setItem("r01_chat_avatar", avatar);
-      msgInput.value = "";
 
       const now = new Date();
       const timeStr = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
 
-      await fetch(`${FIREBASE_CHAT_URL}/messages.json`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          nick,
-          text,
-          avatar,
-          time: timeStr,
-          isAdmin: isAdminMode
-        })
-      });
-
-      lastChatHash = "";
-      loadCommunityChat();
+      try {
+        const res = await fetch(`${FIREBASE_CHAT_URL}/messages.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            nick,
+            text,
+            avatar: avatarId,
+            time: timeStr,
+            isAdmin: isAdminMode
+          })
+        });
+        if (!res.ok) throw new Error("No se pudo enviar (" + res.status + ")");
+        msgInput.value = "";
+        lastChatHash = "";
+        await loadCommunityChat();
+      } catch (err) {
+        alert("No se pudo enviar el mensaje. Revisa que la URL de Firebase y las Reglas estén publicadas.");
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.innerText = "Enviar ➤";
+      }
     }
 
     async function deleteCommunityMessage(id) {
@@ -3126,9 +3209,11 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       const savedNick = localStorage.getItem("r01_chat_nick");
-      const savedAv = localStorage.getItem("r01_chat_avatar");
+      const savedAv = localStorage.getItem("r01_chat_avatar") || "25";
+      const savedPokeName = localStorage.getItem("r01_chat_poke_name") || "";
       if (savedNick && document.getElementById("chatNickInput")) document.getElementById("chatNickInput").value = savedNick;
-      if (savedAv && document.getElementById("chatAvatarSelect")) document.getElementById("chatAvatarSelect").value = savedAv;
+      setChatAvatar(savedAv, savedPokeName);
+      setupChatPokeAutocomplete();
       loadCommunityChat();
       setInterval(loadCommunityChat, 3000);
     });
