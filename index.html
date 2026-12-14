@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
+<html lang="es"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ACorrecuita | Archivo Oficial de Nuzlockes</title>
@@ -1093,7 +1092,7 @@
   <meta property="og:url" content="https://ruta01.github.io">
   <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body class="">
 
   <!-- INTRO POKÉDEX -->
   <div id="pokedexIntro" class="pokedex-intro">
@@ -1108,7 +1107,7 @@
   <!-- CABECERA -->
   <header>
     <div class="pokedex-lights">
-      <div class="lens-big" style="box-shadow: rgb(56, 189, 248) 0px 0px 18px;"></div>
+      <div class="lens-big" style="box-shadow: rgb(250, 204, 21) 0px 0px 18px;"></div>
       <div class="dot red"></div>
       <div class="dot yellow"></div>
       <div class="dot green"></div>
@@ -1134,17 +1133,17 @@
       </div>
       <div class="stat-box">
         <div class="stat-label">Medallas</div>
-        <div class="stat-value" id="statBadges">0 / 8</div>
+        <div class="stat-value" id="statBadges">1 / 4</div>
       </div>
       <div class="stat-box">
         <div class="stat-label">Bajas en Combate</div>
-        <div class="stat-value" id="statDeaths">0 🕊️</div>
+        <div class="stat-value" id="statDeaths">2 🕊️</div>
       </div>
     </div>
 
     <!-- CONSOLA DE ESTADO DEL MÓDULO POKÉDEX -->
-    <div class="pokedex-status-bar" id="pokedexConsole" style="color: rgb(56, 189, 248); border-color: rgb(56, 189, 248);">
-      <div><span class="status-pulse" id="consoleLed" style="background: rgb(56, 189, 248); box-shadow: rgb(56, 189, 248) 0px 0px 8px;"></span><span id="consoleText">SYS // MÓDULO: EQUIPO TITULAR Y PC</span></div>
+    <div class="pokedex-status-bar" id="pokedexConsole" style="color: rgb(250, 204, 21); border-color: rgb(250, 204, 21);">
+      <div><span class="status-pulse" id="consoleLed" style="background: rgb(250, 204, 21); box-shadow: rgb(250, 204, 21) 0px 0px 8px;"></span><span id="consoleText">LOG // ARCHIVO: CRÓNICA DE CAPÍTULOS</span></div>
       <div style="opacity: 0.6;">DEX-OS v2.6</div>
     </div>
 
@@ -1155,49 +1154,21 @@
       <button class="tab-btn" data-theme="red" data-color="#ef4444" data-label="MEM // REGISTRO: CAÍDOS EN COMBATE" onclick="openTab('cementerio', this)">🕊️ Cementerio</button>
       <button class="tab-btn" data-theme="green" data-color="#22c55e" data-label="CFG // SISTEMA: REGLAMENTO OFICIAL" onclick="openTab('reglas', this)">📜 Reglas</button>
       <button class="tab-btn" data-theme="purple" data-color="#c084fc" data-label="NET // RED: BUZÓN DE MOTES" onclick="openTab('motes', this)">🏷️ Buzón de Motes</button>
-      <button class="tab-btn" data-theme="blue" data-color="#38bdf8" data-label="COM // CANAL: ROTOM-CHAT COMUNITARIO" onclick="openTab('chat', this)">💬 Chat Comunidad</button>
     </nav>
 
     <div class="screen-viewport">
-      <div class="scan-beam scanning" id="scanBeam" style="background: rgb(56, 189, 248); box-shadow: rgb(56, 189, 248) 0px 0px 15px 4px;"></div>
+      <div class="scan-beam scanning" id="scanBeam" style="background: rgb(250, 204, 21); box-shadow: rgb(250, 204, 21) 0px 0px 15px 4px;"></div>
 
       <!-- SECCIÓN 1: EQUIPO ACTUAL -->
       <section id="equipo" class="section active">
         <h2 class="section-title">Equipo Titular (Máx. 6)</h2>
         <div class="team-grid" id="teamGrid">
-          <div class="poke-card" data-nature="Dócil" data-ability="Menos" data-moves="Absorber, Ataque Arena, Niebla Clara, Finta" data-story="Capturado en Inicial. Mote propuesto por @planeteiro3.">
-            <div class="sprite-box">
-              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Charmander">
-            </div>
-            <div class="poke-info">
-              <h3>Planeteiro</h3>
-              <div class="poke-species">Charmander • Nv. 13</div>
-              <div class="poke-meta">Inicial • Por @planeteiro3</div>
-            </div>
-          </div>
+          <div class="poke-card" data-nature="Dócil" data-ability="Títere Tóxico" data-moves="Ala Mortífera, Absorbefuerza, Niebla Clara, Furia Candente" data-story="Capturado en Inicial. Mote propuesto por @planeteiro3."><div class="sprite-box"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/5.png" alt="Charmeleon"></div><div class="poke-info"><h3>Planeteiro</h3><div class="poke-species">Charmeleon • Nv. 22</div><div class="poke-meta">Inicial • Por @planeteiro3</div></div></div>
 
-          <div class="poke-card" data-nature="Afable" data-ability="Multiescamas" data-moves="Ácido, Impresionar, Golpe Kárate, Relajo" data-story="Capturado en Escuela de Entrenadores. Mote propuesto por @Nany17535337149.">
-            <div class="sprite-box">
-              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/627.png" alt="Rufflet">
-            </div>
-            <div class="poke-info">
-              <h3>DAMIAN 23</h3>
-              <div class="poke-species">Rufflet • Nv. 13</div>
-              <div class="poke-meta">Escuela de Entrenadores • Por @Nany17535337149</div>
-            </div>
-          </div>
+          
 
-          <div class="poke-card" data-nature="Cauta" data-ability="Transportarrocas" data-moves="Arañazo, Onda Vacío, Picotazo Veneno, Rugido" data-story="Capturado en Ruta 2. Mote propuesto por @CandelRush.">
-            <div class="sprite-box">
-              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10164.png" alt="Slowpoke-galar">
-            </div>
-            <div class="poke-info">
-              <h3>ZED</h3>
-              <div class="poke-species">Slowpoke-galar • Nv. 16</div>
-              <div class="poke-meta">Ruta 2 • Por @CandelRush</div>
-            </div>
-          </div>
-        </div>
+          <div class="poke-card" data-nature="Cauta" data-ability="Transportarrocas" data-moves="Acróbata, Onda Vacío, Garra Metal, Giro Vil" data-story="Capturado en Ruta 2. Mote propuesto por @CandelRush."><div class="sprite-box"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10164.png" alt="Slowpoke-galar"></div><div class="poke-info"><h3>ZED</h3><div class="poke-species">Slowpoke-galar • Nv. 22</div><div class="poke-meta">Ruta 2 • Por @CandelRush</div></div></div>
+        <div class="poke-card" data-nature="Firme" data-ability="Flaqueza" data-moves="Última Palabra, Tierra Viva, Espabila, Lariat Oscuro" data-story="Capturado en Ruta 3. Mote propuesto por @4530Roberto."><div class="sprite-box"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/126.png" alt="Magmar"></div><div class="poke-info"><h3>Belial</h3><div class="poke-species">Magmar • Nv. 22</div><div class="poke-meta">Ruta 3 • Por @4530Roberto</div></div></div><div class="poke-card" data-nature="Miedosa" data-ability="Fuerza Cerebral" data-moves="Sustituto, Danza Acuática, Tajo Metralla, Puntada Sombría" data-story="Capturado en Jardines de Melemele. Mote propuesto por @SoyKanito."><div class="sprite-box"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/28.png" alt="Sandslash"></div><div class="poke-info"><h3>Kanito</h3><div class="poke-species">Sandslash • Nv. 22</div><div class="poke-meta">Jardines de Melemele • Por @SoyKanito</div></div></div><div data-nature="Dócil" data-ability="Audaz" data-moves="Látigo Ígneo, Puño Hielo, Garra Nociva, Chispa" data-story="Capturado en Colina Dequilate. Mote propuesto por @RedPKMN6." data-orig-route="Colina Dequilate" class="poke-card"><div class="sprite-box"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/67.png" alt="Machoke • Nv. 22"></div><div class="poke-info"><h3>Red</h3><div class="poke-species">Machoke • Nv. 22</div><div class="poke-meta">Colina Dequilate • Por @RedPKMN6</div></div></div><div data-nature="Modesta" data-ability="Electrogénesis" data-moves="Ácido, Furia Candente, Deseo, Ofrenda" data-story="Capturado en Colina Dequilate (Caldera Remota). Mote propuesto por @MrPinya_." data-orig-route="Colina Dequilate (Caldera Remota)" class="poke-card"><div class="sprite-box"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/177.png" alt="Natu • Nv. 22"></div><div class="poke-info"><h3>Japs</h3><div class="poke-species">Natu • Nv. 22</div><div class="poke-meta">Colina Dequilate (Caldera Remota) • Por @MrPinya_</div></div></div></div>
 
         <!-- CAJA DEL PC (RESERVAS) -->
         <div class="pc-header">
@@ -1205,13 +1176,130 @@
           <span style="font-size: 0.82rem; color: var(--text-muted);">Pulsa en cualquiera para ver su ficha</span>
         </div>
 
-        <div class="pc-grid" id="pcGrid"></div>
+        <div class="pc-grid" id="pcGrid"><div data-nature="Fuerte" data-ability="Teracambio" data-moves="Destructor, Furia Candente, Decalcomanía, Picadura" data-story="Capturado en Gruta Unemar. Mote propuesto por @ShalvDraws_." data-orig-route="Gruta Unemar" class="pc-card"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/636.png" alt="Larvesta • Nv. 22"><h3>Shalv2</h3><div class="poke-species">Larvesta • Nv. 22</div><div class="poke-meta">Gruta Unemar</div></div><div data-nature="Audaz" data-ability="Ventosas" data-moves="Impactrueno, Pico Taladro, Excavar, Dragoaliento" data-story="Capturado en Cueva Sotobosque. Mote propuesto por @venuslmao0." data-orig-route="Cueva Sotobosque" class="pc-card"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/633.png" alt="Deino • Nv. 22"><h3>Pirulín</h3><div class="poke-species">Deino • Nv. 22</div><div class="poke-meta">Cueva Sotobosque</div></div></div>
       </section>
 
       <!-- SECCIÓN 2: BITÁCORA DE CAPÍTULOS -->
       <section id="bitacora" class="section">
         <h2 class="section-title">Crónica de la Aventura</h2>
         <div id="logList">
+        <div class="log-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+          <div style="flex:1; min-width:0;">
+            <div class="log-header">
+              <span class="log-title">Colina Dequilate</span>
+              <div style="display:flex; align-items:center; gap:8px;"><span class="badge catch" data-btype="catch">Captura</span><span class="log-date">14 DIC 2026</span></div>
+            </div>
+            <p>En su zona exterior conseguimos a Japs!!</p><a href="https://x.com/Ruta01_/status/2132250956851011634?s=20" target="_blank" class="vote-cta">Carta de Presentación</a>
+          </div><div class="sprite-box" data-raw-sprite="177" style="width:68px; height:68px; border:1px solid var(--border-color);"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/177.png" alt="Sprite capítulo" style="width:64px; height:64px; image-rendering:pixelated;"></div>
+        </div>
+        <div class="log-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+          <div style="flex:1; min-width:0;">
+            <div class="log-header">
+              <span class="log-title">Colina Dequilate</span>
+              <div style="display:flex; align-items:center; gap:8px;"><span class="badge catch" data-btype="catch">Captura</span><span class="log-date">14 DIC 2026</span></div>
+            </div>
+            <p>En su interior capturamos a Red!!</p><a href="https://x.com/Ruta01_/status/2132249290261348589?s=20" target="_blank" class="vote-cta">Carta de Presentación</a>
+          </div><div class="sprite-box" data-raw-sprite="67" style="width:68px; height:68px; border:1px solid var(--border-color);"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/67.png" alt="Sprite capítulo" style="width:64px; height:64px; image-rendering:pixelated;"></div>
+        </div>
+        <div class="log-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+          <div style="flex:1; min-width:0;">
+            <div class="log-header">
+              <span class="log-title">Kahuna Kaudan</span>
+              <div style="display:flex; align-items:center; gap:8px;"><span class="badge safe" data-btype="safe">Superado</span><span class="log-date">13 DIC 2026</span></div>
+            </div>
+            <p>Completamos la batalla contra el Kaudan sin ningún fallecido a pesar de su poderoso Croconaw!!! CLÍNICO</p>
+          </div><div class="sprite-box" data-raw-sprite="159" style="width:68px; height:68px; border:1px solid var(--border-color);"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/159.png" alt="Sprite capítulo" style="width:64px; height:64px; image-rendering:pixelated;"></div>
+        </div>
+        <div class="log-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+          <div style="flex:1; min-width:0;">
+            <div class="log-header">
+              <span class="log-title">Pre Batalla Kaudan</span>
+              <div style="display:flex; align-items:center; gap:8px;"><span class="badge catch" data-btype="catch">Captura</span><span class="log-date">13 DIC 2026</span></div>
+            </div>
+            <p>Nuestro Kanito evolucionó en Sandslash!</p>
+          </div><div class="sprite-box" data-raw-sprite="28" style="width:68px; height:68px; border:1px solid var(--border-color);"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/28.png" alt="Sprite capítulo" style="width:64px; height:64px; image-rendering:pixelated;"></div>
+        </div>
+        <div class="log-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+          <div style="flex:1; min-width:0;">
+            <div class="log-header">
+              <span class="log-title">Gruta Unemar</span>
+              <div style="display:flex; align-items:center; gap:8px;"><span class="badge catch" data-btype="catch">Captura</span><span class="log-date">13 DIC 2026</span></div>
+            </div>
+            <p>Capturamos (otra vez) a Shalv!! Ahora con un 2!!!</p><a href="https://x.com/Ruta01_/status/2132234113868538139?s=20" target="_blank" class="vote-cta">Carta de Presentación</a>
+          </div><div class="sprite-box" data-raw-sprite="636" style="width:68px; height:68px; border:1px solid var(--border-color);"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/636.png" alt="Sprite capítulo" style="width:64px; height:64px; image-rendering:pixelated;"></div>
+        </div>
+        <div class="log-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+          <div style="flex:1; min-width:0;">
+            <div class="log-header">
+              <span class="log-title">Jardines de Melemele</span>
+              <div style="display:flex; align-items:center; gap:8px;"><span class="badge catch" data-btype="catch">Captura</span><span class="log-date">13 DIC 2026</span></div>
+            </div>
+            <p>Capturamos a un Sandshrew (Kanito)</p><a href="https://x.com/Ruta01_/status/2132230549049614672?s=20" target="_blank" class="vote-cta">Carta de Presentación</a>
+          </div><div class="sprite-box" data-raw-sprite="27" style="width:68px; height:68px; border:1px solid var(--border-color);"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/27.png" alt="Sprite capítulo" style="width:64px; height:64px; image-rendering:pixelated;"></div>
+        </div>
+        <div class="log-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+          <div style="flex:1; min-width:0;">
+            <div class="log-header">
+              <span class="log-title">Ruta 3</span>
+              <div style="display:flex; align-items:center; gap:8px;"><span class="badge catch" data-btype="catch">Captura</span><span class="log-date">13 DIC 2026</span></div>
+            </div>
+            <p>Capturamos un Magmar!! (Belial)</p><a href="https://x.com/Ruta01_/status/2132225561359454222?s=20" target="_blank" class="vote-cta">Carta de Presentación</a>
+          </div><div class="sprite-box" data-raw-sprite="126" style="width:68px; height:68px; border:1px solid var(--border-color);"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/126.png" alt="Sprite capítulo" style="width:64px; height:64px; image-rendering:pixelated;"></div>
+        </div>
+        <div class="log-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+          <div style="flex:1; min-width:0;">
+            <div class="log-header">
+              <span class="log-title">Cueva Sotobosque</span>
+              <div style="display:flex; align-items:center; gap:8px;"><span class="badge catch" data-btype="catch">Captura</span><span class="log-date">13 DIC 2026</span></div>
+            </div>
+            <p>Capturamos un Pseudolegendario! Deino (Pirulín)</p><a href="https://x.com/Ruta01_/status/2132222436775186449?s=20" target="_blank" class="vote-cta">Carta de Presentación</a>
+          </div><div class="sprite-box" data-raw-sprite="633" style="width:68px; height:68px; border:1px solid var(--border-color);"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/633.png" alt="Sprite capítulo" style="width:64px; height:64px; image-rendering:pixelated;"></div>
+        </div>
+        <div class="log-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+          <div style="flex:1; min-width:0;">
+            <div class="log-header">
+              <span class="log-title">Cueva Sotobosque</span>
+              <div style="display:flex; align-items:center; gap:8px;"><span class="badge safe" data-btype="safe">Superado</span><span class="log-date">13 DIC 2026</span></div>
+            </div>
+            <p>Superamos la Cueva Sotobosque contra el Porygon Dominante!</p>
+          </div><div class="sprite-box" data-raw-sprite="137" style="width:68px; height:68px; border:1px solid var(--border-color);"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/137.png" alt="Sprite capítulo" style="width:64px; height:64px; image-rendering:pixelated;"></div>
+        </div>
+        <div class="log-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+          <div style="flex:1; min-width:0;">
+            <div class="log-header">
+              <span class="log-title">Cueva Sotobosque</span>
+              <div style="display:flex; align-items:center; gap:8px;"><span class="badge death" data-btype="death">Baja</span><span class="log-date">13 DIC 2026</span></div>
+            </div>
+            <p>Rufflet falleció contra el dominante Porygon, DEP</p><a href="https://x.com/Ruta01_/status/2132219990505836952?s=20" target="_blank" class="vote-cta">Ver Publicación en X</a>
+          </div><div class="sprite-box" data-raw-sprite="627" style="width:68px; height:68px; border:1px solid var(--border-color);"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/627.png" alt="Sprite capítulo" style="width:64px; height:64px; image-rendering:pixelated;"></div>
+        </div>
+        <div class="log-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+          <div style="flex:1; min-width:0;">
+            <div class="log-header">
+              <span class="log-title">EVOLUCIÓN PLANETEIRO</span>
+              <div style="display:flex; align-items:center; gap:8px;"><span class="badge catch" data-btype="catch">Captura</span><span class="log-date">13 DIC 2026</span></div>
+            </div>
+            <p>Planeteiro evolucionó en Charmeleon!</p>
+          </div><div class="sprite-box" data-raw-sprite="5" style="width:68px; height:68px; border:1px solid var(--border-color);"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/5.png" alt="Sprite capítulo" style="width:64px; height:64px; image-rendering:pixelated;"></div>
+        </div>
+        <div class="log-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+          <div style="flex:1; min-width:0;">
+            <div class="log-header">
+              <span class="log-title">Cementerio de Hauoli</span>
+              <div style="display:flex; align-items:center; gap:8px;"><span class="log-date">13 DIC 2026</span></div>
+            </div>
+            <p>Nos apareció un Kricketot, pero murió sin querer por un soplido de Charmander</p>
+          </div><div class="sprite-box" data-raw-sprite="401" style="width:68px; height:68px; border:1px solid var(--border-color);"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/401.png" alt="Sprite capítulo" style="width:64px; height:64px; image-rendering:pixelated;"></div>
+        </div>
+        <div class="log-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+          <div style="flex:1; min-width:0;">
+            <div class="log-header">
+              <span class="log-title">Ruta 2</span>
+              <div style="display:flex; align-items:center; gap:8px;"><span class="badge catch" data-btype="catch">Captura</span><span class="log-date">13 DIC 2026</span></div>
+            </div>
+            <p>Capturamos un Slowpoke de Galar (ZED)</p><a href="https://x.com/Ruta01_/status/2132195546622517248?s=20" target="_blank" class="vote-cta">Carta de Presentación</a>
+          </div><div class="sprite-box" data-raw-sprite="slowpoke-galar" style="width:68px; height:68px; border:1px solid var(--border-color);"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10164.png" alt="Sprite capítulo" style="width:64px; height:64px; image-rendering:pixelated;"></div>
+        </div>
           <div class="log-card" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
             <div style="flex:1; min-width:0;">
               <div class="log-header">
@@ -1322,7 +1410,7 @@
             <div class="poke-species">Bramblin • Nv. 6</div>
             <div class="poke-meta">Dragonair de la Directora de la Escuela de Entrenadores</div>
           </div>
-        </div>
+        <div data-nature="Afable" data-ability="Multiescamas" data-moves="Danza Acuática, Impresionar, Golpe Kárate, Relajo" data-story="Caído en combate (Porygon dominante). Mote propuesto por @Nany17535337149." data-orig-route="Ruta desconocida" class="grave-card"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/627.png" alt="Rufflet • Nv. 18"><h3>DAMIAN 23</h3><div class="poke-species">Rufflet • Nv. 18</div><div class="poke-meta">Porygon dominante</div></div></div>
       </section>
 
       <!-- SECCIÓN 4: REGLAS -->
@@ -1357,82 +1445,81 @@
           <iframe src="https://tally.so/embed/jeB7PQ?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" width="100%" height="380" frameborder="0" marginheight="0" marginwidth="0" title="Buzón de Motes"></iframe>
         </div>
       </section>
-
-      <!-- SECCIÓN 6: ROTOM-CHAT COMUNITARIO -->
-      <section id="chat" class="section">
-        <h2 class="section-title">💬 Rotom-Chat de la Comunidad</h2>
-
-        <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden;">
-          <!-- Cabecera del chat -->
-          <div style="background: #090d16; padding: 0.7rem 1rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem;">
-            <span style="color: var(--poke-blue); font-weight: 700;">📡 Sala en directo • Opina sobre el equipo, rutas y combates</span>
-            <span id="chatOnlineStatus" style="color: #4ade80; font-weight: 700;">● Conectado</span>
-          </div>
-
-          <!-- Lista de mensajes -->
-          <div id="chatMessagesBox" style="height: 360px; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 0.65rem; background: rgba(15, 23, 42, 0.45);">
-            <div style="text-align:center; color:var(--text-muted); font-size:0.82rem; margin:auto;">Cargando mensajes de la comunidad...</div>
-          </div>
-
-          <!-- Barra para escribir -->
-          <div style="padding: 0.85rem; background: #090d16; border-top: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 0.5rem;">
-            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-              <select id="chatAvatarSelect" style="background: #1e293b; color: #fff; border: 1px solid var(--border-color); border-radius: 8px; padding: 0.45rem; font-size: 0.85rem;">
-                <option value="25">⚡ Pikachu</option>
-                <option value="4">🔥 Charmander</option>
-                <option value="7">💧 Squirtle</option>
-                <option value="1">🌱 Bulbasaur</option>
-                <option value="133">🦊 Eevee</option>
-                <option value="94">👻 Gengar</option>
-                <option value="448">🥋 Lucario</option>
-                <option value="479">📱 Rotom</option>
-                <option value="627">🦅 Rufflet</option>
-                <option value="10164">🌀 Slowpoke Galar</option>
-              </select>
-              <input type="text" id="chatNickInput" maxlength="20" placeholder="Tu nombre o @usuario..." style="flex: 1; min-width: 140px; background: #1e293b; border: 1px solid var(--border-color); color: #fff; padding: 0.45rem 0.75rem; border-radius: 8px; font-size: 0.88rem;">
-            </div>
-            <div style="display: flex; gap: 0.5rem;">
-              <input type="text" id="chatMsgInput" maxlength="240" placeholder="Escribe tu mensaje para la comunidad..." onkeydown="if(event.key==='Enter') sendCommunityMessage()" style="flex: 1; background: #1e293b; border: 1px solid var(--border-color); color: #fff; padding: 0.55rem 0.8rem; border-radius: 8px; font-size: 0.9rem;">
-              <button onclick="sendCommunityMessage()" style="background: var(--poke-blue); color: #090d16; border: none; border-radius: 8px; padding: 0 1.1rem; font-weight: 800; cursor: pointer;">Enviar ➤</button>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
   </div>
 
   <!-- VENTANA EMERGENTE DE FICHA POKÉMON -->
   <div id="pokeModal" class="modal-overlay" onclick="closeModal(event)">
-    <div class="modal-box">
+    <div class="modal-box" style="border-color: var(--poke-blue); box-shadow: rgba(0, 0, 0, 0.6) 0px 10px 30px;">
       <button class="modal-close" onclick="closeModal(event, true)">✕</button>
       <div class="modal-header">
-        <img id="m-img" src="" alt="Sprite">
+        <img id="m-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/636.png" alt="Sprite" style="filter: none;">
         <div>
-          <h3 id="m-name" style="font-size: 1.3rem;">Mote</h3>
-          <div id="m-species" style="color: var(--poke-blue); font-weight: 700; font-size: 0.9rem;">Especie</div>
-          <div id="m-meta" style="color: var(--text-muted); font-size: 0.8rem; margin-top: 2px;">Origen</div>
+          <h3 id="m-name" style="font-size: 1.3rem;">Shalv2</h3>
+          <div id="m-species" style="color: var(--poke-blue); font-weight: 700; font-size: 0.9rem;">Larvesta • Nv. 22</div>
+          <div id="m-meta" style="color: var(--text-muted); font-size: 0.8rem; margin-top: 2px;">Gruta Unemar • Por @ShalvDraws_</div>
         </div>
       </div>
 
       <div class="modal-grid">
-        <div class="modal-stat"><span>Naturaleza</span><strong id="m-nature">-</strong></div>
-        <div class="modal-stat"><span>Habilidad</span><strong id="m-ability">-</strong></div>
+        <div class="modal-stat"><span>Naturaleza</span><strong id="m-nature">Fuerte <div class="stat-neu" style="margin-top:2px;">Neutra</div></strong></div>
+        <div class="modal-stat" style="cursor: pointer;"><span>Habilidad</span><strong id="m-ability">Teracambio <span style="font-size:0.72rem; color:var(--poke-blue); font-weight:600;">ℹ️</span></strong></div>
       </div>
 
       <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Movimientos</div>
-      <div class="moves-grid" id="m-moves"></div>
-      <div class="move-inspector" id="m-move-detail"></div>
-      <div class="modal-story" id="m-story">Sin notas adicionales.</div>
+      <div class="moves-grid" id="m-moves">
+            <div class="move-pill" style="border-color: #94a3b866;" data-mid="1" data-mname="Destructor" data-mtype="Normal" data-mbg="#94a3b8" data-mfg="#090d16" data-mdmg="💥 Físico" data-mpow="40" data-macc="100" data-mpp="35" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+              <div class="move-pill-top">Destructor</div>
+              <div class="move-pill-meta">
+                <span class="dex-tag" style="background:#94a3b8; color:#090d16;">Normal</span>
+                <span>💥 Físico • 40</span>
+              </div>
+            </div>
+            <div class="move-pill" style="border-color: #33415566;" data-mid="822" data-mname="Furia Candente" data-mtype="Siniestro" data-mbg="#334155" data-mfg="#f8fafc" data-mdmg="🌀 Especial" data-mpow="90" data-macc="100" data-mpp="10" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+              <div class="move-pill-top">Furia Candente</div>
+              <div class="move-pill-meta">
+                <span class="dex-tag" style="background:#334155; color:#f8fafc;">Siniestro</span>
+                <span>🌀 Especial • 90</span>
+              </div>
+            </div>
+            <div class="move-pill selected" style="border-color: #94a3b866;" data-mid="867" data-mname="Decalcomanía" data-mtype="Normal" data-mbg="#94a3b8" data-mfg="#090d16" data-mdmg="✨ Estado" data-mpow="0" data-macc="100" data-mpp="10" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+              <div class="move-pill-top">Decalcomanía</div>
+              <div class="move-pill-meta">
+                <span class="dex-tag" style="background:#94a3b8; color:#090d16;">Normal</span>
+                <span>✨ Estado • 0</span>
+              </div>
+            </div>
+            <div class="move-pill" style="border-color: #84cc1666;" data-mid="450" data-mname="Picadura" data-mtype="Bicho" data-mbg="#84cc16" data-mfg="#090d16" data-mdmg="💥 Físico" data-mpow="60" data-macc="100" data-mpp="20" onmouseenter="inspectModalMove(this)" onclick="inspectModalMove(this)">
+              <div class="move-pill-top">Picadura</div>
+              <div class="move-pill-meta">
+                <span class="dex-tag" style="background:#84cc16; color:#090d16;">Bicho</span>
+                <span>💥 Físico • 60</span>
+              </div>
+            </div></div>
+      <div class="move-inspector open" id="m-move-detail" style="border-color: rgb(148, 163, 184);">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong style="font-size:0.92rem; color:#fff;">Decalcomanía</strong>
+          <span class="dex-tag" style="background:#94a3b8; color:#090d16;">Normal</span>
+        </div>
+        <div class="move-inspector-stats">
+          <span class="move-stat-chip">✨ Estado</span>
+          <span class="move-stat-chip">⚔️ Potencia: 0</span>
+          <span class="move-stat-chip">🎯 Precisión: 100%</span>
+          <span class="move-stat-chip">🔋 PP: 10</span>
+        </div>
+        <div class="move-inspector-desc" id="m-move-desc-text">Calca la esencia misma del objetivo para atribuir su habilidad a sí mismo y a sus aliados.</div>
+      </div>
+      <div class="modal-story" id="m-story">Capturado en Gruta Unemar. Mote propuesto por @ShalvDraws_.</div>
     </div>
   </div>
 
   <!-- =======================================================
        BOTONES FLOTANTES Y PANEL DE ADMINISTRACIÓN (?admin=true)
        ======================================================= -->
-  <button id="floatingPublishBtn" class="global-publish-btn" onclick="publishToGithub()">🚀 Commit Changes</button>
+  <button id="floatingPublishBtn" class="global-publish-btn" onclick="publishToGithub()" style="display: none;">🚀 Commit Changes</button>
   <button id="adminFab" onclick="toggleAdminDrawer(true)" style="display: none;">➕ Añadir / Config</button>
 
-  <div id="adminDrawer" onclick="if(event.target.id==='adminDrawer') toggleAdminDrawer(false)">
+  <div id="adminDrawer" onclick="if(event.target.id==='adminDrawer') toggleAdminDrawer(false)" class="">
     <div class="admin-panel">
       <!-- BARRA SUPERIOR GLOBAL CON BOTÓN ÚNICO DE COMMIT CHANGES -->
       <div class="admin-top-bar">
@@ -1444,15 +1531,15 @@
       </div>
 
       <div class="admin-tabs">
-        <button class="admin-tab active" onclick="switchAdminTab('tabAddPoke', this)">➕ Pokémon</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabAddPoke', this)">➕ Pokémon</button>
         <button class="admin-tab" onclick="switchAdminTab('tabManage', this); renderManageList()">📋 Lista</button>
-        <button class="admin-tab" onclick="switchAdminTab('tabLog', this); renderLogManageList()">📖 Bitácora</button>
+        <button class="admin-tab active" onclick="switchAdminTab('tabLog', this); renderLogManageList()">📖 Bitácora</button>
         <button class="admin-tab" onclick="switchAdminTab('tabStats', this)">📊 Marcador</button>
         <button class="admin-tab" onclick="switchAdminTab('tabGithub', this)">⚙️ Auto-GitHub</button>
       </div>
 
       <!-- PESTAÑA 1: AÑADIR / EDITAR POKÉMON -->
-      <div id="tabAddPoke" class="admin-tab-content" style="display: block;">
+      <div id="tabAddPoke" class="admin-tab-content" style="display: none;">
         <div class="admin-field full">
           <label>🔍 Buscar Pokémon (en español, inglés o nº Pokédex)</label>
           <div style="display:flex; gap:6px;">
@@ -1462,10 +1549,10 @@
         </div>
 
         <div class="sprite-preview-bar">
-          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Preview">
+          <img id="previewSprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/177.png" alt="Preview">
           <div style="flex:1; font-size:0.82rem;">
-            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">Busca un Pokémon arriba</div>
-            <div id="dexCatalogStatus" style="font-size:0.72rem; color:#94a3b8; margin-top:2px;">Cargando RotomDex...</div>
+            <div id="previewStatus" style="font-weight:700; color:#38bdf8;">✅ Encontrado: Natu (ID: 177)</div>
+            <div id="dexCatalogStatus" style="font-size:0.72rem; color:#94a3b8; margin-top:2px;">⚡ RotomDex lista (920 ataques y 313 habilidades)</div>
             <label style="display:inline-flex; align-items:center; gap:6px; margin-top:4px; cursor:pointer; color:#facc15; font-weight:700;">
               <input type="checkbox" id="isShinyCheck" onchange="updatePreviewSprite()"> ✨ Versión Shiny
             </label>
@@ -1513,7 +1600,7 @@
           <div class="admin-field">
             <label>✨ Habilidad</label>
             <div class="dex-ac-wrap">
-              <input type="text" id="pokeAbility" autocomplete="off" placeholder="Pulsa o escribe...">
+              <input type="text" id="pokeAbility" autocomplete="off" placeholder="⭐ Sincronía / Madrugar / Espejo Mágico">
               <div class="dex-ac-menu" id="menuAbility"></div>
             </div>
           </div>
@@ -1548,7 +1635,7 @@
 
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:1rem;">
           <button class="admin-btn gold" id="btnSavePoke" onclick="addPokemonLive()">✅ Aplicar en pantalla</button>
-          <button class="admin-btn" id="btnCancelEdit" style="display:none; background:#64748b; color:#fff;" onclick="cancelEditMode()">✖ Cancelar</button>
+          <button class="admin-btn" id="btnCancelEdit" style="display: none; background: rgb(100, 116, 139); color: rgb(255, 255, 255);" onclick="cancelEditMode()">✖ Cancelar</button>
         </div>
         <div id="adminMsg" style="margin-top:0.6rem; font-size:0.8rem; color:#4ade80;"></div>
       </div>
@@ -1560,7 +1647,7 @@
       </div>
 
       <!-- PESTAÑA 3: BITÁCORA -->
-      <div id="tabLog" class="admin-tab-content" style="display: none;">
+      <div id="tabLog" class="admin-tab-content" style="display: block;">
         <div class="admin-grid">
           <div class="admin-field full">
             <label>Título del Capítulo</label>
@@ -1608,7 +1695,7 @@
 
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:0.8rem;">
           <button class="admin-btn gold" id="btnSaveLog" onclick="saveLogEntry()">✅ Aplicar en pantalla</button>
-          <button class="admin-btn" id="btnCancelLogEdit" style="display:none; background:#64748b; color:#fff;" onclick="cancelLogEdit()">✖ Cancelar</button>
+          <button class="admin-btn" id="btnCancelLogEdit" style="display: none; background: rgb(100, 116, 139); color: rgb(255, 255, 255);" onclick="cancelLogEdit()">✖ Cancelar</button>
         </div>
         <div id="logMsg" style="margin-top:0.5rem; font-size:0.8rem; color:#4ade80;"></div>
 
@@ -1627,11 +1714,11 @@
           </div>
           <div class="admin-field">
             <label>Medallas</label>
-            <input type="text" id="editBadges" value="0 / 8">
+            <input type="text" id="editBadges" value="1 / 4">
           </div>
           <div class="admin-field">
             <label>Bajas en Combate</label>
-            <input type="text" id="editDeaths" value="0 🕊️">
+            <input type="text" id="editDeaths" value="2 🕊️">
           </div>
         </div>
         <div style="display:flex; gap:8px; margin-top:1rem;">
@@ -1691,8 +1778,6 @@
       document.getElementById('adminFab').style.display = 'block';
       document.getElementById('floatingPublishBtn').style.display = 'block';
       injectQuickAdminControls();
-      lastChatHash = "";
-      loadCommunityChat();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -1797,11 +1882,6 @@
         beam.classList.remove('scanning');
         void beam.offsetWidth;
         beam.classList.add('scanning');
-      }
-
-      if (tabId === 'chat') {
-        const box = document.getElementById('chatMessagesBox');
-        if (box) box.scrollTop = box.scrollHeight;
       }
     }
 
@@ -2516,7 +2596,6 @@
       if (clone.querySelector('#manageMsg')) clone.querySelector('#manageMsg').innerText = '';
       if (clone.querySelector('#logManageList')) clone.querySelector('#logManageList').innerHTML = '';
       if (clone.querySelector('#logMsg')) clone.querySelector('#logMsg').innerText = '';
-      if (clone.querySelector('#chatMessagesBox')) clone.querySelector('#chatMessagesBox').innerHTML = '<div style="text-align:center; color:var(--text-muted); font-size:0.82rem; margin:auto;">Cargando mensajes de la comunidad...</div>';
 
       const fullHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
 
@@ -2893,112 +2972,7 @@
         `;
       }).join('');
     }
-
-    /* =======================================================
-       ROTOM-CHAT EN TIEMPO REAL (SIN REGISTRO)
-       ======================================================= */
-    const FIREBASE_CHAT_URL = "https://pokedex-chat-51781-default-rtdb.firebaseio.com";
-    let lastChatHash = "";
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    }
-
-    async function loadCommunityChat() {
-      try {
-        const res = await fetch(`${FIREBASE_CHAT_URL}/messages.json?orderBy="$key"&limitToLast=50`);
-        const data = await res.json();
-        const box = document.getElementById("chatMessagesBox");
-        const st = document.getElementById("chatOnlineStatus");
-        if (st) { st.innerText = "● Conectado"; st.style.color = "#4ade80"; }
-        if (!box) return;
-
-        const entries = data ? Object.entries(data) : [];
-        const currentHash = JSON.stringify(entries.map(e => e[0])) + String(isAdminMode);
-        if (currentHash === lastChatHash) return;
-        lastChatHash = currentHash;
-
-        if (!entries.length) {
-          box.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:0.85rem; margin:auto;">¡Aún no hay mensajes! Sé el primero en saludar 👋</div>`;
-          return;
-        }
-
-        box.innerHTML = entries.map(([id, m]) => {
-          const isHost = m.isAdmin;
-          const borderCol = isHost ? "#facc15" : "#334155";
-          const badge = isHost ? `<span style="background:#facc15; color:#090d16; font-size:0.65rem; font-weight:800; padding:1px 5px; border-radius:4px; margin-left:5px;">👑 ADMIN</span>` : "";
-          const delBtn = isAdminMode ? `<button onclick="deleteCommunityMessage('${id}')" style="background:#dc2626; color:#fff; border:none; border-radius:4px; padding:1px 6px; font-size:0.7rem; cursor:pointer; margin-left:6px;">🗑️</button>` : "";
-
-          return `
-            <div style="display:flex; gap:10px; align-items:flex-start; background:#1e293b; border:1px solid ${borderCol}; border-radius:10px; padding:0.55rem 0.75rem;">
-              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${m.avatar || 25}.png" style="width:40px; height:40px; image-rendering:pixelated; background:#0f172a; border-radius:8px; flex-shrink:0;">
-              <div style="flex:1; min-width:0;">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-                  <span style="font-weight:800; font-size:0.84rem; color:${isHost ? '#facc15' : '#38bdf8'};">${escapeHtml(m.nick || 'Entrenador')}${badge}</span>
-                  <span style="font-size:0.7rem; color:var(--text-muted);">${escapeHtml(m.time || '')}${delBtn}</span>
-                </div>
-                <div style="font-size:0.88rem; color:#f8fafc; margin-top:2px; word-break:break-word;">${escapeHtml(m.text || '')}</div>
-              </div>
-            </div>
-          `;
-        }).join("");
-
-        box.scrollTop = box.scrollHeight;
-      } catch {
-        const st = document.getElementById("chatOnlineStatus");
-        if (st) { st.innerText = "● Reconectando..."; st.style.color = "#facc15"; }
-      }
-    }
-
-    async function sendCommunityMessage() {
-      const nickInput = document.getElementById("chatNickInput");
-      const msgInput = document.getElementById("chatMsgInput");
-      const avatar = document.getElementById("chatAvatarSelect").value;
-
-      const nick = nickInput.value.trim();
-      const text = msgInput.value.trim();
-
-      if (!nick) { nickInput.focus(); alert("Pon tu nombre primero para hablar en el chat."); return; }
-      if (!text) return;
-
-      localStorage.setItem("r01_chat_nick", nick);
-      localStorage.setItem("r01_chat_avatar", avatar);
-      msgInput.value = "";
-
-      const now = new Date();
-      const timeStr = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-
-      await fetch(`${FIREBASE_CHAT_URL}/messages.json`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          nick,
-          text,
-          avatar,
-          time: timeStr,
-          isAdmin: isAdminMode
-        })
-      });
-
-      lastChatHash = "";
-      loadCommunityChat();
-    }
-
-    async function deleteCommunityMessage(id) {
-      if (!isAdminMode || !confirm("¿Borrar este mensaje?")) return;
-      await fetch(`${FIREBASE_CHAT_URL}/messages/${id}.json`, { method: "DELETE" });
-      lastChatHash = "";
-      loadCommunityChat();
-    }
-
-    window.addEventListener("DOMContentLoaded", () => {
-      const savedNick = localStorage.getItem("r01_chat_nick");
-      const savedAv = localStorage.getItem("r01_chat_avatar");
-      if (savedNick && document.getElementById("chatNickInput")) document.getElementById("chatNickInput").value = savedNick;
-      if (savedAv && document.getElementById("chatAvatarSelect")) document.getElementById("chatAvatarSelect").value = savedAv;
-      loadCommunityChat();
-      setInterval(loadCommunityChat, 3000);
-    });
   </script>
-</body>
-</html>
+
+
+</body></html>
