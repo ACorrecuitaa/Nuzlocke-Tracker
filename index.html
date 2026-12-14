@@ -1969,10 +1969,6 @@
         consoleLed.style.background = color;
         consoleLed.style.boxShadow = `0 0 8px ${color}`;
         consoleText.innerText = label;
-      if (tabId === 'chat') {
-        const box = document.getElementById('chatMessagesBox');
-        if (box) box.scrollTop = box.scrollHeight;
-      }
       }
 
       const mainLens = document.querySelector('.lens-big');
@@ -3077,27 +3073,16 @@
         `;
       }).join('');
     }
+    </script>
+
+  <script>
     /* =======================================================
-       ROTOM-CHAT EN TIEMPO REAL (CON BUSCADOR POKÉMON)
+       ROTOM-CHAT FLOTANTE INDEPENDIENTE
        ======================================================= */
     const FIREBASE_CHAT_URL = "https://pokedex-chat-51781-default-rtdb.europe-west1.firebasedatabase.app";
     let lastChatHash = "";
     let selectedChatAvatarId = "25";
-    let isChatOpen = false;
     let knownMsgCount = 0;
-
-    function toggleFloatingChat(forceState) {
-      const box = document.getElementById("floatingChatBox");
-      const badge = document.getElementById("floatingChatBadge");
-      if (!box) return;
-      isChatOpen = typeof forceState === "boolean" ? forceState : !box.classList.contains("open");
-      box.classList.toggle("open", isChatOpen);
-      if (isChatOpen) {
-        if (badge) { badge.style.display = "none"; badge.innerText = "0"; }
-        const msgList = document.getElementById("chatMessagesBox");
-        if (msgList) msgList.scrollTop = msgList.scrollHeight;
-      }
-    }
 
     function setChatAvatar(id, label) {
       selectedChatAvatarId = String(id || "25");
@@ -3119,11 +3104,13 @@
         setChatAvatar(raw, raw);
         return raw;
       }
-      const nq = normText(raw);
-      const pkMatch = dexPokemon.find(p => normText(p.n) === nq);
-      if (pkMatch) {
-        setChatAvatar(pkMatch.id, pkMatch.n);
-        return String(pkMatch.id);
+      const cleanNorm = raw.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      if (typeof dexPokemon !== "undefined" && Array.isArray(dexPokemon)) {
+        const pkMatch = dexPokemon.find(p => p.n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "") === cleanNorm);
+        if (pkMatch) {
+          setChatAvatar(pkMatch.id, pkMatch.n);
+          return String(pkMatch.id);
+        }
       }
       try {
         const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${raw.toLowerCase().replace(/\s+/g, '-')}`);
@@ -3142,15 +3129,15 @@
       if (!input || !menu) return;
 
       input.addEventListener("focus", async () => {
-        if (!dexCatalogLoaded) await initSpanishPokedexData();
+        if (typeof initSpanishPokedexData === "function") await initSpanishPokedexData();
       });
 
       input.addEventListener("input", async () => {
-        if (!dexCatalogLoaded) await initSpanishPokedexData();
-        const nq = normText(input.value.trim());
-        if (!nq) { menu.classList.remove("open"); return; }
+        if (typeof initSpanishPokedexData === "function") await initSpanishPokedexData();
+        const nq = input.value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        if (!nq || typeof dexPokemon === "undefined") { menu.classList.remove("open"); return; }
 
-        const matches = dexPokemon.filter(p => normText(p.n).includes(nq)).slice(0, 20);
+        const matches = dexPokemon.filter(p => p.n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(nq)).slice(0, 20);
         if (!matches.length) { menu.classList.remove("open"); return; }
 
         menu.innerHTML = matches.map(p => `
@@ -3174,53 +3161,57 @@
       });
     }
 
-    function escapeHtml(str) {
+    function escapeChatHtml(str) {
       return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
 
     async function loadCommunityChat() {
+      const box = document.getElementById("chatMessagesBox");
+      const st = document.getElementById("chatOnlineStatus");
       try {
-        const res = await fetch(`${FIREBASE_CHAT_URL}/messages.json?orderBy="$key"&limitToLast=50`);
+        const res = await fetch(`${FIREBASE_CHAT_URL}/messages.json`);
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
-        const box = document.getElementById("chatMessagesBox");
-        const st = document.getElementById("chatOnlineStatus");
+
         if (st) { st.innerText = "● Conectado"; st.style.color = "#4ade80"; }
         if (!box) return;
 
-        const entries = data ? Object.entries(data) : [];
-        const currentHash = JSON.stringify(entries.map(e => e[0])) + String(isAdminMode);
+        const adminActive = (typeof isAdminMode !== "undefined" && isAdminMode);
+        const entries = data ? Object.entries(data).slice(-50) : [];
+        const currentHash = JSON.stringify(entries.map(e => e[0])) + String(adminActive);
         if (currentHash === lastChatHash) return;
         lastChatHash = currentHash;
 
         if (!entries.length) {
-          box.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:0.85rem; margin:auto;">¡Aún no hay mensajes! Sé el primero en saludar 👋</div>`;
+          box.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:0.82rem; margin:auto;">¡Aún no hay mensajes! Sé el primero en saludar 👋</div>`;
+          knownMsgCount = 0;
           return;
         }
+
+        const chatBoxEl = document.getElementById("floatingChatBox");
+        const isOpen = chatBoxEl && chatBoxEl.style.display === "flex";
         const badge = document.getElementById("floatingChatBadge");
-        if (!isChatOpen && knownMsgCount > 0 && entries.length > knownMsgCount && badge) {
-          const diff = entries.length - knownMsgCount;
-          badge.innerText = `+${diff}`;
+        if (!isOpen && knownMsgCount > 0 && entries.length > knownMsgCount && badge) {
+          badge.innerText = `+${entries.length - knownMsgCount}`;
           badge.style.display = "inline-block";
         }
         knownMsgCount = entries.length;
 
         box.innerHTML = entries.map(([id, m]) => {
-        box.innerHTML = entries.map(([id, m]) => {
           const isHost = m.isAdmin;
           const borderCol = isHost ? "#facc15" : "#334155";
-          const badge = isHost ? `<span style="background:#facc15; color:#090d16; font-size:0.65rem; font-weight:800; padding:1px 5px; border-radius:4px; margin-left:5px;">👑 ADMIN</span>` : "";
-          const delBtn = isAdminMode ? `<button onclick="deleteCommunityMessage('${id}')" style="background:#dc2626; color:#fff; border:none; border-radius:4px; padding:1px 6px; font-size:0.7rem; cursor:pointer; margin-left:6px;">🗑️</button>` : "";
+          const badgeHtml = isHost ? `<span style="background:#facc15; color:#090d16; font-size:0.62rem; font-weight:800; padding:1px 5px; border-radius:4px; margin-left:4px;">👑 ADMIN</span>` : "";
+          const delBtn = adminActive ? `<button onclick="deleteCommunityMessage('${id}')" style="background:#dc2626; color:#fff; border:none; border-radius:4px; padding:1px 5px; font-size:0.68rem; cursor:pointer; margin-left:5px;">🗑️</button>` : "";
 
           return `
-            <div style="display:flex; gap:10px; align-items:flex-start; background:#1e293b; border:1px solid ${borderCol}; border-radius:10px; padding:0.55rem 0.75rem;">
-              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${m.avatar || 25}.png" style="width:40px; height:40px; image-rendering:pixelated; background:#0f172a; border-radius:8px; flex-shrink:0;">
+            <div style="display:flex; gap:8px; align-items:flex-start; background:#1e293b; border:1px solid ${borderCol}; border-radius:9px; padding:0.5rem 0.65rem;">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${m.avatar || 25}.png" style="width:36px; height:36px; image-rendering:pixelated; background:#0f172a; border-radius:7px; flex-shrink:0;">
               <div style="flex:1; min-width:0;">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-                  <span style="font-weight:800; font-size:0.84rem; color:${isHost ? '#facc15' : '#38bdf8'};">${escapeHtml(m.nick || 'Entrenador')}${badge}</span>
-                  <span style="font-size:0.7rem; color:var(--text-muted);">${escapeHtml(m.time || '')}${delBtn}</span>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
+                  <span style="font-weight:800; font-size:0.8rem; color:${isHost ? '#facc15' : '#38bdf8'};">${escapeChatHtml(m.nick || 'Entrenador')}${badgeHtml}</span>
+                  <span style="font-size:0.66rem; color:var(--text-muted);">${escapeChatHtml(m.time || '')}${delBtn}</span>
                 </div>
-                <div style="font-size:0.88rem; color:#f8fafc; margin-top:2px; word-break:break-word;">${escapeHtml(m.text || '')}</div>
+                <div style="font-size:0.84rem; color:#f8fafc; margin-top:2px; word-break:break-word;">${escapeChatHtml(m.text || '')}</div>
               </div>
             </div>
           `;
@@ -3228,8 +3219,8 @@
 
         box.scrollTop = box.scrollHeight;
       } catch (err) {
-        const st = document.getElementById("chatOnlineStatus");
-        if (st) { st.innerText = "● Error conexión"; st.style.color = "#ef4444"; }
+        if (st) { st.innerText = "● Sin acceso"; st.style.color = "#ef4444"; }
+        if (box) box.innerHTML = `<div style="text-align:center; color:#f87171; font-size:0.78rem; margin:auto; padding:0.5rem;">⚠️ Firebase bloqueó la lectura.<br>Revisa que en la pestaña <b>Reglas</b> de Firebase tengas <code>".read": true</code> y <code>".write": true</code> publicados.</div>`;
       }
     }
 
@@ -3252,6 +3243,7 @@
 
       const now = new Date();
       const timeStr = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+      const adminActive = (typeof isAdminMode !== "undefined" && isAdminMode);
 
       try {
         const res = await fetch(`${FIREBASE_CHAT_URL}/messages.json`, {
@@ -3262,29 +3254,30 @@
             text,
             avatar: avatarId,
             time: timeStr,
-            isAdmin: isAdminMode
+            isAdmin: adminActive
           })
         });
-        if (!res.ok) throw new Error("No se pudo enviar (" + res.status + ")");
+        if (!res.ok) throw new Error("HTTP " + res.status);
         msgInput.value = "";
         lastChatHash = "";
         await loadCommunityChat();
-      } catch (err) {
-        alert("No se pudo enviar el mensaje. Revisa que la URL de Firebase y las Reglas estén publicadas.");
+      } catch {
+        alert("No se pudo enviar. Asegúrate de tener .read: true y .write: true publicados en Firebase.");
       } finally {
         sendBtn.disabled = false;
-        sendBtn.innerText = "Enviar ➤";
+        sendBtn.innerText = "➤";
       }
     }
 
     async function deleteCommunityMessage(id) {
-      if (!isAdminMode || !confirm("¿Borrar este mensaje?")) return;
+      const adminActive = (typeof isAdminMode !== "undefined" && isAdminMode);
+      if (!adminActive || !confirm("¿Borrar este mensaje?")) return;
       await fetch(`${FIREBASE_CHAT_URL}/messages/${id}.json`, { method: "DELETE" });
       lastChatHash = "";
       loadCommunityChat();
     }
 
-    window.addEventListener("DOMContentLoaded", () => {
+    (function initChatNow() {
       const savedNick = localStorage.getItem("r01_chat_nick");
       const savedAv = localStorage.getItem("r01_chat_avatar") || "25";
       const savedPokeName = localStorage.getItem("r01_chat_poke_name") || "";
@@ -3293,8 +3286,7 @@
       setupChatPokeAutocomplete();
       loadCommunityChat();
       setInterval(loadCommunityChat, 3000);
-    });
+    })();
   </script>
-
-
-</body></html>
+</body>
+</html>
