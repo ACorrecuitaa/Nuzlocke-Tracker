@@ -3270,11 +3270,18 @@
     }
 
     async function deleteCommunityMessage(id) {
-      const adminActive = (typeof isAdminMode !== "undefined" && isAdminMode);
-      if (!adminActive || !confirm("¿Borrar este mensaje?")) return;
-      await fetch(`${FIREBASE_CHAT_URL}/messages/${id}.json`, { method: "DELETE" });
-      lastChatHash = "";
-      loadCommunityChat();
+      if (!confirm("¿Borrar este mensaje?")) return;
+      try {
+        const res = await fetch(`${FIREBASE_CHAT_URL}/messages/${encodeURIComponent(id)}.json`, {
+          method: "DELETE"
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        lastChatHash = "";
+        knownMsgCount = Math.max(0, knownMsgCount - 1);
+        await loadCommunityChat();
+      } catch (err) {
+        alert("No se pudo borrar el mensaje (" + err.message + "). Revisa las reglas de Firebase.");
+      }
     }
 
     (function initChatNow() {
